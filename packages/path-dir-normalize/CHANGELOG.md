@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.36](https://github.com/bluelovers/ws-iconv/compare/path-dir-normalize@1.0.35...path-dir-normalize@1.0.36) (2026-11-28)
+
+**Note:** Version bump only for package path-dir-normalize
+
+
+
+
+
 ## [1.0.35](https://github.com/bluelovers/ws-iconv/compare/path-dir-normalize@1.0.34...path-dir-normalize@1.0.35) (2026-11-27)
 
 

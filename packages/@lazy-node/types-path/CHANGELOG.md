@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.6](https://github.com/bluelovers/ws-iconv/compare/@lazy-node/types-path@1.0.5...@lazy-node/types-path@1.0.6) (2026-11-28)
+
+
+
+### 📌　Dependencies
+
+* update deps ([23467b8](https://github.com/bluelovers/ws-iconv/commit/23467b8cc29c006c85a46472e476920a4bd27e10))
+
+
 ## [1.0.5](https://github.com/bluelovers/ws-iconv/compare/@lazy-node/types-path@1.0.4...@lazy-node/types-path@1.0.5) (2026-11-27)
 
 

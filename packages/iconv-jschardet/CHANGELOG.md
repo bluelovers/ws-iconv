@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.40](https://github.com/bluelovers/ws-iconv/compare/iconv-jschardet@2.0.39...iconv-jschardet@2.0.40) (2026-11-28)
+
+
+
+### 📌　Dependencies
+
+* update deps ([23467b8](https://github.com/bluelovers/ws-iconv/commit/23467b8cc29c006c85a46472e476920a4bd27e10))
+
+
 ## [2.0.39](https://github.com/bluelovers/ws-iconv/compare/iconv-jschardet@2.0.38...iconv-jschardet@2.0.39) (2026-11-27)
 
 

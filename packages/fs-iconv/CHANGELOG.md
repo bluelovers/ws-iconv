@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.1.25](https://github.com/bluelovers/ws-iconv/compare/fs-iconv@3.1.24...fs-iconv@3.1.25) (2026-11-28)
+
+
+
+### 📌　Dependencies
+
+* update deps ([23467b8](https://github.com/bluelovers/ws-iconv/commit/23467b8cc29c006c85a46472e476920a4bd27e10))
+
+
 ## [3.1.24](https://github.com/bluelovers/ws-iconv/compare/fs-iconv@3.1.23...fs-iconv@3.1.24) (2026-11-27)
 
 
