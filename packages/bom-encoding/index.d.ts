@@ -51,7 +51,7 @@ export declare const enum EnumEncoding {
  * console.log(bom); // [0xEF, 0xBB, 0xBF]
  * ```
  */
-export declare function createBOMEncoding(encoding: IEnumAndString<I_WhatwgEncodingAllowed> | string, options?: {
+export declare function createBOMEncoding(encoding: IEnumAndString<I_WhatwgEncodingAllowed> | (string & {}), options?: {
     throwError?: boolean;
 }): [number, number, ...number[]];
 /**
@@ -105,7 +105,7 @@ export type IEnumAndString<T extends string | number> = T | ITSToStringLiteral<T
  * @param {IEnumAndString<I_WhatwgEncodingAllowed> | string} encoding - 要檢查的編碼 / Encoding to check
  * @returns {boolean} - 是否為 WHATWG 允許的編碼 / Whether it's a WHATWG allowed encoding
  */
-export declare function isWhatwgBOMEncodingAllowed(encoding: IEnumAndString<I_WhatwgEncodingAllowed> | string): encoding is I_WhatwgEncodingAllowed;
+export declare function isWhatwgBOMEncodingAllowed(encoding: IEnumAndString<I_WhatwgEncodingAllowed> | (string & {})): encoding is I_WhatwgEncodingAllowed;
 /**
  * 偵測符合 WHATWG 標準的 BOM 編碼
  * Detect BOM encoding conforming to WHATWG standard

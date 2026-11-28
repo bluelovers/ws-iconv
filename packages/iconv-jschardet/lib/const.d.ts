@@ -128,23 +128,23 @@ export interface IEncodingCodec {
     /**
      * 主要編碼鍵 / Primary encoding key
      */
-    key?: CODEC_DATA_ENCODING_ID | string;
+    key?: CODEC_DATA_ENCODING_ID | (string & {});
     /**
      * 次要編碼鍵 / Secondary encoding key
      */
-    key2?: CODEC_DATA_ENCODING_ID | string;
+    key2?: CODEC_DATA_ENCODING_ID | (string & {});
     /**
      * 編碼 ID / Encoding ID
      */
-    id?: CODEC_DATA_ENCODING_ID | string;
+    id?: CODEC_DATA_ENCODING_ID | (string & {});
     /**
      * 編碼名稱 / Encoding name
      */
-    name?: CODEC_DATA_NAME | string;
+    name?: CODEC_DATA_NAME | (string & {});
     /**
      * 輸入編碼 / Input encoding
      */
-    input?: EnumEncoding | string;
+    input?: EnumEncoding | (string & {});
     /**
      * 是否發生錯誤 / Whether an error occurred
      */
@@ -206,7 +206,7 @@ export interface IEncodingCodecTable {
         readonly not: true;
     };
     /** 允許額外的編碼項目 / Allow additional encoding entries */
-    [key: string]: IEncodingCodec;
+    [key: (string & {})]: IEncodingCodec;
 }
 /**
  * Node.js 原生編碼列舉
@@ -281,7 +281,7 @@ export declare enum EnumEncoding {
  * 支援的 Node.js 編碼類型聯合
  * Union type of supported Node.js encodings
  */
-export type vNodeEncoding = string | null | ENUM_NODE_ENCODING | BufferEncoding;
+export type vNodeEncoding = (string & {}) | null | ENUM_NODE_ENCODING | BufferEncoding;
 /**
  * 通用編碼類型
  * General encoding type
@@ -289,7 +289,7 @@ export type vNodeEncoding = string | null | ENUM_NODE_ENCODING | BufferEncoding;
  * 支援的所有編碼類型聯合
  * Union type of all supported encodings
  */
-export type vEncoding = string | null | EnumEncoding | ENUM_NODE_ENCODING | BufferEncoding;
+export type vEncoding = (string & {}) | null | EnumEncoding | ENUM_NODE_ENCODING | BufferEncoding;
 /**
  * 編碼檢測結果介面
  * Encoding detection result interface
@@ -301,7 +301,7 @@ export interface IDetectData {
     /**
      * 檢測到的編碼名稱 / Detected encoding name
      */
-    encoding: string;
+    encoding: (string & {});
     /**
      * 檢測置信度（0-1）/ Detection confidence (0-1)
      */
@@ -313,7 +313,7 @@ export interface IDetectData {
     /**
      * 編碼 ID / Encoding ID
      */
-    id?: CODEC_DATA_ENCODING_ID | string;
+    id?: CODEC_DATA_ENCODING_ID | (string & {});
 }
 /**
  * 將編碼名稱轉換為大寫
@@ -326,7 +326,7 @@ export interface IDetectData {
  * @returns {string} - 大寫格式的編碼名稱 / Uppercase encoding name
  */
 export declare function codecDataNameToUpperCase<T extends keyof typeof CODEC_DATA_NAME_TO_UPPER_CASE>(key: (typeof CODEC_DATA_NAME_TO_UPPER_CASE | typeof CODEC_DATA_NAME)[T]): (typeof CODEC_DATA_NAME_TO_UPPER_CASE)[T];
-export declare function codecDataNameToUpperCase(key: IDetectData["name"]): CODEC_DATA_NAME_TO_UPPER_CASE | string;
+export declare function codecDataNameToUpperCase(key: IDetectData["name"]): CODEC_DATA_NAME_TO_UPPER_CASE | (string & {});
 /**
  * 建立編碼器資料表項目
  * Create codec table entry
@@ -349,7 +349,7 @@ export declare function _codecTable<T extends Partial<IEncodingCodec>>(data: T):
  * @returns {CODEC_DATA_ENCODING_ID | string} - 標準化後的編碼 ID / Normalized encoding ID
  * @throws {Error} - 當編碼為 null 或 undefined 時拋出錯誤 / Throws error when encoding is null or undefined
  */
-export declare function _enc(encoding: string | CODEC_DATA_NAME | CODEC_DATA_NAME_TO_UPPER_CASE | ENUM_NODE_ENCODING): CODEC_DATA_ENCODING_ID | string;
+export declare function _enc(encoding: (string & {}) | CODEC_DATA_NAME | CODEC_DATA_NAME_TO_UPPER_CASE | ENUM_NODE_ENCODING): CODEC_DATA_ENCODING_ID | (string & {});
 /**
  * 返回小寫標準化後的編碼 ID（泛型版本）
  * Return lowercase normalized encoding ID (generic version)
@@ -357,6 +357,6 @@ export declare function _enc(encoding: string | CODEC_DATA_NAME | CODEC_DATA_NAM
  * @param {string} encoding - 輸入編碼名稱 / Input encoding name
  * @returns {T} - 標準化後的編碼 ID / Normalized encoding ID
  */
-export declare function _enc<T extends CODEC_DATA_ENCODING_ID | string>(encoding: string | CODEC_DATA_NAME | CODEC_DATA_NAME_TO_UPPER_CASE | ENUM_NODE_ENCODING): T;
+export declare function _enc<T extends CODEC_DATA_ENCODING_ID | (string & {})>(encoding: (string & {}) | CODEC_DATA_NAME | CODEC_DATA_NAME_TO_UPPER_CASE | ENUM_NODE_ENCODING): T;
 declare const _default: typeof import("./const");
 export default _default;
