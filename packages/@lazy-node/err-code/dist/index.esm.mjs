@@ -4,6 +4,10 @@ function _isErrorCodeWith(r, E) {
   return (null == r ? void 0 : r.code) === E;
 }
 
+function typePredicatesErrorWithCode(r, E, o) {
+  if (o && !_isErrorCodeWith(r, E)) throw new TypeError(`Error code should be '${E}', but got '${null == r ? void 0 : r.code}'`);
+}
+
 function _setErrorCode(r, E) {
   return r.code = E, r;
 }
@@ -34,5 +38,5 @@ function isNotFoundError(E) {
   r.ELOOP = "ELOOP", r.EXDEV = "EXDEV", r.EINVAL = "EINVAL", r.ENAMETOOLONG = "ENAMETOOLONG";
 }(r || (r = {}));
 
-export { r as EnumFileSystemErrorCode, _isErrorCodeWith, _isFsErrorCode, _setErrorCode, _setErrorProps, errcode as default, errcode, isNotFoundError };
+export { r as EnumFileSystemErrorCode, _isErrorCodeWith, _isFsErrorCode, _setErrorCode, _setErrorProps, errcode as default, errcode, isNotFoundError, typePredicatesErrorWithCode };
 //# sourceMappingURL=index.esm.mjs.map

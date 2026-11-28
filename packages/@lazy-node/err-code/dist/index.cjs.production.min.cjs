@@ -33,5 +33,7 @@ exports._isFsErrorCode = function _isFsErrorCode(r) {
 }, exports._setErrorCode = _setErrorCode, exports._setErrorProps = _setErrorProps, 
 exports.default = errcode, exports.errcode = errcode, exports.isNotFoundError = function isNotFoundError(r) {
   return _isErrorCodeWith(r, exports.EnumFileSystemErrorCode.ENOENT);
+}, exports.typePredicatesErrorWithCode = function typePredicatesErrorWithCode(r, o, e) {
+  if (e && !_isErrorCodeWith(r, o)) throw new TypeError(`Error code should be '${o}', but got '${null == r ? void 0 : r.code}'`);
 };
 //# sourceMappingURL=index.cjs.production.min.cjs.map

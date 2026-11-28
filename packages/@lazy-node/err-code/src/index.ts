@@ -64,6 +64,14 @@ export function _isErrorCodeWith<E extends IErrorCodeInput>(error: unknown, code
 	return (error as any)?.code === code;
 }
 
+export function typePredicatesErrorWithCode<E extends IErrorCodeInput>(error: unknown, code?: E, throwError?: boolean): asserts error is IErrorCodeWith<E>
+{
+	if (throwError && !_isErrorCodeWith(error, code))
+	{
+		throw new TypeError(`Error code should be '${code}', but got '${(error as any)?.code}'`);
+	}
+}
+
 /**
  * 為錯誤物件寫入 code 欄位，並回傳掛上該欄位的擴充型別
  *

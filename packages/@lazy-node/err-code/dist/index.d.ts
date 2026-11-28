@@ -55,6 +55,7 @@ export type IErrorCodeWith<E extends IErrorCodeInput> = {
  * @returns 是否具備指定錯誤碼
  */
 export declare function _isErrorCodeWith<E extends IErrorCodeInput>(error: unknown, code: E): error is IErrorCodeWith<E>;
+export declare function typePredicatesErrorWithCode<E extends IErrorCodeInput>(error: unknown, code?: E, throwError?: boolean): asserts error is IErrorCodeWith<E>;
 /**
  * 為錯誤物件寫入 code 欄位，並回傳掛上該欄位的擴充型別
  *

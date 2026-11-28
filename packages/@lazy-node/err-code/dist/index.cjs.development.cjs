@@ -31,6 +31,11 @@ exports.EnumFileSystemErrorCode = void 0;
 function _isErrorCodeWith(error, code) {
   return (error === null || error === void 0 ? void 0 : error.code) === code;
 }
+function typePredicatesErrorWithCode(error, code, throwError) {
+  if (throwError && !_isErrorCodeWith(error, code)) {
+    throw new TypeError(`Error code should be '${code}', but got '${error === null || error === void 0 ? void 0 : error.code}'`);
+  }
+}
 /**
  * 為錯誤物件寫入 code 欄位，並回傳掛上該欄位的擴充型別
  *
@@ -97,4 +102,5 @@ exports._setErrorProps = _setErrorProps;
 exports.default = errcode;
 exports.errcode = errcode;
 exports.isNotFoundError = isNotFoundError;
+exports.typePredicatesErrorWithCode = typePredicatesErrorWithCode;
 //# sourceMappingURL=index.cjs.development.cjs.map
