@@ -85,11 +85,109 @@ export function _setErrorCode<T extends Error, E extends IErrorCodeInput>(err: T
  * @param props - 要附加的屬性集合
  * @returns 寫入後的錯誤物件
  */
-export function _setErrorProps<T extends Error, P extends Record<ITSPropertyKeyOrIndex, unknown>>(err: T, props: P): ITSLogic_IsAnyOrUnknownOrNever<P, T, T & P>
+export function _setErrorProps<T extends Error, const P extends object = {}>(err: T, props: P): ITSLogic_IsAnyOrUnknownOrNever<P, T, T & P>
 {
 	for (const key in props)
 	{
 		(err as any)[key] = props[key];
+	}
+
+	return err as any;
+}
+
+/**
+ * 依輸入型別決定是否附加錯誤碼結構的條件型別 (Conditional Type)：非錯誤碼時維持空結構，避免誤掛 code 欄位
+ */
+type I_ErrcodeWith<C> = (
+	[C] extends [IErrorCodeInput]
+	? IErrcodeWith<C>
+	: {}
+)
+
+/**
+ * 為錯誤物件附加錯誤碼與額外屬性的多載入口 (Overload)
+ *
+ * 支援三種呼叫形式：(err, code)、(err, props)、(err, code, props)；
+ * 第二參數為物件時視為僅傳入屬性集合
+ *
+ * @param err - 目標錯誤物件
+ * @param code - 要寫入的錯誤碼
+ * @param props - 要附加的屬性集合
+ * @returns 具備錯誤碼與屬性的錯誤物件
+ *
+ * @see https://github.com/IndigoUnited/js-err-code
+ * @see https://www.npmjs.com/package/err-code
+ */
+export function errcode<
+	T extends Error,
+	const P extends object = {},
+>(
+	err: T,
+	props: P,
+): ITSLogic_IsAnyOrUnknownOrNever<P, T, T & P>
+export function errcode<
+	T extends Error,
+	E extends IErrorCodeInput,
+>(
+	err: T,
+	code: E,
+): T & I_ErrcodeWith<E>
+export function errcode<
+	T extends Error,
+	E extends IErrorCodeInput,
+	const P extends object = {},
+>(
+	err: T,
+	code: E,
+	props?: P,
+): ITSLogic_IsAnyOrUnknownOrNever<P, T, T & P> & I_ErrcodeWith<E>
+export function errcode<
+	T extends Error,
+	E extends IErrorCodeInput,
+	const P extends object = {},
+	C extends E | P = E | P,
+>(
+	err: T,
+	code: C,
+	props?: P,
+): ITSLogic_IsAnyOrUnknownOrNever<P, T, T & P> & I_ErrcodeWith<C>
+export function errcode<
+	T extends Error,
+	E extends IErrorCodeInput,
+	const P extends object = {},
+	C extends E | P = E | P,
+>(
+	err: T,
+	code: C,
+	props?: P,
+): ITSLogic_IsAnyOrUnknownOrNever<P, T, T & P> & I_ErrcodeWith<C>
+{
+	/**
+	 * 非物件輸入無法掛上錯誤碼，提前丟出 TypeError 以暴露呼叫端的參數錯誤
+	 */
+	if (typeof err !== 'object' || err === null)
+	{
+		throw new TypeError(`err must be an error object: ${err}`);
+	}
+
+	/**
+	 * 第二參數為物件時代表呼叫端省略 code、僅傳入屬性，
+	 * 將其移至 props 並清空 code 以走屬性寫入路徑
+	 */
+	if (typeof code === 'object' && code !== null)
+	{
+		props = code;
+		code = void 0;
+	}
+
+	if (code)
+	{
+		_setErrorCode(err, code as E);
+	}
+
+	if (props)
+	{
+		_setErrorProps(err, props);
 	}
 
 	return err as any;
@@ -117,4 +215,4 @@ export function isNotFoundError(error: unknown)
 	return _errcodeWith(error, EnumFileSystemErrorCode.ENOENT);
 }
 
-export default isNotFoundError
+export default errcode
