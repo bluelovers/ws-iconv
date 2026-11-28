@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.41](https://github.com/bluelovers/ws-iconv/compare/iconv-jschardet@2.0.40...iconv-jschardet@2.0.41) (2026-11-28)
+
+
+
+### 📦　Code Refactoring
+
+* **types:** 優化編碼相關型別定義以提升 IDE 提示精準度 ([fb0d56d](https://github.com/bluelovers/ws-iconv/commit/fb0d56dc165cf5d0902d9daf1dc1d6f93493383d))
+
+
 ## [2.0.40](https://github.com/bluelovers/ws-iconv/compare/iconv-jschardet@2.0.39...iconv-jschardet@2.0.40) (2026-11-28)
 
 

@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.23](https://github.com/bluelovers/ws-iconv/compare/bom-encoding@1.0.22...bom-encoding@1.0.23) (2026-11-28)
+
+
+
+### 📦　Code Refactoring
+
+* **types:** 優化編碼相關型別定義以提升 IDE 提示精準度 ([fb0d56d](https://github.com/bluelovers/ws-iconv/commit/fb0d56dc165cf5d0902d9daf1dc1d6f93493383d))
+
+
 ## [1.0.22](https://github.com/bluelovers/ws-iconv/compare/bom-encoding@1.0.21...bom-encoding@1.0.22) (2026-11-28)
 
 

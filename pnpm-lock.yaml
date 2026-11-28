@@ -109,7 +109,7 @@ importers:
         specifier: ^7.0.0
         version: 7.0.0
       iconv-jschardet:
-        specifier: ^2.0.40
+        specifier: ^2.0.41
         version: link:../../iconv-jschardet
       tslib:
         specifier: ^2.9.1
@@ -184,7 +184,7 @@ importers:
   packages/array-buffer-to-string:
     dependencies:
       iconv-jschardet:
-        specifier: ^2.0.40
+        specifier: ^2.0.41
         version: link:../iconv-jschardet
       tslib:
         specifier: ^2.9.1
@@ -262,7 +262,7 @@ importers:
         specifier: ^11.4.1
         version: 11.4.1
       iconv-jschardet:
-        specifier: ^2.0.40
+        specifier: ^2.0.41
         version: link:../iconv-jschardet
       lodash:
         specifier: ^4.18.1
@@ -341,7 +341,7 @@ importers:
         specifier: ^7.0.0
         version: 7.0.0
       iconv-jschardet:
-        specifier: ^2.0.40
+        specifier: ^2.0.41
         version: link:../iconv-jschardet
       tslib:
         specifier: ^2.9.1

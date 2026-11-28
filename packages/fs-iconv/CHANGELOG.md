@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.1.26](https://github.com/bluelovers/ws-iconv/compare/fs-iconv@3.1.25...fs-iconv@3.1.26) (2026-11-28)
+
+**Note:** Version bump only for package fs-iconv
+
+
+
+
+
 ## [3.1.25](https://github.com/bluelovers/ws-iconv/compare/fs-iconv@3.1.24...fs-iconv@3.1.25) (2026-11-28)
 
 
