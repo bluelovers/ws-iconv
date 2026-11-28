@@ -180,14 +180,14 @@ export function errcode<
 		code = void 0;
 	}
 
-	if (code)
-	{
-		_setErrorCode(err, code as E);
-	}
-
 	if (props)
 	{
 		_setErrorProps(err, props);
+	}
+
+	if (code)
+	{
+		_setErrorCode(err, code as E);
 	}
 
 	return err as any;
