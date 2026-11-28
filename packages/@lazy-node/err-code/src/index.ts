@@ -64,6 +64,17 @@ export function _isErrorCodeWith<E extends IErrorCodeInput>(error: unknown, code
 	return (error as any)?.code === code;
 }
 
+/**
+ * 斷言未知錯誤具備指定錯誤碼的斷言函式 (Assertion Function)
+ *
+ * 預設僅用於型別收窄、不做驗證；傳入 throwError 為 true 時，
+ * 錯誤碼不符即丟出 TypeError 以暴露呼叫端的錯誤假設
+ *
+ * @param error - 未知錯誤物件
+ * @param code - 目標錯誤碼
+ * @param throwError - 是否在錯誤碼不符時丟出 TypeError
+ * @returns 無回傳值，透過斷言收窄 error 型別
+ */
 export function typePredicatesErrorWithCode<E extends IErrorCodeInput>(error: unknown, code?: E, throwError?: boolean): asserts error is IErrorCodeWith<E>
 {
 	if (throwError && !_isErrorCodeWith(error, code))
