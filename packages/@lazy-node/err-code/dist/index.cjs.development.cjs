@@ -28,7 +28,7 @@ exports.EnumFileSystemErrorCode = void 0;
  * @param code - 目標錯誤碼
  * @returns 是否具備指定錯誤碼
  */
-function _errcodeWith(error, code) {
+function _isErrorCodeWith(error, code) {
   return (error === null || error === void 0 ? void 0 : error.code) === code;
 }
 /**
@@ -87,10 +87,10 @@ function _isFsErrorCode(code) {
  * @returns 是否為 ENOENT 錯誤
  */
 function isNotFoundError(error) {
-  return _errcodeWith(error, exports.EnumFileSystemErrorCode.ENOENT);
+  return _isErrorCodeWith(error, exports.EnumFileSystemErrorCode.ENOENT);
 }
 
-exports._errcodeWith = _errcodeWith;
+exports._isErrorCodeWith = _isErrorCodeWith;
 exports._isFsErrorCode = _isFsErrorCode;
 exports._setErrorCode = _setErrorCode;
 exports._setErrorProps = _setErrorProps;

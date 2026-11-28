@@ -1,6 +1,6 @@
 var r;
 
-function _errcodeWith(r, E) {
+function _isErrorCodeWith(r, E) {
   return (null == r ? void 0 : r.code) === E;
 }
 
@@ -24,7 +24,7 @@ function _isFsErrorCode(E) {
 }
 
 function isNotFoundError(E) {
-  return _errcodeWith(E, r.ENOENT);
+  return _isErrorCodeWith(E, r.ENOENT);
 }
 
 !function(r) {
@@ -34,5 +34,5 @@ function isNotFoundError(E) {
   r.ELOOP = "ELOOP", r.EXDEV = "EXDEV", r.EINVAL = "EINVAL", r.ENAMETOOLONG = "ENAMETOOLONG";
 }(r || (r = {}));
 
-export { r as EnumFileSystemErrorCode, _errcodeWith, _isFsErrorCode, _setErrorCode, _setErrorProps, errcode as default, errcode, isNotFoundError };
+export { r as EnumFileSystemErrorCode, _isErrorCodeWith, _isFsErrorCode, _setErrorCode, _setErrorProps, errcode as default, errcode, isNotFoundError };
 //# sourceMappingURL=index.esm.mjs.map

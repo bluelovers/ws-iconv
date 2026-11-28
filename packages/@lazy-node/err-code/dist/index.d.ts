@@ -44,7 +44,7 @@ export type IErrorCodeInput<E extends (string & {}) = EnumFileSystemErrorCode> =
 /**
  * 帶有 code 欄位的錯誤結構型別，用於將未知錯誤 (Unknown Error) 收窄至指定錯誤碼
  */
-export type IErrcodeWith<E extends IErrorCodeInput> = {
+export type IErrorCodeWith<E extends IErrorCodeInput> = {
 	code: ITSTypeAndStringLiteral<E>;
 };
 /**
@@ -54,7 +54,7 @@ export type IErrcodeWith<E extends IErrorCodeInput> = {
  * @param code - 目標錯誤碼
  * @returns 是否具備指定錯誤碼
  */
-export declare function _errcodeWith<E extends IErrorCodeInput>(error: unknown, code: E): error is IErrcodeWith<E>;
+export declare function _isErrorCodeWith<E extends IErrorCodeInput>(error: unknown, code: E): error is IErrorCodeWith<E>;
 /**
  * 為錯誤物件寫入 code 欄位，並回傳掛上該欄位的擴充型別
  *
@@ -62,7 +62,7 @@ export declare function _errcodeWith<E extends IErrorCodeInput>(error: unknown, 
  * @param code - 要寫入的錯誤碼
  * @returns 具備 code 欄位的錯誤物件
  */
-export declare function _setErrorCode<T extends Error, E extends IErrorCodeInput>(err: T, code: E): T & IErrcodeWith<E>;
+export declare function _setErrorCode<T extends Error, E extends IErrorCodeInput>(err: T, code: E): T & IErrorCodeWith<E>;
 /**
  * 將給定屬性 (Properties) 逐項寫入錯誤物件
  *
@@ -74,11 +74,11 @@ export declare function _setErrorProps<T extends Error, const P extends object =
 /**
  * 依輸入型別決定是否附加錯誤碼結構的條件型別 (Conditional Type)：非錯誤碼時維持空結構，避免誤掛 code 欄位
  */
-export type I_ErrcodeWith<C> = ([
+export type I_ErrorCodeWith<C> = ([
 	C
 ] extends [
 	IErrorCodeInput
-] ? IErrcodeWith<C> : {});
+] ? IErrorCodeWith<C> : {});
 /**
  * 為錯誤物件附加錯誤碼與額外屬性的多載入口 (Overload)
  *
@@ -94,9 +94,9 @@ export type I_ErrcodeWith<C> = ([
  * @see https://www.npmjs.com/package/err-code
  */
 export declare function errcode<T extends Error, const P extends object = {}>(err: T, props: P): ITSLogic_IsAnyOrUnknownOrNever<P, T, T & P>;
-export declare function errcode<T extends Error, E extends IErrorCodeInput>(err: T, code: E): T & I_ErrcodeWith<E>;
-export declare function errcode<T extends Error, E extends IErrorCodeInput, const P extends object = {}>(err: T, code: E, props?: P): ITSLogic_IsAnyOrUnknownOrNever<P, T, T & P> & I_ErrcodeWith<E>;
-export declare function errcode<T extends Error, E extends IErrorCodeInput, const P extends object = {}, C extends E | P = E | P>(err: T, code: C, props?: P): ITSLogic_IsAnyOrUnknownOrNever<P, T, T & P> & I_ErrcodeWith<C>;
+export declare function errcode<T extends Error, E extends IErrorCodeInput>(err: T, code: E): T & I_ErrorCodeWith<E>;
+export declare function errcode<T extends Error, E extends IErrorCodeInput, const P extends object = {}>(err: T, code: E, props?: P): ITSLogic_IsAnyOrUnknownOrNever<P, T, T & P> & I_ErrorCodeWith<E>;
+export declare function errcode<T extends Error, E extends IErrorCodeInput, const P extends object = {}, C extends E | P = E | P>(err: T, code: C, props?: P): ITSLogic_IsAnyOrUnknownOrNever<P, T, T & P> & I_ErrorCodeWith<C>;
 /**
  * 判斷字串是否為枚舉中已定義的檔案系統錯誤碼 (File System Error Code)
  *
@@ -110,7 +110,7 @@ export declare function _isFsErrorCode<E extends EnumFileSystemErrorCode>(code: 
  * @param error - 未知錯誤物件
  * @returns 是否為 ENOENT 錯誤
  */
-export declare function isNotFoundError(error: unknown): error is IErrcodeWith<EnumFileSystemErrorCode.ENOENT>;
+export declare function isNotFoundError(error: unknown): error is IErrorCodeWith<EnumFileSystemErrorCode.ENOENT>;
 
 export {
 	errcode as default,
