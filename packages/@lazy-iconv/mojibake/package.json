@@ -78,7 +78,7 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "ts-type": "^3.0.21"
+    "ts-type": "^3.0.23"
   },
   "publishConfig": {
     "access": "public"

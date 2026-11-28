@@ -91,7 +91,7 @@
     "fs-extra": "^11.4.1",
     "iconv-jschardet": "^2.0.39",
     "lodash": "^4.18.1",
-    "ts-type": "^3.0.21",
+    "ts-type": "^3.0.23",
     "tslib": "^2.9.1"
   },
   "devDependencies": {

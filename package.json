@@ -83,7 +83,7 @@
     "@bluelovers/jest-config": "^1.1.20",
     "picomatch": "^4.0.7",
     "tslib": "^2.9.1",
-    "upath2": "^3.1.26",
+    "upath2": "^3.1.27",
     "whatwg-encoding": "^3.1.1"
   },
   "devDependencies": {
@@ -93,7 +93,7 @@
     "@types/html-encoding-sniffer": "^3.0.2",
     "@types/jest": "^30.0.0",
     "@types/jsonfile": "^6.1.4",
-    "@types/lodash": "^4.17.27",
+    "@types/lodash": "^4.17.28",
     "@types/mime-types": "^3.0.1",
     "@types/node": "^26.6.11",
     "@types/picomatch": "^4.0.3",
@@ -102,7 +102,7 @@
     "fs-extra": "^11.4.1",
     "jest": "^30.5.2",
     "ts-jest": "^29.4.15",
-    "typescript": "^6.0.3",
-    "undici-types": "^8.13.1"
+    "typescript": "<7 >=6.0.3",
+    "undici-types": "^8.14.0"
   }
 }

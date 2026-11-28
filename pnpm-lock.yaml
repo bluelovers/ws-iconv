@@ -21,7 +21,7 @@ importers:
         specifier: ^2.9.1
         version: 2.9.1
       upath2:
-        specifier: ^3.1.26
+        specifier: ^3.1.27
         version: link:packages/upath2
       whatwg-encoding:
         specifier: ^3.1.1
@@ -46,8 +46,8 @@ importers:
         specifier: ^6.1.4
         version: 6.1.4
       '@types/lodash':
-        specifier: ^4.17.27
-        version: 4.17.27
+        specifier: ^4.17.28
+        version: 4.17.28
       '@types/mime-types':
         specifier: ^3.0.1
         version: 3.0.1
@@ -73,11 +73,11 @@ importers:
         specifier: ^29.4.15
         version: 29.4.15(@babel/core@7.29.0(supports-color@8.1.1))(@jest/transform@30.5.2(supports-color@8.1.1))(@jest/types@30.5.1)(babel-jest@30.5.2(@babel/core@7.29.0(supports-color@8.1.1))(supports-color@8.1.1))(jest-util@30.5.1)(jest@30.5.2(@types/node@26.6.11)(supports-color@8.1.1))(typescript@6.0.3)
       typescript:
-        specifier: ^6.0.3
+        specifier: <7 >=6.0.3
         version: 6.0.3
       undici-types:
-        specifier: ^8.13.1
-        version: 8.13.1
+        specifier: ^8.14.0
+        version: 8.14.0
 
   packages/@bluelovers/fs-json:
     dependencies:
@@ -115,8 +115,14 @@ importers:
   packages/@lazy-iconv/mojibake:
     dependencies:
       ts-type:
-        specifier: ^3.0.21
-        version: 3.0.21(ts-toolbelt@9.6.0)
+        specifier: ^3.0.23
+        version: 3.0.23(ts-toolbelt@9.6.0)
+
+  packages/@lazy-node/err-code:
+    dependencies:
+      ts-type:
+        specifier: ^3.0.23
+        version: 3.0.23(ts-toolbelt@9.6.0)
 
   packages/@lazy-node/is-writeable-path:
     dependencies:
@@ -155,8 +161,8 @@ importers:
         specifier: '*'
         version: 25.3.3
       ts-type:
-        specifier: ^3.0.21
-        version: 3.0.21(ts-toolbelt@9.6.0)
+        specifier: ^3.0.23
+        version: 3.0.23(ts-toolbelt@9.6.0)
       tslib:
         specifier: '>=2'
         version: 2.8.1
@@ -184,8 +190,8 @@ importers:
   packages/bom-encoding:
     dependencies:
       ts-type:
-        specifier: ^3.0.21
-        version: 3.0.21(ts-toolbelt@9.6.0)
+        specifier: ^3.0.23
+        version: 3.0.23(ts-toolbelt@9.6.0)
       tslib:
         specifier: ^2.9.1
         version: 2.9.1
@@ -205,8 +211,8 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0
       ts-type:
-        specifier: ^3.0.21
-        version: 3.0.21(ts-toolbelt@9.6.0)
+        specifier: ^3.0.23
+        version: 3.0.23(ts-toolbelt@9.6.0)
       tslib:
         specifier: ^2.9.1
         version: 2.9.1
@@ -256,8 +262,8 @@ importers:
         specifier: ^4.18.1
         version: 4.18.1
       ts-type:
-        specifier: ^3.0.21
-        version: 3.0.21(ts-toolbelt@9.6.0)
+        specifier: ^3.0.23
+        version: 3.0.23(ts-toolbelt@9.6.0)
       tslib:
         specifier: ^2.9.1
         version: 2.9.1
@@ -301,8 +307,8 @@ importers:
         specifier: ^1.0.32
         version: link:../path-is-same
       ts-type:
-        specifier: ^3.0.21
-        version: 3.0.21(ts-toolbelt@9.6.0)
+        specifier: ^3.0.23
+        version: 3.0.23(ts-toolbelt@9.6.0)
       tslib:
         specifier: ^2.9.1
         version: 2.9.1
@@ -313,8 +319,8 @@ importers:
         specifier: ^11.4.1
         version: 11.4.1
       ts-type:
-        specifier: ^3.0.21
-        version: 3.0.21(ts-toolbelt@9.6.0)
+        specifier: ^3.0.23
+        version: 3.0.23(ts-toolbelt@9.6.0)
       tslib:
         specifier: ^2.9.1
         version: 2.9.1
@@ -347,7 +353,7 @@ importers:
         specifier: ^0.7.3
         version: 0.7.3
       jschardet:
-        specifier: ^3.1.4
+        specifier: <4 >=3.1.4
         version: 3.1.4
       tslib:
         specifier: ^2.9.1
@@ -915,8 +921,8 @@ packages:
   '@types/jsonfile@6.1.4':
     resolution: {integrity: sha512-D5qGUYwjvnNNextdU59/+fI+spnwtTFmyQP0h+PfIOSkNfpU6AOICUOkm4i0OnSk+NyjdPJrxCDro0sJsWlRpQ==}
 
-  '@types/lodash@4.17.27':
-    resolution: {integrity: sha512-VenMRv/eKNrspX9v3H4dbmjsrnCOYdYBG3kxXKk3dG6X+urBGcj2Prww3xw1U5K4FV/mE4h5GbWd0szEKf+9ew==}
+  '@types/lodash@4.17.28':
+    resolution: {integrity: sha512-2iP9dTMtHQOGZq086o7CyIVz5h3hCS7xqG1dZg3hfbxqcB5/ZaFD+vOp9ebR8YlbCQr84OQjBiv/qgITjHSrYA==}
 
   '@types/luxon@3.7.1':
     resolution: {integrity: sha512-H3iskjFIAn5SlJU7OuxUmTEpebK6TKB8rxZShDslBMZJ5u9S//KM1sbdAisiSrqwLQncVjnpi2OK2J51h+4lsg==}
@@ -2161,8 +2167,8 @@ packages:
       '@types/node': '*'
       ts-toolbelt: ^9.6.0
 
-  ts-type@3.0.21:
-    resolution: {integrity: sha512-lJhnfmCN1mffL0wGFVkWjdbPODevNNBsVaii9JG5EGLTud2OQshIV4N9hBt9gW8GHxzBROtG2sMz7hS+2S3uYg==}
+  ts-type@3.0.23:
+    resolution: {integrity: sha512-KC+uekk7f8tJFNwCJCD6crXXf3nOp2bh/J8SxpKluYbTL8IuhsILDi74s2ScH4Fp/SCvh01gxlVs2KzQhyYLpQ==}
     peerDependencies:
       ts-toolbelt: ^9.6.0
 
@@ -2203,8 +2209,8 @@ packages:
   undici-types@7.18.2:
     resolution: {integrity: sha512-AsuCzffGHJybSaRrmr5eHr81mwJU3kjw6M+uprWvCXiNeN9SOGwQ3Jn8jb8m3Z6izVgknn1R0FTCEAP2QrLY/w==}
 
-  undici-types@8.13.1:
-    resolution: {integrity: sha512-wEtfquPVc1e9umZh73XVwnPauVuGQp20M/u/4ENuWMRkZ8NZx0ut6q3HLLdMUb9awNlxxHcsaGVhaerZu/2SSw==}
+  undici-types@8.14.0:
+    resolution: {integrity: sha512-adaTpowOLjSeKhwA1+gEN/F8Bw/wmKH7Csw+01zmDB1TAYJ+COEn/Cfb9RXSUdssbZOdPBRvI6wOubXyzbiotQ==}
 
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
@@ -2482,7 +2488,7 @@ snapshots:
       compare-func: 2.0.0
       emoji-regex: 10.6.0
       q: 1.5.1
-      ts-type: 3.0.21(ts-toolbelt@9.6.0)
+      ts-type: 3.0.23(ts-toolbelt@9.6.0)
     transitivePeerDependencies:
       - ts-toolbelt
 
@@ -2496,7 +2502,7 @@ snapshots:
       jest-cache-directory: 1.0.10
       jest-chain-transform: 0.0.8(@jest/transform@30.5.2(supports-color@8.1.1))
       regexp-helper-core: 2.0.13
-      ts-type: 3.0.21(ts-toolbelt@9.6.0)
+      ts-type: 3.0.23(ts-toolbelt@9.6.0)
     transitivePeerDependencies:
       - '@jest/transform'
       - '@types/bluebird'
@@ -2767,7 +2773,7 @@ snapshots:
   '@lazy-node/types-path@1.0.3(ts-toolbelt@9.6.0)':
     dependencies:
       '@types/node': 26.6.11
-      ts-type: 3.0.21(ts-toolbelt@9.6.0)
+      ts-type: 3.0.23(ts-toolbelt@9.6.0)
       tslib: 2.9.1
     transitivePeerDependencies:
       - ts-toolbelt
@@ -2846,7 +2852,7 @@ snapshots:
   '@ts-type/package-dts@3.0.17(ts-toolbelt@9.6.0)':
     dependencies:
       '@types/semver': 7.8.0
-      ts-type: 3.0.21(ts-toolbelt@9.6.0)
+      ts-type: 3.0.23(ts-toolbelt@9.6.0)
       tslib: 2.9.1
     transitivePeerDependencies:
       - ts-toolbelt
@@ -2900,7 +2906,7 @@ snapshots:
     dependencies:
       '@types/node': 26.6.11
 
-  '@types/lodash@4.17.27': {}
+  '@types/lodash@4.17.28': {}
 
   '@types/luxon@3.7.1': {}
 
@@ -3007,7 +3013,7 @@ snapshots:
     dependencies:
       fs-extra: 11.4.1
       sort-object-keys2: 3.0.10
-      ts-type: 3.0.21(ts-toolbelt@9.6.0)
+      ts-type: 3.0.23(ts-toolbelt@9.6.0)
       tslib: 2.9.1
       upath2: 3.1.25(ts-toolbelt@9.6.0)
     transitivePeerDependencies:
@@ -3051,7 +3057,7 @@ snapshots:
     dependencies:
       '@lazy-node/semver-part': 1.0.34
       debug-color2: 1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.11)(debug@4.4.3(supports-color@8.1.1))(ts-toolbelt@9.6.0)
-      ts-type: 3.0.21(ts-toolbelt@9.6.0)
+      ts-type: 3.0.23(ts-toolbelt@9.6.0)
       tslib: 2.9.1
     transitivePeerDependencies:
       - '@types/bluebird'
@@ -3113,7 +3119,7 @@ snapshots:
     dependencies:
       deep-eql: 4.0.0
       lodash: 4.18.1
-      ts-type: 3.0.21(ts-toolbelt@9.6.0)
+      ts-type: 3.0.23(ts-toolbelt@9.6.0)
     transitivePeerDependencies:
       - ts-toolbelt
 
@@ -3271,7 +3277,7 @@ snapshots:
 
   crlf-normalize@1.0.26(ts-toolbelt@9.6.0):
     dependencies:
-      ts-type: 3.0.21(ts-toolbelt@9.6.0)
+      ts-type: 3.0.23(ts-toolbelt@9.6.0)
     transitivePeerDependencies:
       - ts-toolbelt
 
@@ -4305,7 +4311,7 @@ snapshots:
       tslib: 2.9.1
       typedarray-dts: 1.0.0
 
-  ts-type@3.0.21(ts-toolbelt@9.6.0):
+  ts-type@3.0.23(ts-toolbelt@9.6.0):
     dependencies:
       '@types/node': 26.6.11
       ts-toolbelt: 9.6.0
@@ -4333,7 +4339,7 @@ snapshots:
 
   undici-types@7.18.2: {}
 
-  undici-types@8.13.1: {}
+  undici-types@8.14.0: {}
 
   undici-types@8.9.0: {}
 
