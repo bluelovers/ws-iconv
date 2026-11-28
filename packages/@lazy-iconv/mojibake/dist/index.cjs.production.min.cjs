@@ -8,9 +8,7 @@ const e = /*#__PURE__*/ new Map([ [ 0x20AC, 0x80 ], [ 0x201A, 0x82 ], [ 0x0192, 
   fatal: !0
 });
 
-let r = /*#__PURE__*/ function(e) {
-  return e.none = "none", e.roundTrip = "round-trip", e.gapFill = "gap-fill", e;
-}({});
+var r;
 
 function _charToByte(n) {
   const t = n.codePointAt(0);
@@ -106,13 +104,13 @@ function _applyWordRescue(e, n, o, r) {
       if (!_wordCandidateFits(l, s)) continue;
       const u = _contsFromCodePoint(s);
       if (null === u) continue;
-      const f = _charScore(s);
-      if (f <= 0) continue;
-      const a = n[o + r + i];
-      a.some(e => e.char === t[i]) || a.push({
+      const a = _charScore(s);
+      if (a <= 0) continue;
+      const f = n[o + r + i];
+      f.some(e => e.char === t[i]) || f.push({
         conts: u,
         char: t[i],
-        score: f + 6
+        score: a + 6
       });
     }
   }
@@ -148,10 +146,10 @@ function _repairRunSegment(e) {
     return t || o;
   }(e, o)) return {
     text: o,
-    method: r.roundTrip,
+    method: "round-trip",
     confidence: t ? 0.95 : 0.8
   };
-  const i = t || function _hasLeadContAdjacency(e) {
+  const r = t || function _hasLeadContAdjacency(e) {
     for (let n = 0; n + 1 < e.length; n++) if (_isLeadLike(e[n]) && e[n + 1] >= 0xA0 && e[n + 1] <= 0xBF) return !0;
     return !1;
   }(n) || function _countDistinctLeadLike(e) {
@@ -159,8 +157,8 @@ function _repairRunSegment(e) {
     for (const t of e) _isLeadLike(t) && n.add(t);
     return n.size;
   }(n) >= 2;
-  if (!i) return null;
-  const c = function _detectGaps(e) {
+  if (!r) return null;
+  const i = function _detectGaps(e) {
     const n = [];
     let t = 0;
     for (;t < e.length; ) {
@@ -191,8 +189,8 @@ function _repairRunSegment(e) {
     }
     return n;
   }(n);
-  if (null === c || 0 === c.length) return null;
-  const l = function _beamFill(e, n, t) {
+  if (null === i || 0 === i.length) return null;
+  const c = function _beamFill(e, n, t) {
     const o = n.map(e => function _enumerateGapCandidates(e) {
       const n = e.present, t = [], o = new Set, r = [], chooseSlots = (n, t, o) => {
         if (0 !== t) for (let r = n; r + t - 1 < e.needed; r++) chooseSlots(r + 1, t - 1, [ ...o, r ]); else r.push([ ...o ]);
@@ -215,10 +213,10 @@ function _repairRunSegment(e) {
           if (s >= 0xD800 && s <= 0xDFFF) continue;
           const u = _charScore(s);
           if (u <= 0) continue;
-          const f = String.fromCodePoint(s);
-          o.has(f) || (o.add(f), t.push({
+          const a = String.fromCodePoint(s);
+          o.has(a) || (o.add(a), t.push({
             conts: i,
-            char: f,
+            char: a,
             score: u
           }));
         }
@@ -257,29 +255,27 @@ function _repairRunSegment(e) {
       }
       return 0 === t ? n : t >= 2 && _wordBonus(e) >= 1;
     }(c, t) ? c : null;
-  }(n, c, t);
-  if (null === l) return null;
-  const s = Math.min(0.8, Math.max(0.1, 0.35 + 0.15 * _wordBonus(l) - 0.03 * Math.max(0, c.length - 1)));
-  return {
-    text: l,
-    method: r.gapFill,
-    confidence: s
+  }(n, i, t);
+  return null === c ? null : {
+    text: c,
+    method: "gap-fill",
+    confidence: Math.min(0.8, Math.max(0.1, 0.35 + 0.15 * _wordBonus(c) - 0.03 * Math.max(0, i.length - 1)))
   };
 }
 
 function _repairSplitBy(e, n, t) {
-  const o = [], i = [];
-  let c = "";
+  const o = [], r = [];
+  let i = "";
   const flush = () => {
-    if ("" === c) return;
-    const e = t(c);
-    null === e ? o.push(c) : (i.push(e), o.push(e.text)), c = "";
+    if ("" === i) return;
+    const e = t(i);
+    null === e ? o.push(i) : (r.push(e), o.push(e.text)), i = "";
   };
-  for (const t of e) n(t) ? (flush(), o.push(t)) : c += t;
-  return flush(), 0 === i.length ? null : {
+  for (const t of e) n(t) ? (flush(), o.push(t)) : i += t;
+  return flush(), 0 === r.length ? null : {
     text: o.join(""),
-    method: i.some(e => e.method === r.gapFill) ? r.gapFill : r.roundTrip,
-    confidence: Math.min(...i.map(e => e.confidence))
+    method: r.some(e => "gap-fill" === e.method) ? "gap-fill" : "round-trip",
+    confidence: Math.min(...r.map(e => e.confidence))
   };
 }
 
@@ -307,24 +303,27 @@ function _repairLine(e) {
 
 function repairMojibake(e) {
   const n = e.split("\n"), t = [];
-  let o = !1, i = r.none, c = 1;
+  let o = !1, r = "none", i = 1;
   for (const e of n) {
     const n = _repairLine(e);
-    null !== n ? (o = !0, t.push(n.text), i = r.gapFill === n.method ? r.gapFill : i === r.none ? n.method : i, 
-    c = Math.min(c, n.confidence)) : t.push(e);
+    null !== n ? (o = !0, t.push(n.text), r = "gap-fill" === n.method ? "gap-fill" : "none" === r ? n.method : r, 
+    i = Math.min(i, n.confidence)) : t.push(e);
   }
   return o ? {
     text: t.join("\n"),
-    method: i,
-    confidence: c,
+    method: r,
+    confidence: i,
     changed: !0
   } : {
     text: e,
-    method: r.none,
+    method: "none",
     confidence: 0,
     changed: !1
   };
 }
+
+exports.EnumMojibakeRepairMethod = void 0, (r = exports.EnumMojibakeRepairMethod || (exports.EnumMojibakeRepairMethod = {})).none = "none", 
+r.roundTrip = "round-trip", r.gapFill = "gap-fill";
 
 const i = [ {
   label: "utf-8",
@@ -394,8 +393,8 @@ function forEachEncodingPair(e, n) {
   }
 }
 
-exports.EnumMojibakeRepairMethod = r, exports.MOJIBAKE_ENCODINGS = i, exports.decodeBytes = decodeBytes, 
-exports.default = repairMojibake, exports.encodeToBytes = encodeToBytes, exports.generateMojibake = function generateMojibake(e) {
+exports.MOJIBAKE_ENCODINGS = i, exports.decodeBytes = decodeBytes, exports.default = repairMojibake, 
+exports.encodeToBytes = encodeToBytes, exports.generateMojibake = function generateMojibake(e) {
   const n = [];
   return forEachEncodingPair(e, (e, t, o) => {
     n.push({

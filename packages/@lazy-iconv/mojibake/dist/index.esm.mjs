@@ -2,9 +2,7 @@ const n = /*#__PURE__*/ new Map([ [ 0x20AC, 0x80 ], [ 0x201A, 0x82 ], [ 0x0192, 
   fatal: !0
 });
 
-let r = /*#__PURE__*/ function(n) {
-  return n.none = "none", n.roundTrip = "round-trip", n.gapFill = "gap-fill", n;
-}({});
+var r;
 
 function _charToByte(e) {
   const t = e.codePointAt(0);
@@ -142,10 +140,10 @@ function _repairRunSegment(n) {
     return t || o;
   }(n, o)) return {
     text: o,
-    method: r.roundTrip,
+    method: "round-trip",
     confidence: t ? 0.95 : 0.8
   };
-  const i = t || function _hasLeadContAdjacency(n) {
+  const r = t || function _hasLeadContAdjacency(n) {
     for (let e = 0; e + 1 < n.length; e++) if (_isLeadLike(n[e]) && n[e + 1] >= 0xA0 && n[e + 1] <= 0xBF) return !0;
     return !1;
   }(e) || function _countDistinctLeadLike(n) {
@@ -153,8 +151,8 @@ function _repairRunSegment(n) {
     for (const t of n) _isLeadLike(t) && e.add(t);
     return e.size;
   }(e) >= 2;
-  if (!i) return null;
-  const c = function _detectGaps(n) {
+  if (!r) return null;
+  const i = function _detectGaps(n) {
     const e = [];
     let t = 0;
     for (;t < n.length; ) {
@@ -185,8 +183,8 @@ function _repairRunSegment(n) {
     }
     return e;
   }(e);
-  if (null === c || 0 === c.length) return null;
-  const l = function _beamFill(n, e, t) {
+  if (null === i || 0 === i.length) return null;
+  const c = function _beamFill(n, e, t) {
     const o = e.map(n => function _enumerateGapCandidates(n) {
       const e = n.present, t = [], o = new Set, r = [], chooseSlots = (e, t, o) => {
         if (0 !== t) for (let r = e; r + t - 1 < n.needed; r++) chooseSlots(r + 1, t - 1, [ ...o, r ]); else r.push([ ...o ]);
@@ -251,29 +249,27 @@ function _repairRunSegment(n) {
       }
       return 0 === t ? e : t >= 2 && _wordBonus(n) >= 1;
     }(c, t) ? c : null;
-  }(e, c, t);
-  if (null === l) return null;
-  const s = Math.min(0.8, Math.max(0.1, 0.35 + 0.15 * _wordBonus(l) - 0.03 * Math.max(0, c.length - 1)));
-  return {
-    text: l,
-    method: r.gapFill,
-    confidence: s
+  }(e, i, t);
+  return null === c ? null : {
+    text: c,
+    method: "gap-fill",
+    confidence: Math.min(0.8, Math.max(0.1, 0.35 + 0.15 * _wordBonus(c) - 0.03 * Math.max(0, i.length - 1)))
   };
 }
 
 function _repairSplitBy(n, e, t) {
-  const o = [], i = [];
-  let c = "";
+  const o = [], r = [];
+  let i = "";
   const flush = () => {
-    if ("" === c) return;
-    const n = t(c);
-    null === n ? o.push(c) : (i.push(n), o.push(n.text)), c = "";
+    if ("" === i) return;
+    const n = t(i);
+    null === n ? o.push(i) : (r.push(n), o.push(n.text)), i = "";
   };
-  for (const t of n) e(t) ? (flush(), o.push(t)) : c += t;
-  return flush(), 0 === i.length ? null : {
+  for (const t of n) e(t) ? (flush(), o.push(t)) : i += t;
+  return flush(), 0 === r.length ? null : {
     text: o.join(""),
-    method: i.some(n => n.method === r.gapFill) ? r.gapFill : r.roundTrip,
-    confidence: Math.min(...i.map(n => n.confidence))
+    method: r.some(n => "gap-fill" === n.method) ? "gap-fill" : "round-trip",
+    confidence: Math.min(...r.map(n => n.confidence))
   };
 }
 
@@ -301,24 +297,28 @@ function _repairLine(n) {
 
 function repairMojibake(n) {
   const e = n.split("\n"), t = [];
-  let o = !1, i = r.none, c = 1;
+  let o = !1, r = "none", i = 1;
   for (const n of e) {
     const e = _repairLine(n);
-    null !== e ? (o = !0, t.push(e.text), i = r.gapFill === e.method ? r.gapFill : i === r.none ? e.method : i, 
-    c = Math.min(c, e.confidence)) : t.push(n);
+    null !== e ? (o = !0, t.push(e.text), r = "gap-fill" === e.method ? "gap-fill" : "none" === r ? e.method : r, 
+    i = Math.min(i, e.confidence)) : t.push(n);
   }
   return o ? {
     text: t.join("\n"),
-    method: i,
-    confidence: c,
+    method: r,
+    confidence: i,
     changed: !0
   } : {
     text: n,
-    method: r.none,
+    method: "none",
     confidence: 0,
     changed: !1
   };
 }
+
+!function(n) {
+  n.none = "none", n.roundTrip = "round-trip", n.gapFill = "gap-fill";
+}(r || (r = {}));
 
 const i = [ {
   label: "utf-8",

@@ -17,12 +17,12 @@ const UTF8_DECODER = /*#__PURE__*/new TextDecoder('utf-8', {
   fatal: true
 });
 
-let EnumMojibakeRepairMethod = /*#__PURE__*/function (EnumMojibakeRepairMethod) {
+exports.EnumMojibakeRepairMethod = void 0;
+(function (EnumMojibakeRepairMethod) {
   EnumMojibakeRepairMethod["none"] = "none";
   EnumMojibakeRepairMethod["roundTrip"] = "round-trip";
   EnumMojibakeRepairMethod["gapFill"] = "gap-fill";
-  return EnumMojibakeRepairMethod;
-}({});
+})(exports.EnumMojibakeRepairMethod || (exports.EnumMojibakeRepairMethod = {}));
 /**
  * 字元 → 誤讀前的 byte。
  *
@@ -532,7 +532,7 @@ function _repairRunSegment(segment) {
   if (decoded !== null && _repairRoundTripOutput(segment, decoded)) {
     return {
       text: decoded,
-      method: EnumMojibakeRepairMethod.roundTrip,
+      method: "round-trip" /* EnumMojibakeRepairMethod.roundTrip */,
       confidence: marker ? 0.95 : 0.8
     };
   }
@@ -545,7 +545,7 @@ function _repairRunSegment(segment) {
   const confidence = Math.min(0.8, Math.max(0.1, 0.35 + _wordBonus(filled) * 0.15 - Math.max(0, gaps.length - 1) * 0.03));
   return {
     text: filled,
-    method: EnumMojibakeRepairMethod.gapFill,
+    method: "gap-fill" /* EnumMojibakeRepairMethod.gapFill */,
     confidence
   };
 }
@@ -588,7 +588,7 @@ function _repairSplitBy(source, isBoundary, repairChunk) {
   if (applied.length === 0) return null;
   return {
     text: pieces.join(''),
-    method: applied.some(a => a.method === EnumMojibakeRepairMethod.gapFill) ? EnumMojibakeRepairMethod.gapFill : EnumMojibakeRepairMethod.roundTrip,
+    method: applied.some(a => a.method === "gap-fill" /* EnumMojibakeRepairMethod.gapFill */) ? "gap-fill" /* EnumMojibakeRepairMethod.gapFill */ : "round-trip" /* EnumMojibakeRepairMethod.roundTrip */,
     confidence: Math.min(...applied.map(a => a.confidence))
   };
 }
@@ -664,7 +664,7 @@ function repairMojibake(text) {
   const lines = text.split('\n');
   const repaired = [];
   let anyChanged = false;
-  let weakestMethod = EnumMojibakeRepairMethod.none;
+  let weakestMethod = "none" /* EnumMojibakeRepairMethod.none */;
   let minConfidence = 1;
   for (const line of lines) {
     const result = _repairLine(line);
@@ -674,13 +674,13 @@ function repairMojibake(text) {
     }
     anyChanged = true;
     repaired.push(result.text);
-    weakestMethod = EnumMojibakeRepairMethod.gapFill === result.method ? EnumMojibakeRepairMethod.gapFill : weakestMethod === EnumMojibakeRepairMethod.none ? result.method : weakestMethod;
+    weakestMethod = "gap-fill" /* EnumMojibakeRepairMethod.gapFill */ === result.method ? "gap-fill" /* EnumMojibakeRepairMethod.gapFill */ : weakestMethod === "none" /* EnumMojibakeRepairMethod.none */ ? result.method : weakestMethod;
     minConfidence = Math.min(minConfidence, result.confidence);
   }
   if (!anyChanged) {
     return {
       text,
-      method: EnumMojibakeRepairMethod.none,
+      method: "none" /* EnumMojibakeRepairMethod.none */,
       confidence: 0,
       changed: false
     };
@@ -849,7 +849,6 @@ function repairMojibakeByEncodings(text, limit = 8) {
   return scored.slice(0, limit).map(item => item.candidate);
 }
 
-exports.EnumMojibakeRepairMethod = EnumMojibakeRepairMethod;
 exports.MOJIBAKE_ENCODINGS = MOJIBAKE_ENCODINGS;
 exports.decodeBytes = decodeBytes;
 exports.default = repairMojibake;
