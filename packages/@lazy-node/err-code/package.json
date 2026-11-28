@@ -77,10 +77,10 @@
     "tsc:default": "tsc -p tsconfig.json",
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
-  "publishConfig": {
-    "access": "public"
-  },
   "dependencies": {
     "ts-type": "^3.0.23"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

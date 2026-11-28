@@ -1,31 +1,38 @@
-let E = /*#__PURE__*/ function(E) {
-  return E.ENOENT = "ENOENT", E.EEXIST = "EEXIST", E.EISDIR = "EISDIR", E.ENOTDIR = "ENOTDIR", 
-  E.ENOTEMPTY = "ENOTEMPTY", E.EACCES = "EACCES", E.EPERM = "EPERM", E.EROFS = "EROFS", 
-  E.EBUSY = "EBUSY", E.EMFILE = "EMFILE", E.ENFILE = "ENFILE", E.ENOSPC = "ENOSPC", 
-  E.ELOOP = "ELOOP", E.EXDEV = "EXDEV", E.EINVAL = "EINVAL", E.ENAMETOOLONG = "ENAMETOOLONG", 
-  E;
-}({});
+var r;
 
-function _errcodeWith(E, r) {
-  return (null == E ? void 0 : E.code) === r;
+function _errcodeWith(r, E) {
+  return (null == r ? void 0 : r.code) === E;
 }
 
-function _setErrorCode(E, r) {
-  return E.code = r, E;
+function _setErrorCode(r, E) {
+  return r.code = E, r;
 }
 
-function _setErrorProps(E, r) {
-  for (const o in r) E[o] = r[o];
-  return E;
+function _setErrorProps(r, E) {
+  for (const o in E) r[o] = E[o];
+  return r;
 }
 
-function _isFsErrorCode(r) {
-  return !!E[r];
+function errcode(r, E, o) {
+  if ("object" != typeof r || null === r) throw new TypeError(`err must be an error object: ${r}`);
+  return "object" == typeof E && null !== E && (o = E, E = void 0), o && _setErrorProps(r, o), 
+  E && _setErrorCode(r, E), r;
 }
 
-function isNotFoundError(r) {
-  return _errcodeWith(r, E.ENOENT);
+function _isFsErrorCode(E) {
+  return !!r[E];
 }
 
-export { E as EnumFileSystemErrorCode, _errcodeWith, _isFsErrorCode, _setErrorCode, _setErrorProps, isNotFoundError as default, isNotFoundError };
+function isNotFoundError(E) {
+  return _errcodeWith(E, r.ENOENT);
+}
+
+!function(r) {
+  r.ENOENT = "ENOENT", r.EEXIST = "EEXIST", r.EISDIR = "EISDIR", r.ENOTDIR = "ENOTDIR", 
+  r.ENOTEMPTY = "ENOTEMPTY", r.EACCES = "EACCES", r.EPERM = "EPERM", r.EROFS = "EROFS", 
+  r.EBUSY = "EBUSY", r.EMFILE = "EMFILE", r.ENFILE = "ENFILE", r.ENOSPC = "ENOSPC", 
+  r.ELOOP = "ELOOP", r.EXDEV = "EXDEV", r.EINVAL = "EINVAL", r.ENAMETOOLONG = "ENAMETOOLONG";
+}(r || (r = {}));
+
+export { r as EnumFileSystemErrorCode, _errcodeWith, _isFsErrorCode, _setErrorCode, _setErrorProps, errcode as default, errcode, isNotFoundError };
 //# sourceMappingURL=index.esm.mjs.map

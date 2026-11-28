@@ -1,4 +1,4 @@
-import { ITSLogic_IsAnyOrUnknownOrNever, ITSPropertyKeyOrIndex, ITSTypeAndStringLiteral } from 'ts-type';
+import { ITSLogic_IsAnyOrUnknownOrNever, ITSTypeAndStringLiteral } from 'ts-type';
 
 /**
  * 常見檔案系統錯誤碼集合，對應 POSIX errno 的字串語意
@@ -70,7 +70,33 @@ export declare function _setErrorCode<T extends Error, E extends IErrorCodeInput
  * @param props - 要附加的屬性集合
  * @returns 寫入後的錯誤物件
  */
-export declare function _setErrorProps<T extends Error, P extends Record<ITSPropertyKeyOrIndex, unknown>>(err: T, props: P): ITSLogic_IsAnyOrUnknownOrNever<P, T, T & P>;
+export declare function _setErrorProps<T extends Error, const P extends object = {}>(err: T, props: P): ITSLogic_IsAnyOrUnknownOrNever<P, T, T & P>;
+/**
+ * 依輸入型別決定是否附加錯誤碼結構的條件型別 (Conditional Type)：非錯誤碼時維持空結構，避免誤掛 code 欄位
+ */
+export type I_ErrcodeWith<C> = ([
+	C
+] extends [
+	IErrorCodeInput
+] ? IErrcodeWith<C> : {});
+/**
+ * 為錯誤物件附加錯誤碼與額外屬性的多載入口 (Overload)
+ *
+ * 支援三種呼叫形式：(err, code)、(err, props)、(err, code, props)；
+ * 第二參數為物件時視為僅傳入屬性集合
+ *
+ * @param err - 目標錯誤物件
+ * @param code - 要寫入的錯誤碼
+ * @param props - 要附加的屬性集合
+ * @returns 具備錯誤碼與屬性的錯誤物件
+ *
+ * @see https://github.com/IndigoUnited/js-err-code
+ * @see https://www.npmjs.com/package/err-code
+ */
+export declare function errcode<T extends Error, const P extends object = {}>(err: T, props: P): ITSLogic_IsAnyOrUnknownOrNever<P, T, T & P>;
+export declare function errcode<T extends Error, E extends IErrorCodeInput>(err: T, code: E): T & I_ErrcodeWith<E>;
+export declare function errcode<T extends Error, E extends IErrorCodeInput, const P extends object = {}>(err: T, code: E, props?: P): ITSLogic_IsAnyOrUnknownOrNever<P, T, T & P> & I_ErrcodeWith<E>;
+export declare function errcode<T extends Error, E extends IErrorCodeInput, const P extends object = {}, C extends E | P = E | P>(err: T, code: C, props?: P): ITSLogic_IsAnyOrUnknownOrNever<P, T, T & P> & I_ErrcodeWith<C>;
 /**
  * 判斷字串是否為枚舉中已定義的檔案系統錯誤碼 (File System Error Code)
  *
@@ -87,7 +113,7 @@ export declare function _isFsErrorCode<E extends EnumFileSystemErrorCode>(code: 
 export declare function isNotFoundError(error: unknown): error is IErrcodeWith<EnumFileSystemErrorCode.ENOENT>;
 
 export {
-	isNotFoundError as default,
+	errcode as default,
 };
 
 export {};

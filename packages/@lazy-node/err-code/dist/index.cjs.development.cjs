@@ -2,7 +2,8 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-let EnumFileSystemErrorCode = /*#__PURE__*/function (EnumFileSystemErrorCode) {
+exports.EnumFileSystemErrorCode = void 0;
+(function (EnumFileSystemErrorCode) {
   EnumFileSystemErrorCode["ENOENT"] = "ENOENT";
   EnumFileSystemErrorCode["EEXIST"] = "EEXIST";
   EnumFileSystemErrorCode["EISDIR"] = "EISDIR";
@@ -19,8 +20,7 @@ let EnumFileSystemErrorCode = /*#__PURE__*/function (EnumFileSystemErrorCode) {
   EnumFileSystemErrorCode["EXDEV"] = "EXDEV";
   EnumFileSystemErrorCode["EINVAL"] = "EINVAL";
   EnumFileSystemErrorCode["ENAMETOOLONG"] = "ENAMETOOLONG";
-  return EnumFileSystemErrorCode;
-}({});
+})(exports.EnumFileSystemErrorCode || (exports.EnumFileSystemErrorCode = {}));
 /**
  * 型別守衛 (Type Guard)：判斷未知錯誤的 code 是否等於指定錯誤碼
  *
@@ -55,6 +55,22 @@ function _setErrorProps(err, props) {
   }
   return err;
 }
+function errcode(err, code, props) {
+  if (typeof err !== 'object' || err === null) {
+    throw new TypeError(`err must be an error object: ${err}`);
+  }
+  if (typeof code === 'object' && code !== null) {
+    props = code;
+    code = void 0;
+  }
+  if (props) {
+    _setErrorProps(err, props);
+  }
+  if (code) {
+    _setErrorCode(err, code);
+  }
+  return err;
+}
 /**
  * 判斷字串是否為枚舉中已定義的檔案系統錯誤碼 (File System Error Code)
  *
@@ -62,7 +78,7 @@ function _setErrorProps(err, props) {
  * @returns 是否為已定義的錯誤碼
  */
 function _isFsErrorCode(code) {
-  return !!EnumFileSystemErrorCode[code];
+  return !!exports.EnumFileSystemErrorCode[code];
 }
 /**
  * 判斷錯誤是否為檔案不存在 (ENOENT)
@@ -71,14 +87,14 @@ function _isFsErrorCode(code) {
  * @returns 是否為 ENOENT 錯誤
  */
 function isNotFoundError(error) {
-  return _errcodeWith(error, EnumFileSystemErrorCode.ENOENT);
+  return _errcodeWith(error, exports.EnumFileSystemErrorCode.ENOENT);
 }
 
-exports.EnumFileSystemErrorCode = EnumFileSystemErrorCode;
 exports._errcodeWith = _errcodeWith;
 exports._isFsErrorCode = _isFsErrorCode;
 exports._setErrorCode = _setErrorCode;
 exports._setErrorProps = _setErrorProps;
-exports.default = isNotFoundError;
+exports.default = errcode;
+exports.errcode = errcode;
 exports.isNotFoundError = isNotFoundError;
 //# sourceMappingURL=index.cjs.development.cjs.map
