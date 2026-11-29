@@ -13,7 +13,7 @@ var util = require('@/util');
  *
  * @param path - JSON 路徑 (例如: ['a', 'b'] 或 ['editor', 'tabSize'])
  * @returns 鍵值字串 (JSON 格式)
- * @throws TypeError 如果 path 不是陣列
+ * @throws TypeError 當 path 為空或不是陣列時
  */
 function _pathToKey(path) {
   const key = JSON.stringify(path);
@@ -80,7 +80,7 @@ function* _eachStaging(staging, opts) {
  * @param staging - 暫存區輸入來源
  * @param opts - 建立選項
  * @returns 新的暫存區 Map
- * @throws TypeError 當輸入不是物件、或為 undefined 且指定 throwIfUndefined 時
+ * @throws TypeError 當輸入不是物件、或輸入為 null / undefined 且指定 throwIfUndefined 時
  */
 function newStagingMap(staging, opts) {
   if (typeof staging !== 'undefined' && staging !== null) {
@@ -126,9 +126,11 @@ class JsonHandler {
   /**
    * 建立一個 JsonHandler 實例
    *
+   * 解析錯誤不會中斷建立，可經 getErrors() 取得；
+   * verbose 開啟時輸出警告
+   *
    * @param text - JSON 文字 (可包含註解或尾隨逗號)
    * @param options - 選項
-   * @throws JsonHandlerError 如果解析失敗且有嚴重錯誤
    */
   constructor(text, options$1 = {}) {
     this.staging = new Map();
@@ -152,11 +154,11 @@ class JsonHandler {
   /**
    * 取得解析後的資料
    *
-   * @param raw - 若為 true，清除錯誤並重新解析
+   * @param refreshErrors - 若為 true，重新解析前清空既有的解析錯誤並重新收集；預設 false 不更新錯誤清單
    * @returns 解析後的 JSON 物件
    */
-  getParsedData(raw) {
-    return jsoncParser.parse(this.sourceText, raw ? this.parseErrors = [] : [], this.parseOptions);
+  getParsedData(refreshErrors) {
+    return jsoncParser.parse(this.sourceText, refreshErrors ? this.parseErrors = [] : [], this.parseOptions);
   }
   /**
    * 從解析後的物件中取得指定路徑的值 (不含暫存區)
@@ -252,8 +254,14 @@ class JsonHandler {
    *
    * 與 overwriteStaged 不同，此方法保留現有暫存區的修改
    *
-   * @param staging - 外部暫存區來源 (JsonHandler 或 Map)
+   * @param staging - 外部暫存區來源：IStagingMap | IStagingIterable | JsonHandler
    * @returns 當前 JsonHandler 實例（支援鏈式呼叫）
+   * @example
+   * ```ts
+   * handler.applyStaged(new Map([['a', 1]])); // IStagingMap
+   * handler.applyStaged([['a', 1]]); // IStagingIterable（[鍵, 值] 元組）
+   * handler.applyStaged(otherHandler); // JsonHandler 實例（取其暫存修改）
+   * ```
    */
   applyStaged(staging) {
     for (const entry of _eachStaging(newStagingMap(staging), {
@@ -264,7 +272,7 @@ class JsonHandler {
     return this;
   }
   /**
-   * 取得所有暫存區的修改 (deep copy)
+   * 取得所有暫存區的修改 (新的 Map 複本，值仍為原始參照)
    *
    * @returns 新的 Map 包含所有暫存區的鍵值對
    */
@@ -274,7 +282,7 @@ class JsonHandler {
   /**
    * 檢查暫存區是否有變更
    *
-   * @returns 暫存區的大小（0 表示無變更）
+   * @returns 暫存區的大小（0 表示無變更；回傳數字而非布林值）
    */
   isStagedChanged() {
     return this.staging.size;
@@ -353,6 +361,19 @@ class JsonHandler {
     }
     const formatEdits = jsoncParser.format(currentText, undefined, this.formattingOptions);
     return jsoncParser.applyEdits(currentText, formatEdits);
+  }
+  /**
+   * 提交暫存區 — 將 stringify() 的結果存回原始文字並清空暫存區
+   *
+   * 提交後 sourceText 更新為最新文字，暫存修改隨之失效，
+   * 後續 get / stringify 讀寫的是已提交的內容
+   *
+   * @returns 提交後的 JsonHandler 實例
+   */
+  commit() {
+    this.stringify();
+    this.reset();
+    return this;
   }
   /**
    * 取得原始 JSON 文字

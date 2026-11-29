@@ -136,6 +136,9 @@ class JsonHandler {
     const s = n(t, void 0, this.formattingOptions);
     return e(t, s);
   }
+  commit() {
+    return this.stringify(), this.reset(), this;
+  }
   getSourceText() {
     return this.sourceText;
   }
