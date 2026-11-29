@@ -36,7 +36,7 @@ export * from '@/err';
  *
  * @param path - JSON 路徑 (例如: ['a', 'b'] 或 ['editor', 'tabSize'])
  * @returns 鍵值字串 (JSON 格式)
- * @throws TypeError 如果 path 不是陣列
+ * @throws TypeError 當 path 為空或不是陣列時
  */
 export function _pathToKey(path: IJSONPath): string
 {
@@ -122,7 +122,7 @@ export function* _eachStaging(staging: IStagingMap | IStagingIterable, opts?: IN
  * @param staging - 暫存區輸入來源
  * @param opts - 建立選項
  * @returns 新的暫存區 Map
- * @throws TypeError 當輸入不是物件、或為 undefined 且指定 throwIfUndefined 時
+ * @throws TypeError 當輸入不是物件、或輸入為 null / undefined 且指定 throwIfUndefined 時
  */
 export function newStagingMap(staging: IStagingInput, opts?: INewStagingMapOptions): IStagingMap
 {
@@ -183,7 +183,7 @@ export class JsonHandler<TJsonData = IJsonData>
 	/** 原始 JSON 文字 */
 	protected sourceText: string;
 
-	/** 解析後的 JSON 物件 (包含暫存區的修改) */
+	/** 原始 JSON 文字解析後的物件（不含暫存區的修改） */
 	protected parsedData: any;
 
 	/** 暫存區 - 存放未提交的修改 */
@@ -204,9 +204,11 @@ export class JsonHandler<TJsonData = IJsonData>
 	/**
 	 * 建立一個 JsonHandler 實例
 	 *
+	 * 解析錯誤不會中斷建立，可經 getErrors() 取得；
+	 * verbose 開啟時輸出警告
+	 *
 	 * @param text - JSON 文字 (可包含註解或尾隨逗號)
 	 * @param options - 選項
-	 * @throws JsonHandlerError 如果解析失敗且有嚴重錯誤
 	 */
 	constructor(text: string, options: IJsonHandlerOptions = {})
 	{
@@ -249,12 +251,12 @@ export class JsonHandler<TJsonData = IJsonData>
 	/**
 	 * 取得解析後的資料
 	 *
-	 * @param raw - 若為 true，清除錯誤並重新解析
+	 * @param refreshErrors - 若為 true，重新解析前清空既有的解析錯誤並重新收集；預設 false 不更新錯誤清單
 	 * @returns 解析後的 JSON 物件
 	 */
-	getParsedData(raw?: boolean): TJsonData
+	getParsedData(refreshErrors?: boolean): TJsonData
 	{
-		return parse(this.sourceText, raw ? (this.parseErrors = []) : [], this.parseOptions);
+		return parse(this.sourceText, refreshErrors ? (this.parseErrors = []) : [], this.parseOptions);
 	}
 
 	/**
@@ -380,8 +382,14 @@ export class JsonHandler<TJsonData = IJsonData>
 	 *
 	 * 與 overwriteStaged 不同，此方法保留現有暫存區的修改
 	 *
-	 * @param staging - 外部暫存區來源 (JsonHandler 或 Map)
+	 * @param staging - 外部暫存區來源：IStagingMap | IStagingIterable | JsonHandler
 	 * @returns 當前 JsonHandler 實例（支援鏈式呼叫）
+	 * @example
+	 * ```ts
+	 * handler.applyStaged(new Map([['a', 1]])); // IStagingMap
+	 * handler.applyStaged([['a', 1]]); // IStagingIterable（[鍵, 值] 元組）
+	 * handler.applyStaged(otherHandler); // JsonHandler 實例（取其暫存修改）
+	 * ```
 	 */
 	applyStaged(staging: IStagingInput)
 	{
@@ -394,7 +402,7 @@ export class JsonHandler<TJsonData = IJsonData>
 	}
 
 	/**
-	 * 取得所有暫存區的修改 (deep copy)
+	 * 取得所有暫存區的修改 (新的 Map 複本，值仍為原始參照)
 	 *
 	 * @returns 新的 Map 包含所有暫存區的鍵值對
 	 */
@@ -406,7 +414,7 @@ export class JsonHandler<TJsonData = IJsonData>
 	/**
 	 * 檢查暫存區是否有變更
 	 *
-	 * @returns 暫存區的大小（0 表示無變更）
+	 * @returns 暫存區的大小（0 表示無變更；回傳數字而非布林值）
 	 */
 	isStagedChanged()
 	{
@@ -503,6 +511,24 @@ export class JsonHandler<TJsonData = IJsonData>
 		/** 格式化最終結果 */
 		const formatEdits = format(currentText, undefined, this.formattingOptions);
 		return applyEdits(currentText, formatEdits);
+	}
+
+	/**
+	 * 提交暫存區 — 將 stringify() 的結果存回原始文字並清空暫存區
+	 *
+	 * 提交後 sourceText 更新為最新文字，暫存修改隨之失效，
+	 * 後續 get / stringify 讀寫的是已提交的內容
+	 *
+	 * @returns 提交後的 JsonHandler 實例
+	 */
+	commit()
+	{
+		this.stringify();
+
+		/** reset 會清空暫存區並依新文字重新解析，否則 get 仍會讀取過期的 parsedData */
+		this.reset();
+
+		return this;
 	}
 
 	/**
