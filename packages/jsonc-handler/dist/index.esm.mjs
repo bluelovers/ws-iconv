@@ -1,75 +1,19 @@
-import { createScanner as t, printParseErrorCode as n, parse as r, modify as e, applyEdits as s, format as o } from "jsonc-parser";
+import { parse as t, modify as r, applyEdits as e, format as n } from "jsonc-parser";
 
-function detectFormat(n) {
-  const r = {
-    insertSpaces: !0,
-    tabSize: 2,
-    keepLines: !0
-  };
-  n = n.slice(0, 2e3);
-  const e = t(n, !1);
-  let s, o = e.scan(), a = 0;
-  for (;17 !== o && a < 30; ) {
-    const t = e.getTokenValue();
-    if (14 === o) a++; else if (15 === o && 14 === s) {
-      var i;
-      const n = null === (i = t.match(/^\n?( +|\t+)$/)) || void 0 === i ? void 0 : i[1];
-      if (n) {
-        "\t" === n[0] ? r.insertSpaces = !1 : 2 !== n.length && 4 !== n.length || (r.insertSpaces = !0, 
-        r.tabSize = n.length);
-        break;
-      }
-    }
-    s = o, o = e.scan();
-  }
-  return r;
-}
+import { _handleJsonHandlerParseOptionsCore as s, _handleJsonHandlerFormattingOptionsCore as i, _handleJsonHandlerInstanceOptionsCore as a } from "@/options";
 
-class JsonHandlerError extends Error {
-  constructor(t, n, r) {
-    super(t), this.errors = n, this.originalText = r, this.name = "JsonHandlerError";
-  }
-  getErrorDetails() {
-    return this.errors.map(t => {
-      const r = n(t.error);
-      return `行 ${this.originalText.substring(0, t.offset).split("\n").length}: ${r} (位置: ${t.offset}, 長度: ${t.length})`;
-    });
-  }
-}
+import { _printLogs as o, _handleJsonHandlerParseErrorsToLogs as g } from "@/err";
 
-function _handleJsonHandlerParseErrorsToLogs(t) {
-  const r = [];
-  return t.length > 0 && r.push(`[JsonHandler] 解析 JSON 時發現 ${t.length} 個問題：\n` + t.map(t => `  - ${n(t.error)} (位置: ${t.offset})`).join("\n")), 
-  r;
-}
+export * from "@/err";
 
-function _printLogs(t, n) {
-  const r = "function" == typeof n ? n : t => console[n](t);
-  t.every((t, n) => (r(t), n < 5));
-}
+export * from "@/types";
 
-function _handleJsonHandlerParseOptionsCore(t = {}) {
-  var n, r;
-  return {
-    disallowComments: null !== (n = t.disallowComments) && void 0 !== n ? n : !1 === t.allowComments,
-    allowTrailingComma: !1 !== t.allowTrailingComma,
-    allowEmptyContent: null !== (r = t.allowEmptyContent) && void 0 !== r && r
-  };
-}
-
-function _handleJsonHandlerFormattingOptionsCore(t, n = {}) {
-  const r = detectFormat(t);
-  n = {
-    ...n
-  };
-  for (const t in r) void 0 === n[t] && (n[t] = r[t]);
-  return n;
-}
+export * from "@/util";
 
 function _pathToKey(t) {
-  const n = JSON.stringify(t);
-  if (null == t || !t.length || !Array.isArray(t)) throw new TypeError(`path should be Array. but got ${n}`);
-  return n;
+  const r = JSON.stringify(t);
+  if (null == t || !t.length || !Array.isArray(t)) throw new TypeError(`path should be Array. but got ${r}`);
+  return r;
 }
 
 function _keyToPath(t) {
@@ -77,77 +21,77 @@ function _keyToPath(t) {
 }
 
 function assertStagingEntry(t) {
-  var n, r;
-  if ("string" != typeof t.key || null === (n = t.key) || void 0 === n || !n.length) throw new TypeError(`staging entry key should be string. but got ${t.key}`);
-  if (null === (r = t.path) || void 0 === r || !r.length || !Array.isArray(t.path)) throw new TypeError(`staging entry path should be Array. but got ${t.path}`);
+  var r, e;
+  if ("string" != typeof t.key || null === (r = t.key) || void 0 === r || !r.length) throw new TypeError(`staging entry key should be string. but got ${t.key}`);
+  if (null === (e = t.path) || void 0 === e || !e.length || !Array.isArray(t.path)) throw new TypeError(`staging entry path should be Array. but got ${t.path}`);
 }
 
-function* _eachStaging(t, n) {
-  var r;
-  const e = null !== (r = null == n ? void 0 : n.verfiyEntry) && void 0 !== r && r;
-  for (const [n, r] of t) {
+function* _eachStaging(t, r) {
+  var e;
+  const n = null !== (e = null == r ? void 0 : r.verfiyEntry) && void 0 !== e && e;
+  for (const [r, e] of t) {
     const t = {
-      key: n,
-      value: r,
-      path: _keyToPath(n)
+      key: r,
+      value: e,
+      path: _keyToPath(r)
     };
-    e && assertStagingEntry(t), yield t;
+    n && assertStagingEntry(t), yield t;
   }
 }
 
-function newStagingMap(t, n) {
+function newStagingMap(t, r) {
   if (null != t) {
     if ("object" != typeof t) throw new TypeError(`input staging should be iterable or JsonHandler. but got ${typeof t}: ${t}`);
-    return t instanceof JsonHandler && (t = t.getStagedChanges()), null != n && n.verfiyEntry && _eachStaging(t, n), 
+    return t instanceof JsonHandler && (t = t.getStagedChanges()), null != r && r.verfiyEntry && _eachStaging(t, r), 
     new Map(t);
   }
-  if (null != n && n.throwIfUndefined) throw new TypeError("staging is undefined");
+  if (null != r && r.throwIfUndefined) throw new TypeError("staging is undefined");
   return new Map;
 }
 
 class JsonHandler {
-  constructor(t, n = {}) {
-    this.staging = new Map, this.parseErrors = [], this.sourceText = t, this.parseOptions = _handleJsonHandlerParseOptionsCore(n), 
-    this.reset(), n.staging && (this.staging = newStagingMap(n.staging)), this.formattingOptions = _handleJsonHandlerFormattingOptionsCore(t, n.formattingOptions), 
-    this.parseErrors.length > 0 && _printLogs(_handleJsonHandlerParseErrorsToLogs(this.parseErrors), "warn");
+  constructor(t, r = {}) {
+    this.staging = new Map, this.parseErrors = [], this.sourceText = t, this.parseOptions = s(r), 
+    this.reset(), r.staging && (this.staging = newStagingMap(r.staging)), this.formattingOptions = i(t, r.formattingOptions), 
+    this.instanceOptions = a(r), this.instanceOptions.verbose && this.parseErrors.length > 0 && o(g(this.parseErrors), "warn");
   }
   reset() {
     this.staging.clear(), this.parsedData = this.getParsedData(!0);
   }
-  getParsedData(t) {
-    return r(this.sourceText, t ? this.parseErrors = [] : [], this.parseOptions);
+  getParsedData(r) {
+    return t(this.sourceText, r ? this.parseErrors = [] : [], this.parseOptions);
   }
   getValueFromParsed(t) {
-    let n = this.parsedData;
-    for (const r of t) {
-      if (null == n) return;
-      n = n[r];
+    let r = this.parsedData;
+    for (const e of t) {
+      if (null == r) return;
+      r = r[e];
     }
-    return n;
+    return r;
   }
   get(t) {
-    const n = _pathToKey(t);
-    return this.staging.has(n) ? this.staging.get(n) : this.getValueFromParsed(t);
-  }
-  set(t, n) {
     const r = _pathToKey(t);
-    this.staging.set(r, n);
+    return this.staging.has(r) ? this.staging.get(r) : this.getValueFromParsed(t);
+  }
+  set(t, r) {
+    const e = _pathToKey(t);
+    this.staging.set(e, r);
   }
   delete(t) {
-    const n = _pathToKey(t), r = this.staging.delete(n);
-    return void 0 !== this.getValueFromParsed(t) ? (this.staging.set(n, void 0), !0) : r;
+    const r = _pathToKey(t), e = this.staging.delete(r);
+    return void 0 !== this.getValueFromParsed(t) ? (this.staging.set(r, void 0), !0) : e;
   }
   has(t) {
-    const n = _pathToKey(t);
-    return this.staging.has(n) ? void 0 !== this.staging.get(n) : void 0 !== this.getValueFromParsed(t);
+    const r = _pathToKey(t);
+    return this.staging.has(r) ? void 0 !== this.staging.get(r) : void 0 !== this.getValueFromParsed(t);
   }
   overwriteStaged(t) {
     return this.staging = newStagingMap(t), this;
   }
   applyStaged(t) {
-    for (const n of _eachStaging(newStagingMap(t), {
+    for (const r of _eachStaging(newStagingMap(t), {
       verfiyEntry: !0
-    })) this.staging.set(n.key, n.value);
+    })) this.staging.set(r.key, r.value);
     return this;
   }
   getStagedChanges() {
@@ -177,18 +121,18 @@ class JsonHandler {
     return this.parseErrors.length > 0;
   }
   valueOf() {
-    return r(this.stringify());
+    return t(this.stringify());
   }
   stringify() {
     let t = this.sourceText;
-    for (const {value: n, path: r} of _eachStaging(this.staging)) {
-      const o = e(t, r, n, {
+    for (const {value: n, path: s} of _eachStaging(this.staging)) {
+      const i = r(t, s, n, {
         formattingOptions: this.formattingOptions
       });
-      t = s(t, o);
+      t = e(t, i);
     }
-    const n = o(t, void 0, this.formattingOptions);
-    return s(t, n);
+    const s = n(t, void 0, this.formattingOptions);
+    return e(t, s);
   }
   getSourceText() {
     return this.sourceText;
@@ -198,14 +142,14 @@ class JsonHandler {
   }
 }
 
-function newJSONC(t, n) {
-  return new JsonHandler(t, n);
+function newJSONC(t, r) {
+  return new JsonHandler(t, r);
 }
 
-function parseJSONC(t, n, e) {
-  const s = _handleJsonHandlerParseOptionsCore(n);
-  return r(t, e, s);
+function parseJSONC(r, e, n) {
+  const i = s(e);
+  return t(r, n, i);
 }
 
-export { JsonHandler, JsonHandlerError, _eachStaging, _handleJsonHandlerFormattingOptionsCore, _handleJsonHandlerParseErrorsToLogs, _handleJsonHandlerParseOptionsCore, _keyToPath, _pathToKey, _printLogs, assertStagingEntry, newJSONC as default, detectFormat, newJSONC, newStagingMap, parseJSONC };
+export { JsonHandler, _eachStaging, _keyToPath, _pathToKey, assertStagingEntry, newJSONC as default, newJSONC, newStagingMap, parseJSONC };
 //# sourceMappingURL=index.esm.mjs.map

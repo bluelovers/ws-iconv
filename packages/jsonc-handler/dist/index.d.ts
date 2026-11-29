@@ -5,7 +5,7 @@ import { FormattingOptions as IJsonHandlerFormattingOptions, JSONPath as IJSONPa
  *
  * 用於配置 JsonHandler 的行為
  */
-export interface IJsonHandlerOptions extends IJsonHandlerParseOptions {
+export interface IJsonHandlerOptions extends IJsonHandlerParseOptions, IJsonHandlerInstanceOptions {
 	/**
 	 * 是否允許註解
 	 * @default true
@@ -20,6 +20,11 @@ export interface IJsonHandlerOptions extends IJsonHandlerParseOptions {
 	formattingOptions?: IJsonHandlerFormattingOptions;
 	/** 暫存區 - 存放未提交的修改 */
 	staging?: IStagingInput;
+	/** 實例選項 */
+	instanceOptions?: IJsonHandlerInstanceOptions;
+}
+export interface IJsonHandlerInstanceOptions {
+	verbose?: boolean;
 }
 /**
  * 控制 JSON 解析時的行為
@@ -89,24 +94,6 @@ export declare function _handleJsonHandlerParseErrorsToLogs(parseErrors: IParseE
  */
 export declare function _printLogs(logs: any[], fnOrType?: keyof typeof console | typeof console.log): void;
 /**
- * 處理解析選項的核心邏輯
- *
- * 將 IJsonHandlerOptions 轉換為 IJsonHandlerParseOptions
- * @param options - JSON 處理器選項
- * @returns 解析選項
- */
-export declare function _handleJsonHandlerParseOptionsCore(options?: IJsonHandlerOptions): IJsonHandlerParseOptions;
-/**
- * 處理格式化選項的核心邏輯
- *
- * 自動偵測 JSON 格式，並與使用者提供的選項合併
- *
- * @param text - JSON 文字
- * @param formattingOptions - 使用者提供的格式化選項
- * @returns 合併後的格式化選項
- */
-export declare function _handleJsonHandlerFormattingOptionsCore(text: string, formattingOptions?: IJsonHandlerFormattingOptions): IJsonHandlerFormattingOptions;
-/**
  * 將 JSON 路徑轉換為鍵值字串
  *
  * @param path - JSON 路徑 (例如: ['a', 'b'] 或 ['editor', 'tabSize'])
@@ -167,6 +154,8 @@ export declare class JsonHandler<TJsonData = IJsonData> {
 	protected formattingOptions: IJsonHandlerFormattingOptions;
 	/** 解析選項 */
 	protected parseOptions: IJsonHandlerParseOptions;
+	/** 實例選項 */
+	protected instanceOptions: IJsonHandlerInstanceOptions;
 	/**
 	 * 建立一個 JsonHandler 實例
 	 *

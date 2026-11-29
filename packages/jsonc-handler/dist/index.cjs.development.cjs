@@ -3,139 +3,11 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 var jsoncParser = require('jsonc-parser');
+var options = require('@/options');
+var err = require('@/err');
+var types = require('@/types');
+var util = require('@/util');
 
-/**
- * Safety limits - performance protection for format detection
- *
- * @type {number}
- */
-const MAX_CHARS = 2000;
-const MAX_LINES = 30;
-/**
- * Detect formatting options from JSON text
- *
- * This function scans the first N lines of JSON text to automatically detect
- * the indentation type (spaces or tab) and indentation width (2 or 4 spaces)
- *
- * @param text - JSON 文字
- * @returns 格式化選項
- */
-function detectFormat(text) {
-  const options = {
-    insertSpaces: true,
-    tabSize: 2,
-    keepLines: true
-  };
-  text = text.slice(0, MAX_CHARS);
-  const scanner = jsoncParser.createScanner(text, false);
-  let kind = scanner.scan();
-  let lineCount = 0;
-  let preKind;
-  while (kind !== 17 /* SyntaxKind.EOF */ && lineCount < MAX_LINES) {
-    const value = scanner.getTokenValue();
-    if (kind === 14 /* SyntaxKind.LineBreakTrivia */) {
-      lineCount++;
-    } else if (kind === 15 /* SyntaxKind.Trivia */ && preKind === 14 /* SyntaxKind.LineBreakTrivia */) {
-      var _value$match;
-      const indent = (_value$match = value.match(/^\n?( +|\t+)$/)) === null || _value$match === void 0 ? void 0 : _value$match[1];
-      if (indent) {
-        if (indent[0] === '\t') {
-          options.insertSpaces = false;
-        } else if (indent.length === 2 || indent.length === 4) {
-          options.insertSpaces = true;
-          options.tabSize = indent.length;
-        }
-        break;
-      }
-    }
-    preKind = kind;
-    kind = scanner.scan();
-  }
-  return options;
-}
-class JsonHandlerError extends Error {
-  constructor(message, errors, originalText) {
-    super(message);
-    this.errors = errors;
-    this.originalText = originalText;
-    this.name = 'JsonHandlerError';
-  }
-  /**
-   * 取得錯誤的詳細描述
-   *
-   * @returns 錯誤描述陣列，每個元素包含行號、錯誤碼和位置資訊
-   */
-  getErrorDetails() {
-    return this.errors.map(err => {
-      const codeName = jsoncParser.printParseErrorCode(err.error);
-      const line = this.originalText.substring(0, err.offset).split('\n').length;
-      return `行 ${line}: ${codeName} (位置: ${err.offset}, 長度: ${err.length})`;
-    });
-  }
-}
-/**
- * 將解析錯誤轉換為日誌訊息
- *
- * @param parseErrors - 解析錯誤陣列
- * @returns 日誌訊息陣列
- */
-function _handleJsonHandlerParseErrorsToLogs(parseErrors) {
-  const logs = [];
-  if (parseErrors.length > 0) {
-    logs.push(`[JsonHandler] 解析 JSON 時發現 ${parseErrors.length} 個問題：\n` + parseErrors.map(err => `  - ${jsoncParser.printParseErrorCode(err.error)} (位置: ${err.offset})`).join('\n'));
-  }
-  return logs;
-}
-/**
- * 列印日誌訊息
- *
- * @param logs - 日誌訊息陣列
- * @param fnOrType - 日誌函式或 console 方法名稱 (預設: 'log')
- */
-function _printLogs(logs, fnOrType) {
-  const fn = typeof fnOrType === 'function' ? fnOrType : log => console[fnOrType](log);
-  logs.every((log, i) => {
-    fn(log);
-    return i < 5;
-  });
-}
-/**
- * 處理解析選項的核心邏輯
- *
- * 將 IJsonHandlerOptions 轉換為 IJsonHandlerParseOptions
- * @param options - JSON 處理器選項
- * @returns 解析選項
- */
-function _handleJsonHandlerParseOptionsCore(options = {}) {
-  var _options$disallowComm, _options$allowEmptyCo;
-  return {
-    disallowComments: (_options$disallowComm = options.disallowComments) !== null && _options$disallowComm !== void 0 ? _options$disallowComm : options.allowComments === false,
-    allowTrailingComma: options.allowTrailingComma !== false,
-    allowEmptyContent: (_options$allowEmptyCo = options.allowEmptyContent) !== null && _options$allowEmptyCo !== void 0 ? _options$allowEmptyCo : false
-  };
-}
-/**
- * 處理格式化選項的核心邏輯
- *
- * 自動偵測 JSON 格式，並與使用者提供的選項合併
- *
- * @param text - JSON 文字
- * @param formattingOptions - 使用者提供的格式化選項
- * @returns 合併後的格式化選項
- */
-function _handleJsonHandlerFormattingOptionsCore(text, formattingOptions = {}) {
-  const detect = detectFormat(text);
-  formattingOptions = {
-    ...formattingOptions
-  };
-  for (const key in detect) {
-    if (typeof formattingOptions[key] === 'undefined') {
-      // @ts-ignore
-      formattingOptions[key] = detect[key];
-    }
-  }
-  return formattingOptions;
-}
 /**
  * 將 JSON 路徑轉換為鍵值字串
  *
@@ -238,18 +110,19 @@ class JsonHandler {
    * @param options - 選項
    * @throws JsonHandlerError 如果解析失敗且有嚴重錯誤
    */
-  constructor(text, options = {}) {
+  constructor(text, options$1 = {}) {
     this.staging = new Map();
     this.parseErrors = [];
     this.sourceText = text;
-    this.parseOptions = _handleJsonHandlerParseOptionsCore(options);
+    this.parseOptions = options._handleJsonHandlerParseOptionsCore(options$1);
     this.reset();
-    if (options.staging) {
-      this.staging = newStagingMap(options.staging);
+    if (options$1.staging) {
+      this.staging = newStagingMap(options$1.staging);
     }
-    this.formattingOptions = _handleJsonHandlerFormattingOptionsCore(text, options.formattingOptions);
-    if (this.parseErrors.length > 0) {
-      _printLogs(_handleJsonHandlerParseErrorsToLogs(this.parseErrors), 'warn');
+    this.formattingOptions = options._handleJsonHandlerFormattingOptionsCore(text, options$1.formattingOptions);
+    this.instanceOptions = options._handleJsonHandlerInstanceOptionsCore(options$1);
+    if (this.instanceOptions.verbose && this.parseErrors.length > 0) {
+      err._printLogs(err._handleJsonHandlerParseErrorsToLogs(this.parseErrors), 'warn');
     }
   }
   reset() {
@@ -470,24 +343,36 @@ class JsonHandler {
 function newJSONC(text, options) {
   return new JsonHandler(text, options);
 }
-function parseJSONC(text, options, errors) {
-  const parseOptions = _handleJsonHandlerParseOptionsCore(options);
+function parseJSONC(text, options$1, errors) {
+  const parseOptions = options._handleJsonHandlerParseOptionsCore(options$1);
   return jsoncParser.parse(text, errors, parseOptions);
 }
 
 exports.JsonHandler = JsonHandler;
-exports.JsonHandlerError = JsonHandlerError;
 exports._eachStaging = _eachStaging;
-exports._handleJsonHandlerFormattingOptionsCore = _handleJsonHandlerFormattingOptionsCore;
-exports._handleJsonHandlerParseErrorsToLogs = _handleJsonHandlerParseErrorsToLogs;
-exports._handleJsonHandlerParseOptionsCore = _handleJsonHandlerParseOptionsCore;
 exports._keyToPath = _keyToPath;
 exports._pathToKey = _pathToKey;
-exports._printLogs = _printLogs;
 exports.assertStagingEntry = assertStagingEntry;
 exports.default = newJSONC;
-exports.detectFormat = detectFormat;
 exports.newJSONC = newJSONC;
 exports.newStagingMap = newStagingMap;
 exports.parseJSONC = parseJSONC;
+Object.keys(err).forEach(function (k) {
+	if (k !== 'default' && !Object.prototype.hasOwnProperty.call(exports, k)) Object.defineProperty(exports, k, {
+		enumerable: true,
+		get: function () { return err[k]; }
+	});
+});
+Object.keys(types).forEach(function (k) {
+	if (k !== 'default' && !Object.prototype.hasOwnProperty.call(exports, k)) Object.defineProperty(exports, k, {
+		enumerable: true,
+		get: function () { return types[k]; }
+	});
+});
+Object.keys(util).forEach(function (k) {
+	if (k !== 'default' && !Object.prototype.hasOwnProperty.call(exports, k)) Object.defineProperty(exports, k, {
+		enumerable: true,
+		get: function () { return util[k]; }
+	});
+});
 //# sourceMappingURL=index.cjs.development.cjs.map
