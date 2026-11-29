@@ -1,6 +1,5 @@
 import {
 	applyEdits,
-	createScanner,
 	format,
 	FormattingOptions as IJsonHandlerFormattingOptions,
 	JSONPath as IJSONPath,
@@ -9,11 +8,10 @@ import {
 	parse,
 	ParseError as IParseError,
 	ParseError,
-	printParseErrorCode,
-	SyntaxKind,
 } from 'jsonc-parser';
 import {
 	IJsonData,
+	IJsonHandlerInstanceOptions,
 	IJsonHandlerOptions,
 	IJsonHandlerParseOptions,
 	INewStagingMapOptions,
@@ -21,198 +19,17 @@ import {
 	IStagingInput,
 	IStagingIterable,
 	IStagingMap,
-} from './types';
+} from '@/types';
+import {
+	_handleJsonHandlerFormattingOptionsCore,
+	_handleJsonHandlerInstanceOptionsCore,
+	_handleJsonHandlerParseOptionsCore,
+} from '@/options';
+import { _handleJsonHandlerParseErrorsToLogs, _printLogs } from '@/err';
 
-export * from './types';
-
-/**
- * Safety limits - performance protection for format detection
- *
- * @type {number}
- */
-const MAX_CHARS = 2000;
-const MAX_LINES = 30;
-
-/**
- * Detect formatting options from JSON text
- *
- * This function scans the first N lines of JSON text to automatically detect
- * the indentation type (spaces or tab) and indentation width (2 or 4 spaces)
- *
- * @param text - JSON 文字
- * @returns 格式化選項
- */
-export function detectFormat(text: string): IJsonHandlerFormattingOptions
-{
-	/** 預設值 / Default values */
-	const options: IJsonHandlerFormattingOptions = {
-		insertSpaces: true,
-		tabSize: 2,
-		keepLines: true,
-	};
-
-	text = text.slice(0, MAX_CHARS);
-
-	/** true means ignore comments */
-	const scanner = createScanner(text, false);
-	let kind = scanner.scan();
-	let lineCount = 0;
-	let preKind: SyntaxKind | undefined;
-
-	while (kind !== SyntaxKind.EOF && lineCount < MAX_LINES)
-	{
-		const value = scanner.getTokenValue();
-
-		if (kind === SyntaxKind.LineBreakTrivia)
-		{
-			lineCount++;
-		}
-		else if (kind === SyntaxKind.Trivia && preKind === SyntaxKind.LineBreakTrivia)
-		{
-			const indent = value.match(/^\n?( +|\t+)$/)?.[1];
-			if (indent)
-			{
-				if (indent[0] === '\t')
-				{
-					options.insertSpaces = false;
-				}
-				else if (indent.length === 2 || indent.length === 4)
-				{
-					options.insertSpaces = true;
-					/** tabSize only work for space indent */
-					options.tabSize = indent.length;
-				}
-				break;
-			}
-		}
-		preKind = kind;
-
-		kind = scanner.scan();
-	}
-
-	return options;
-}
-
-/**
- * JSON 處理錯誤
- *
- * 當 JSON 解析失敗或發生其他處理錯誤時拋出此異常
- */
-export class JsonHandlerError extends Error
-{
-	constructor(
-		message: string,
-		public readonly errors: IParseError[],
-		public readonly originalText: string,
-	)
-	{
-		super(message);
-		this.name = 'JsonHandlerError';
-	}
-
-	/**
-	 * 取得錯誤的詳細描述
-	 *
-	 * @returns 錯誤描述陣列，每個元素包含行號、錯誤碼和位置資訊
-	 */
-	getErrorDetails(): string[]
-	{
-		return this.errors.map(err =>
-		{
-			const codeName = printParseErrorCode(err.error);
-			const line = this.originalText.substring(0, err.offset).split('\n').length;
-			return `行 ${line}: ${codeName} (位置: ${err.offset}, 長度: ${err.length})`;
-		});
-	}
-}
-
-/**
- * 將解析錯誤轉換為日誌訊息
- *
- * @param parseErrors - 解析錯誤陣列
- * @returns 日誌訊息陣列
- */
-export function _handleJsonHandlerParseErrorsToLogs(parseErrors: IParseError[])
-{
-	const logs: string[] = [];
-
-	/** 如果有解析錯誤，發出警告 */
-	if (parseErrors.length > 0)
-	{
-		logs.push(
-			`[JsonHandler] 解析 JSON 時發現 ${parseErrors.length} 個問題：\n` +
-			parseErrors.map(err =>
-				`  - ${printParseErrorCode(err.error)} (位置: ${err.offset})`,
-			).join('\n'),
-		);
-	}
-
-	return logs;
-}
-
-/**
- * 列印日誌訊息
- *
- * @param logs - 日誌訊息陣列
- * @param fnOrType - 日誌函式或 console 方法名稱 (預設: 'log')
- */
-export function _printLogs(logs: any[], fnOrType?: keyof typeof console | typeof console.log)
-{
-	const fn = typeof fnOrType === 'function' ? fnOrType : (log: any) => console[fnOrType as 'log'](log);
-
-	logs.every((log, i) =>
-	{
-		fn(log);
-		return i < 5
-	});
-}
-
-/**
- * 處理解析選項的核心邏輯
- *
- * 將 IJsonHandlerOptions 轉換為 IJsonHandlerParseOptions
- * @param options - JSON 處理器選項
- * @returns 解析選項
- */
-export function _handleJsonHandlerParseOptionsCore(options: IJsonHandlerOptions = {}): IJsonHandlerParseOptions
-{
-	return {
-		disallowComments: options.disallowComments ?? (options.allowComments === false),
-		allowTrailingComma: options.allowTrailingComma !== false,
-		allowEmptyContent: options.allowEmptyContent ?? false,
-	} satisfies IJsonHandlerParseOptions;
-}
-
-/**
- * 處理格式化選項的核心邏輯
- *
- * 自動偵測 JSON 格式，並與使用者提供的選項合併
- *
- * @param text - JSON 文字
- * @param formattingOptions - 使用者提供的格式化選項
- * @returns 合併後的格式化選項
- */
-export function _handleJsonHandlerFormattingOptionsCore(text: string,
-	formattingOptions: IJsonHandlerFormattingOptions = {},
-)
-{
-	const detect = detectFormat(text);
-
-	formattingOptions = {
-		...formattingOptions,
-	};
-
-	for (const key in detect)
-	{
-		if (typeof formattingOptions[key as keyof IJsonHandlerFormattingOptions] === 'undefined')
-		{
-			// @ts-ignore
-			formattingOptions[key] = detect[key];
-		}
-	}
-
-	return formattingOptions;
-}
+export * from '@/types';
+export * from '@/util';
+export * from '@/err';
 
 /**
  * 將 JSON 路徑轉換為鍵值字串
@@ -287,8 +104,6 @@ export function* _eachStaging(staging: IStagingMap | IStagingIterable, opts?: IN
 	}
 }
 
-;
-
 export function newStagingMap(staging: IStagingInput, opts?: INewStagingMapOptions): IStagingMap
 {
 	if (typeof staging !== 'undefined' && staging !== null)
@@ -361,6 +176,9 @@ export class JsonHandler<TJsonData = IJsonData>
 	/** 解析選項 */
 	protected parseOptions: IJsonHandlerParseOptions;
 
+	/** 實例選項 */
+	protected instanceOptions: IJsonHandlerInstanceOptions;
+
 	/**
 	 * 建立一個 JsonHandler 實例
 	 *
@@ -385,8 +203,11 @@ export class JsonHandler<TJsonData = IJsonData>
 		/** 偵測格式 */
 		this.formattingOptions = _handleJsonHandlerFormattingOptionsCore(text, options.formattingOptions);
 
+		/** 設定實例選項 */
+		this.instanceOptions = _handleJsonHandlerInstanceOptionsCore(options);
+
 		/** 如果有解析錯誤，發出警告 */
-		if (this.parseErrors.length > 0)
+		if (this.instanceOptions.verbose && this.parseErrors.length > 0)
 		{
 			_printLogs(_handleJsonHandlerParseErrorsToLogs(this.parseErrors), 'warn');
 		}

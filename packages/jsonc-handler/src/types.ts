@@ -6,7 +6,7 @@ import { JsonHandler } from './index';
  *
  * 用於配置 JsonHandler 的行為
  */
-export interface IJsonHandlerOptions extends IJsonHandlerParseOptions
+export interface IJsonHandlerOptions extends IJsonHandlerParseOptions, IJsonHandlerInstanceOptions
 {
 	/**
 	 * 是否允許註解
@@ -23,6 +23,14 @@ export interface IJsonHandlerOptions extends IJsonHandlerParseOptions
 
 	/** 暫存區 - 存放未提交的修改 */
 	staging?: IStagingInput;
+
+	/** 實例選項 */
+	instanceOptions?: IJsonHandlerInstanceOptions;
+}
+
+export interface IJsonHandlerInstanceOptions
+{
+	verbose?: boolean;
 }
 
 /**

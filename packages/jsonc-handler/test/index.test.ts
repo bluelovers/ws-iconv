@@ -2,19 +2,18 @@
 import { describe, test, it, type TestContext } from 'node:test';
 import {
 	JsonHandler,
-	detectFormat,
 	newJSONC,
 	newStagingMap,
 	_pathToKey,
 	_keyToPath,
-	_handleJsonHandlerParseOptionsCore,
-	_handleJsonHandlerParseErrorsToLogs,
 	_eachStaging,
 	parseJSONC,
-
 } from '@/index';
 import { jsoncFixtures } from './fixtures/fixtures';
 import { IStagingIterable } from '@/types';
+import { _handleJsonHandlerParseOptionsCore } from '@/options';
+import { detectFormat } from '@/util';
+import { _handleJsonHandlerParseErrorsToLogs, _printLogs } from '@/err';
 
 /*
 ============================================
