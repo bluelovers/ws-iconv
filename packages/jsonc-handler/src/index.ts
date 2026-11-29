@@ -11,6 +11,8 @@ import {
 	JSONPath as IJSONPath,
 	ModificationOptions as IModificationOptions,
 	Segment,
+	ParseError,
+	ParseOptions,
 } from 'jsonc-parser';
 
 /**
@@ -160,7 +162,7 @@ export function _printLogs(logs: any[], fnOrType?: keyof typeof console | typeof
  *
  * 用於配置 JsonHandler 的行為
  */
-export interface IJsonHandlerOptions
+export interface IJsonHandlerOptions extends IJsonHandlerParseOptions
 {
 	/**
 	 * 是否允許註解
@@ -182,7 +184,7 @@ export interface IJsonHandlerOptions
 /**
  * 控制 JSON 解析時的行為
  */
-export interface IJsonHandlerParseOptions
+export interface IJsonHandlerParseOptions extends ParseOptions
 {
 	disallowComments?: boolean;
 	allowTrailingComma?: boolean;
@@ -196,13 +198,13 @@ export interface IJsonHandlerParseOptions
  * @param options - JSON 處理器選項
  * @returns 解析選項
  */
-export function _handleJsonHandlerParseOptionsCore(options: IJsonHandlerOptions = {})
+export function _handleJsonHandlerParseOptionsCore(options: IJsonHandlerOptions = {}): IJsonHandlerParseOptions
 {
 	return {
-		disallowComments: options.allowComments === false,
+		disallowComments: options.disallowComments ?? (options.allowComments === false),
 		allowTrailingComma: options.allowTrailingComma !== false,
-		allowEmptyContent: false,
-	};
+		allowEmptyContent: options.allowEmptyContent ?? false,
+	} satisfies IJsonHandlerParseOptions;
 }
 
 /**
@@ -665,9 +667,16 @@ export class JsonHandler<TJsonData = IJsonData>
 	}
 }
 
-export function parseJSONC<TJsonData = IJsonData>(text: string, options?: IJsonHandlerOptions)
+export function newJSONC<TJsonData = IJsonData>(text: string, options?: IJsonHandlerOptions)
 {
 	return new JsonHandler<TJsonData>(text, options);
 }
 
-export default parseJSONC;
+export function parseJSONC<TJsonData = IJsonData>(text: string, options?: IJsonHandlerOptions, errors?: ParseError[]): TJsonData
+{
+	/** 設定解析選項 */
+	const parseOptions = _handleJsonHandlerParseOptionsCore(options);
+	return parse(text, errors, parseOptions);
+}
+
+export default newJSONC;

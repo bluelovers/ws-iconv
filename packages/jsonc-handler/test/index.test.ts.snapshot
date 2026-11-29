@@ -220,6 +220,6 @@ exports[`helpers > _handleJsonHandlerParseOptionsCore > should map allowComments
 }
 `;
 
-exports[`parseJSONC > should create a JsonHandler instance (default export) 1`] = `
+exports[`newJSONC > should create a JsonHandler instance (default export) 1`] = `
 "{\\n  \\"a\\": 1,\\n  \\"b\\": 2\\n}"
 `;
