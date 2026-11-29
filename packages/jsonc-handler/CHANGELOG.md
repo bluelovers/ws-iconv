@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.3](https://github.com/bluelovers/ws-iconv/compare/jsonc-handler@1.0.2...jsonc-handler@1.0.3) (2026-11-29)
+
+
+
+### 🔖　Miscellaneous
+
+* . ([5f5f353](https://github.com/bluelovers/ws-iconv/commit/5f5f35390112b8b66ed925f696b3c712c85326c8))
+
+
 ## [1.0.2](https://github.com/bluelovers/ws-iconv/compare/jsonc-handler@1.0.1...jsonc-handler@1.0.2) (2026-11-29)
 
 
