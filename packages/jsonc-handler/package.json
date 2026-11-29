@@ -1,12 +1,14 @@
 {
   "name": "jsonc-handler",
   "version": "1.0.0",
-  "description": "",
+  "description": "JSONC (JSON with Comments) parsing and staged-editing handler built on jsonc-parser",
   "keywords": [
-    "iconv",
-    "chardet",
-    "encoding",
-    "cjk",
+    "jsonc",
+    "json",
+    "jsonc-parser",
+    "json-with-comments",
+    "staging",
+    "json-handler",
     "create-by-yarn-tool",
     "create-by-tsdx"
   ],
