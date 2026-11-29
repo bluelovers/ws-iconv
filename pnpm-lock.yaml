@@ -373,6 +373,9 @@ importers:
       ts-type:
         specifier: ^3.0.23
         version: 3.0.23(ts-toolbelt@9.6.0)
+      tslib:
+        specifier: ^2.9.1
+        version: 2.9.1
 
   packages/path-dir-normalize:
     dependencies:
