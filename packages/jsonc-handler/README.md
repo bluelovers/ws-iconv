@@ -83,8 +83,3 @@ handler.getErrors(); // []
 
 - `detectFormat(text)` — 偵測 JSON 文字的格式化選項 (Formatting Options)
 - `JsonHandlerError` — JSON 解析錯誤型別，攜帶解析錯誤陣列與原始文字
-
-## 授權
-
-ISC
-
