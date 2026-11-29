@@ -1,19 +1,29 @@
 import {
 	applyEdits,
-	format,
-	parse,
 	createScanner,
-	SyntaxKind,
+	format,
 	FormattingOptions as IJsonHandlerFormattingOptions,
-	modify,
-	ParseError as IParseError,
-	printParseErrorCode,
 	JSONPath as IJSONPath,
 	ModificationOptions as IModificationOptions,
-	Segment,
+	modify,
+	parse,
+	ParseError as IParseError,
 	ParseError,
-	ParseOptions,
+	printParseErrorCode,
+	SyntaxKind,
 } from 'jsonc-parser';
+import {
+	IJsonData,
+	IJsonHandlerOptions,
+	IJsonHandlerParseOptions,
+	INewStagingMapOptions,
+	IStagingEntryNormalizedObject,
+	IStagingInput,
+	IStagingIterable,
+	IStagingMap,
+} from './types';
+
+export * from './types';
 
 /**
  * Safety limits - performance protection for format detection
@@ -158,40 +168,6 @@ export function _printLogs(logs: any[], fnOrType?: keyof typeof console | typeof
 }
 
 /**
- * JSON 處理器選項
- *
- * 用於配置 JsonHandler 的行為
- */
-export interface IJsonHandlerOptions extends IJsonHandlerParseOptions
-{
-	/**
-	 * 是否允許註解
-	 * @default true
-	 */
-	allowComments?: boolean;
-	/**
-	 * 是否允許尾隨逗號
-	 * @default true
-	 */
-	allowTrailingComma?: boolean;
-	/** 自訂格式化選項 */
-	formattingOptions?: IJsonHandlerFormattingOptions;
-
-	/** 暫存區 - 存放未提交的修改 */
-	staging?: IStagingInput;
-}
-
-/**
- * 控制 JSON 解析時的行為
- */
-export interface IJsonHandlerParseOptions extends ParseOptions
-{
-	disallowComments?: boolean;
-	allowTrailingComma?: boolean;
-	allowEmptyContent?: boolean;
-}
-
-/**
  * 處理解析選項的核心邏輯
  *
  * 將 IJsonHandlerOptions 轉換為 IJsonHandlerParseOptions
@@ -273,36 +249,45 @@ export function _keyToPath(key: string): IJSONPath
 	// });
 }
 
+export function assertStagingEntry(entry: IStagingEntryNormalizedObject): asserts entry is IStagingEntryNormalizedObject
+{
+	if (typeof entry.key !== 'string' || !entry.key?.length)
+	{
+		throw new TypeError(`staging entry key should be string. but got ${entry.key}`);
+	}
+
+	if (!entry.path?.length || !Array.isArray(entry.path))
+	{
+		throw new TypeError(`staging entry path should be Array. but got ${entry.path}`);
+	}
+}
+
 /**
  * 遍歷暫存區的產生器函式
  *
  * @param staging - 暫存區 Map
  * @yield { key, value, path } - 每次迭代回傳鍵、值和路徑
  */
-export function* _eachStaging(staging: IStagingMap | IStagingIterable)
+export function* _eachStaging(staging: IStagingMap | IStagingIterable, opts?: INewStagingMapOptions)
 {
+	const verfiyEntry = opts?.verfiyEntry ?? false;
+
 	for (const [key, value] of staging)
 	{
 		const path = _keyToPath(key);
 
-		yield { key, value, path };
+		const entry: IStagingEntryNormalizedObject = { key, value, path };
+
+		if (verfiyEntry)
+		{
+			assertStagingEntry(entry);
+		}
+
+		yield entry;
 	}
 }
 
-export type ISegJSONPathString = (string & {});
-
-export type IStagingMap = Map<ISegJSONPathString, any>;
-export type IStagingRecord = Record<ISegJSONPathString, any>;
-export type IStagingIterable = Iterable<readonly [ISegJSONPathString, any]>;
-
-export type IStagingInput<TJsonData = IJsonData> = IStagingMap | IStagingIterable | JsonHandler<TJsonData>;
-
-export type IJsonData = any;
-
-export interface INewStagingMapOptions
-{
-	throwIfUndefined?: boolean;
-}
+;
 
 export function newStagingMap(staging: IStagingInput, opts?: INewStagingMapOptions): IStagingMap
 {
@@ -315,6 +300,11 @@ export function newStagingMap(staging: IStagingInput, opts?: INewStagingMapOptio
 		else if (staging instanceof JsonHandler)
 		{
 			staging = staging.getStagedChanges();
+		}
+
+		if (opts?.verfiyEntry)
+		{
+			_eachStaging(staging, opts);
 		}
 
 		return new Map(staging);
@@ -551,10 +541,10 @@ export class JsonHandler<TJsonData = IJsonData>
 	 */
 	applyStaged(staging: IStagingInput)
 	{
-		newStagingMap(staging).forEach((v, k) =>
+		for (const entry of _eachStaging(newStagingMap(staging), { verfiyEntry: true }))
 		{
-			this.staging.set(k, v);
-		});
+			this.staging.set(entry.key, entry.value);
+		}
 
 		return this;
 	}
@@ -655,7 +645,7 @@ export class JsonHandler<TJsonData = IJsonData>
 		let currentText = this.sourceText;
 
 		/** 依序應用暫存區的修改 */
-		for (const { key, value, path } of _eachStaging(this.staging))
+		for (const { value, path } of _eachStaging(this.staging))
 		{
 			const modifyOptions: IModificationOptions = {
 				formattingOptions: this.formattingOptions,

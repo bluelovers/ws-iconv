@@ -11,9 +11,10 @@ import {
 	_handleJsonHandlerParseErrorsToLogs,
 	_eachStaging,
 	parseJSONC,
-	type IStagingIterable,
-} from '../src/index';
+
+} from '@/index';
 import { jsoncFixtures } from './fixtures/fixtures';
+import { IStagingIterable } from '@/types';
 
 /*
 ============================================

@@ -43,10 +43,6 @@ exports[`JsonHandler > Error handling > should convert parse errors to logs 1`] 
 ]
 `;
 
-exports[`JsonHandler > Error handling > should record no parse errors for trailing comma 1`] = `
-[]
-`;
-
 exports[`JsonHandler > Error handling > should record parse errors for broken JSON 1`] = `
 [
   {
@@ -220,6 +216,9 @@ exports[`helpers > _handleJsonHandlerParseOptionsCore > should map allowComments
 }
 `;
 
-exports[`newJSONC > should create a JsonHandler instance (default export) 1`] = `
-"{\\n  \\"a\\": 1,\\n  \\"b\\": 2\\n}"
+exports[`newJSONC > should create a JsonHandler instance 1`] = `
+{
+  "a": 1,
+  "b": 2
+}
 `;
