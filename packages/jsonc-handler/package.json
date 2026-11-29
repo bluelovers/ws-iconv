@@ -1,6 +1,6 @@
 {
   "name": "jsonc-handler",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "JSONC (JSON with Comments) parsing and staged-editing handler built on jsonc-parser",
   "keywords": [
     "jsonc",
