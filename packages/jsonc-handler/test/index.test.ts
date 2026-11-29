@@ -60,15 +60,10 @@ describe('JsonHandler', () =>
 {
 	describe('Basic parsing and reading', () =>
 	{
-		it('should correctly parse and read string property', (t: test.TestContext) =>
+		it('should correctly parse and read properties', (t: test.TestContext) =>
 		{
 			const handler = parseJSONC(jsoncFixtures.nameValue);
 			t.assert.equal(handler.get(['name']), 'test');
-		});
-
-		it('should correctly parse and read number property', (t: test.TestContext) =>
-		{
-			const handler = parseJSONC(jsoncFixtures.nameValue);
 			t.assert.equal(handler.get(['value']), 123);
 		});
 
@@ -76,12 +71,6 @@ describe('JsonHandler', () =>
 		{
 			const handler = parseJSONC(jsoncFixtures.nameOnly);
 			t.assert.equal(handler.get(['nonexistent']), undefined);
-		});
-
-		it('should keep source text untouched', (t: test.TestContext) =>
-		{
-			const handler = parseJSONC(jsoncFixtures.a1);
-			t.assert.equal(handler.getSourceText(), jsoncFixtures.a1);
 		});
 	});
 
@@ -105,6 +94,8 @@ describe('JsonHandler', () =>
 		it('staging should not affect original data', (t: test.TestContext) =>
 		{
 			const handler = parseJSONC(jsoncFixtures.a1);
+			t.assert.equal(handler.getSourceText(), jsoncFixtures.a1);
+
 			handler.set(['b'], 2);
 			t.assert.equal(handler.getSourceText(), jsoncFixtures.a1);
 		});
@@ -279,35 +270,22 @@ describe('JsonHandler', () =>
 
 	describe('Error handling', () =>
 	{
-		it('should tolerate invalid JSON with trailing comma', (t: test.TestContext) =>
-		{
-			const handler = parseJSONC(jsoncFixtures.trailingComma);
-			t.assert.equal(handler.get(['a']), 1);
-		});
-
 		it('should record no parse errors for trailing comma', (t: test.TestContext) =>
 		{
 			const handler = parseJSONC(jsoncFixtures.trailingComma);
+			t.assert.equal(handler.get(['a']), 1);
 			t.assert.equal(handler.hasErrors(), false);
-			t.assert.deepEqual(handler.getErrors(), []);
-			t.assert.snapshot(handler.getErrors());
+
+			const errors = handler.getErrors();
+			t.assert.deepEqual(errors, []);
+			t.assert.snapshot(errors);
 		});
 
 		it('should record parse errors for broken JSON', (t: test.TestContext) =>
 		{
 			const handler = parseJSONC(jsoncFixtures.broken);
 			t.assert.equal(handler.hasErrors(), true);
-
-			const errors = handler.getErrors();
-			t.assert.ok(errors.length > 0, 'should record at least one parse error');
-			errors.forEach((err) =>
-			{
-				t.assert.equal(typeof err.error, 'number');
-				t.assert.equal(typeof err.offset, 'number');
-				t.assert.equal(typeof err.length, 'number');
-			});
-
-			t.assert.snapshot(errors);
+			t.assert.snapshot(handler.getErrors());
 		});
 
 		it('should convert parse errors to logs', (t: test.TestContext) =>
@@ -387,9 +365,10 @@ describe('JsonHandler', () =>
 			handler.set(['b'], 2);
 			handler.set(['c'], 3);
 
-			const entries = Array.from(handler.getStagedChanges().entries());
-			t.assert.equal(handler.getStagedChanges().size, 2);
-			t.assert.deepEqual(entries, [['["b"]', 2], ['["c"]', 3]]);
+			const staging = handler.getStagedChanges();
+			const entries = Array.from(staging.entries());
+			t.assert.equal(staging.size, 2);
+			t.assert.deepEqual(entries, [[_pathToKey(['b']), 2], [_pathToKey(['c']), 3]]);
 			t.assert.snapshot(entries);
 		});
 
@@ -417,8 +396,9 @@ describe('JsonHandler', () =>
 
 			handler.overwriteStaged(other);
 
-			const entries = Array.from(handler.getStagedChanges().entries());
-			t.assert.equal(handler.getStagedChanges().size, 1);
+			const staging = handler.getStagedChanges();
+			const entries = Array.from(staging.entries());
+			t.assert.equal(staging.size, 1);
 			t.assert.equal(handler.get(['b']), undefined);
 			t.assert.equal(handler.get(['c']), 3);
 			t.assert.snapshot(entries);
@@ -434,8 +414,9 @@ describe('JsonHandler', () =>
 
 			handler.applyStaged(other);
 
-			const entries = Array.from(handler.getStagedChanges().entries());
-			t.assert.equal(handler.getStagedChanges().size, 2);
+			const staging = handler.getStagedChanges();
+			const entries = Array.from(staging.entries());
+			t.assert.equal(staging.size, 2);
 			t.assert.equal(handler.get(['b']), 2);
 			t.assert.equal(handler.get(['c']), 3);
 			t.assert.snapshot(entries);
@@ -444,7 +425,7 @@ describe('JsonHandler', () =>
 		it('should accept a Map as staging input', (t: test.TestContext) =>
 		{
 			const handler = parseJSONC(jsoncFixtures.a1, {
-				staging: new Map([['["b"]', 2]]),
+				staging: new Map([[_pathToKey(['b']), 2]]),
 			});
 
 			t.assert.equal(handler.get(['b']), 2);
@@ -464,13 +445,7 @@ describe('JsonHandler', () =>
 			t.assert.equal(handler.get(['editor.formatOnSave']), true);
 
 			const value = handler.valueOf();
-			t.assert.equal(value['editor.tabSize'], 2);
-			t.assert.equal(value['editor.formatOnSave'], true);
-			t.assert.equal(
-				value['terminal.integrated.profiles.windows']['Git Bash'].path,
-				'G:\\msys64\\bin\\bash.exe',
-			);
-
+			t.assert.deepEqual(value, JSON.parse(jsoncFixtures.vscodeSettings));
 			t.assert.snapshot(value);
 		});
 
@@ -485,7 +460,7 @@ describe('JsonHandler', () =>
 			t.assert.ok(result.includes('"fontSize": 14'), 'nested key should be staged');
 			t.assert.snapshot(result);
 
-			const value = handler.valueOf();
+			const value = parseJSONCValue(result);
 			t.assert.equal(value['editor.fontSize'], 14);
 			t.assert.equal(value.editor.fontSize, 14);
 			t.assert.snapshot(value);
@@ -529,26 +504,32 @@ describe('helpers', () =>
 		it('should default to allow comments and trailing comma', (t: test.TestContext) =>
 		{
 			const expected = { disallowComments: false, allowTrailingComma: true, allowEmptyContent: false };
-			t.assert.deepEqual(_handleJsonHandlerParseOptionsCore(), expected);
-			t.assert.deepEqual(_handleJsonHandlerParseOptionsCore({}), expected);
-			t.assert.snapshot(_handleJsonHandlerParseOptionsCore());
-			t.assert.snapshot(_handleJsonHandlerParseOptionsCore({}));
+			const defaults = _handleJsonHandlerParseOptionsCore();
+			const empty = _handleJsonHandlerParseOptionsCore({});
+
+			t.assert.deepEqual(defaults, expected);
+			t.assert.deepEqual(empty, expected);
+			t.assert.snapshot(defaults);
+			t.assert.snapshot(empty);
 		});
 
 		it('should map allowComments to disallowComments', (t: test.TestContext) =>
 		{
-			t.assert.deepEqual(_handleJsonHandlerParseOptionsCore({ allowComments: false }), {
+			const disallowComments = _handleJsonHandlerParseOptionsCore({ allowComments: false });
+			const disallowTrailingComma = _handleJsonHandlerParseOptionsCore({ allowTrailingComma: false });
+
+			t.assert.deepEqual(disallowComments, {
 				disallowComments: true,
 				allowTrailingComma: true,
 				allowEmptyContent: false,
 			});
-			t.assert.deepEqual(_handleJsonHandlerParseOptionsCore({ allowTrailingComma: false }), {
+			t.assert.deepEqual(disallowTrailingComma, {
 				disallowComments: false,
 				allowTrailingComma: false,
 				allowEmptyContent: false,
 			});
-			t.assert.snapshot(_handleJsonHandlerParseOptionsCore({ allowComments: false }));
-			t.assert.snapshot(_handleJsonHandlerParseOptionsCore({ allowTrailingComma: false }));
+			t.assert.snapshot(disallowComments);
+			t.assert.snapshot(disallowTrailingComma);
 		});
 	});
 
@@ -557,14 +538,14 @@ describe('helpers', () =>
 		it('should yield key, value and parsed path', (t: test.TestContext) =>
 		{
 			const staging = new Map<string, any>([
-				['["a","b"]', 1],
-				['["items",0]', 'x'],
+				[_pathToKey(['a', 'b']), 1],
+				[_pathToKey(['items', 0]), 'x'],
 			]);
 
 			const items = [..._eachStaging(staging)];
 			t.assert.deepEqual(items, [
-				{ key: '["a","b"]', value: 1, path: ['a', 'b'] },
-				{ key: '["items",0]', value: 'x', path: ['items', 0] },
+				{ key: _pathToKey(['a', 'b']), value: 1, path: ['a', 'b'] },
+				{ key: _pathToKey(['items', 0]), value: 'x', path: ['items', 0] },
 			]);
 			t.assert.snapshot(items);
 		});
