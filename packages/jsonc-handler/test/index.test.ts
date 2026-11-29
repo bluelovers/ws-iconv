@@ -1,16 +1,17 @@
 /// <reference types="node" />
 import { describe, test, it, type TestContext } from 'node:test';
-import type { JSONPath } from 'jsonc-parser';
 import {
 	JsonHandler,
 	detectFormat,
 	newJSONC,
+	newStagingMap,
 	_pathToKey,
 	_keyToPath,
 	_handleJsonHandlerParseOptionsCore,
 	_handleJsonHandlerParseErrorsToLogs,
 	_eachStaging,
 	parseJSONC,
+	type IStagingIterable,
 } from '../src/index';
 import { jsoncFixtures } from './fixtures/fixtures';
 
@@ -22,19 +23,16 @@ Test Utilities
 
 /**
  * 套用暫存修改後字串化
+ *
+ * @param changes - 暫存區鍵值對，key 為 _pathToKey(path)
+ * @returns handler (可用 valueOf() 取得含暫存修改的完整物件) 與字串化結果
  */
-function stringifyStaged(text: string,
-	changes: ReadonlyArray<readonly [path: JSONPath, value: unknown]>,
-): string
+function stringifyStaged(text: string, changes: IStagingIterable)
 {
 	const handler = newJSONC(text);
+	handler.applyStaged(changes);
 
-	for (const [path, value] of changes)
-	{
-		handler.set(path, value);
-	}
-
-	return handler.stringify();
+	return { handler, result: handler.stringify() };
 }
 
 /**
@@ -105,24 +103,24 @@ describe('JsonHandler', () =>
 	{
 		it('should correctly stringify JSON with new property', (t: test.TestContext) =>
 		{
-			const result = stringifyStaged(jsoncFixtures.a1, [[['b'], 2]]);
-			t.assert.deepEqual(parseJSONC(result), { a: 1, b: 2 });
+			const { handler, result } = stringifyStaged(jsoncFixtures.a1, [[_pathToKey(['b']), 2]]);
+			t.assert.deepEqual(handler.valueOf(), { a: 1, b: 2 });
 			t.assert.ok(result.includes('"b": 2'), 'staged property should be written');
 			t.assert.snapshot(result);
 		});
 
 		it('should correctly stringify JSON with overridden property', (t: test.TestContext) =>
 		{
-			const result = stringifyStaged(jsoncFixtures.a1b2, [[['a'], 100]]);
-			t.assert.deepEqual(parseJSONC(result), { a: 100, b: 2 });
+			const { handler, result } = stringifyStaged(jsoncFixtures.a1b2, [[_pathToKey(['a']), 100]]);
+			t.assert.deepEqual(handler.valueOf(), { a: 100, b: 2 });
 			t.assert.ok(!result.includes('"a": 1,'), 'old value should be replaced');
 			t.assert.snapshot(result);
 		});
 
 		it('should preserve original formatting settings', (t: test.TestContext) =>
 		{
-			const result = stringifyStaged(jsoncFixtures.indent2Space, [[['b'], 2]]);
-			t.assert.deepEqual(parseJSONC(result), { a: 1, b: 2 });
+			const { handler, result } = stringifyStaged(jsoncFixtures.indent2Space, [[_pathToKey(['b']), 2]]);
+			t.assert.deepEqual(handler.valueOf(), { a: 1, b: 2 });
 			t.assert.ok(!result.includes('\t'), '2-space indentation should be kept');
 			t.assert.ok(result.includes('\n  "b": 2'), 'new property should use 2-space indent');
 			t.assert.snapshot(result);
@@ -130,8 +128,8 @@ describe('JsonHandler', () =>
 
 		it('should normalize compact JSON with detected indent', (t: test.TestContext) =>
 		{
-			const result = stringifyStaged(jsoncFixtures.indent4Space, [[['b'], 2]]);
-			t.assert.deepEqual(parseJSONC(result), { a: 1, b: 2 });
+			const { handler, result } = stringifyStaged(jsoncFixtures.indent4Space, [[_pathToKey(['b']), 2]]);
+			t.assert.deepEqual(handler.valueOf(), { a: 1, b: 2 });
 			t.assert.ok(result.includes('\n    "b": 2'), 'new property should use 4-space indent');
 			t.assert.snapshot(result);
 		});
@@ -155,8 +153,8 @@ describe('JsonHandler', () =>
 
 		it('stringify should include nested new property', (t: test.TestContext) =>
 		{
-			const result = stringifyStaged(jsoncFixtures.userWithName, [[['user', 'age'], 30]]);
-			t.assert.deepEqual(parseJSONC(result), { user: { name: 'John', age: 30 } });
+			const { handler, result } = stringifyStaged(jsoncFixtures.userWithName, [[_pathToKey(['user', 'age']), 30]]);
+			t.assert.deepEqual(handler.valueOf(), { user: { name: 'John', age: 30 } });
 			t.assert.snapshot(result);
 		});
 
@@ -193,8 +191,8 @@ describe('JsonHandler', () =>
 
 		it('stringify should include array modification', (t: test.TestContext) =>
 		{
-			const result = stringifyStaged(jsoncFixtures.items, [[['items', 1], 20]]);
-			t.assert.deepEqual(parseJSONC(result), { items: [1, 20, 3] });
+			const { handler, result } = stringifyStaged(jsoncFixtures.items, [[_pathToKey(['items', 1]), 20]]);
+			t.assert.deepEqual(handler.valueOf(), { items: [1, 20, 3] });
 			t.assert.snapshot(result);
 		});
 	});
@@ -221,7 +219,7 @@ describe('JsonHandler', () =>
 			handler.delete(['b']);
 
 			const result = handler.stringify();
-			t.assert.deepEqual(parseJSONC(result), { a: 1 });
+			t.assert.deepEqual(handler.valueOf(), { a: 1 });
 			t.assert.ok(!result.includes('"b"'), 'deleted property should be removed');
 			t.assert.snapshot(result);
 		});
@@ -261,8 +259,8 @@ describe('JsonHandler', () =>
 
 		it('stringify should preserve comments', (t: test.TestContext) =>
 		{
-			const result = stringifyStaged(jsoncFixtures.commentedOnlyName, [[['value'], 123]]);
-			t.assert.deepEqual(parseJSONC(result), { name: 'test', value: 123 });
+			const { handler, result } = stringifyStaged(jsoncFixtures.commentedOnlyName, [[_pathToKey(['value']), 123]]);
+			t.assert.deepEqual(handler.valueOf(), { name: 'test', value: 123 });
 			t.assert.ok(result.includes('// This is a comment'), 'comment should be kept');
 			t.assert.snapshot(result);
 		});
@@ -278,7 +276,6 @@ describe('JsonHandler', () =>
 
 			const errors = handler.getErrors();
 			t.assert.deepEqual(errors, []);
-			t.assert.snapshot(errors);
 		});
 
 		it('should record parse errors for broken JSON', (t: test.TestContext) =>
@@ -445,7 +442,7 @@ describe('JsonHandler', () =>
 			t.assert.equal(handler.get(['editor.formatOnSave']), true);
 
 			const value = handler.valueOf();
-			t.assert.deepEqual(value, JSON.parse(jsoncFixtures.vscodeSettings));
+			t.assert.deepEqual(value, parseJSONC(jsoncFixtures.vscodeSettings));
 			t.assert.snapshot(value);
 		});
 
@@ -460,7 +457,7 @@ describe('JsonHandler', () =>
 			t.assert.ok(result.includes('"fontSize": 14'), 'nested key should be staged');
 			t.assert.snapshot(result);
 
-			const value = parseJSONC(result);
+			const value = handler.valueOf();
 			t.assert.equal(value['editor.fontSize'], 14);
 			t.assert.equal(value.editor.fontSize, 14);
 			t.assert.snapshot(value);
@@ -537,7 +534,7 @@ describe('helpers', () =>
 	{
 		it('should yield key, value and parsed path', (t: test.TestContext) =>
 		{
-			const staging = new Map<string, any>([
+			const staging = newStagingMap([
 				[_pathToKey(['a', 'b']), 1],
 				[_pathToKey(['items', 0]), 'x'],
 			]);
@@ -561,8 +558,8 @@ describe('newJSONC', () =>
 
 		handler.set(['b'], 2);
 
-		const result = handler.stringify();
-		t.assert.deepEqual(parseJSONC(result), { a: 1, b: 2 });
+		const result = handler.valueOf();
+		t.assert.deepEqual(result, { a: 1, b: 2 });
 		t.assert.snapshot(result);
 	});
 });

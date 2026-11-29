@@ -279,7 +279,7 @@ export function _keyToPath(key: string): IJSONPath
  * @param staging - 暫存區 Map
  * @yield { key, value, path } - 每次迭代回傳鍵、值和路徑
  */
-export function* _eachStaging(staging: IStagingMap)
+export function* _eachStaging(staging: IStagingMap | IStagingIterable)
 {
 	for (const [key, value] of staging)
 	{
@@ -293,20 +293,39 @@ export type ISegJSONPathString = (string & {});
 
 export type IStagingMap = Map<ISegJSONPathString, any>;
 export type IStagingRecord = Record<ISegJSONPathString, any>;
+export type IStagingIterable = Iterable<readonly [ISegJSONPathString, any]>;
 
-export type IStagingInput = IStagingMap | JsonHandler;
-
-export function _getStaging(staging: IStagingInput): IStagingMap
-{
-	if (staging instanceof JsonHandler)
-	{
-		staging = staging.getStagedChanges();
-	}
-
-	return new Map(staging);
-}
+export type IStagingInput<TJsonData = IJsonData> = IStagingMap | IStagingIterable | JsonHandler<TJsonData>;
 
 export type IJsonData = any;
+
+export interface INewStagingMapOptions
+{
+	throwIfUndefined?: boolean;
+}
+
+export function newStagingMap(staging: IStagingInput, opts?: INewStagingMapOptions): IStagingMap
+{
+	if (typeof staging !== 'undefined' && staging !== null)
+	{
+		if (typeof staging !== 'object')
+		{
+			throw new TypeError(`input staging should be iterable or JsonHandler. but got ${typeof staging}: ${staging}`);
+		}
+		else if (staging instanceof JsonHandler)
+		{
+			staging = staging.getStagedChanges();
+		}
+
+		return new Map(staging);
+	}
+	else if (opts?.throwIfUndefined)
+	{
+		throw new TypeError('staging is undefined');
+	}
+
+	return new Map();
+}
 
 /**
  * JSON 處理器
@@ -370,7 +389,7 @@ export class JsonHandler<TJsonData = IJsonData>
 
 		if (options.staging)
 		{
-			this.staging = _getStaging(options.staging);
+			this.staging = newStagingMap(options.staging);
 		}
 
 		/** 偵測格式 */
@@ -517,7 +536,7 @@ export class JsonHandler<TJsonData = IJsonData>
 	 */
 	overwriteStaged(staging: IStagingInput)
 	{
-		this.staging = _getStaging(staging);
+		this.staging = newStagingMap(staging);
 
 		return this;
 	}
@@ -532,7 +551,7 @@ export class JsonHandler<TJsonData = IJsonData>
 	 */
 	applyStaged(staging: IStagingInput)
 	{
-		_getStaging(staging).forEach((v, k) =>
+		newStagingMap(staging).forEach((v, k) =>
 		{
 			this.staging.set(k, v);
 		});
@@ -547,7 +566,7 @@ export class JsonHandler<TJsonData = IJsonData>
 	 */
 	getStagedChanges(): IStagingMap
 	{
-		return new Map(this.staging);
+		return newStagingMap(this.staging);
 	}
 
 	/**
