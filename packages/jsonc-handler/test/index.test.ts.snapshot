@@ -1,0 +1,225 @@
+exports[`JsonHandler > Array handling > stringify should include array modification 1`] = `
+"{ \\"items\\": [ 1, 20, 3 ] }"
+`;
+
+exports[`JsonHandler > Comment handling > stringify should preserve comments 1`] = `
+"{\\n\\t// This is a comment\\n\\t\\"name\\": \\"test\\",\\n\\t\\"value\\": 123\\n}"
+`;
+
+exports[`JsonHandler > Complex JSON handling > should correctly handle deeply nested property 1`] = `
+{
+  "terminal.integrated.profiles.windows": {
+    "Git Bash": {
+      "path": "G:\\\\msys64\\\\bin\\\\bash.exe"
+    }
+  },
+  "editor.tabSize": 2,
+  "editor.formatOnSave": true
+}
+`;
+
+exports[`JsonHandler > Complex JSON handling > should correctly stringify complex JSON 1`] = `
+"{\\n\\t\\"editor.tabSize\\": 2,\\n\\t\\"editor.formatOnSave\\": true,\\n\\t\\"editor.fontSize\\": 14,\\n\\t\\"editor\\": {\\n\\t\\t\\"fontSize\\": 14\\n\\t}\\n}"
+`;
+
+exports[`JsonHandler > Complex JSON handling > should correctly stringify complex JSON 2`] = `
+{
+  "editor.tabSize": 2,
+  "editor.formatOnSave": true,
+  "editor.fontSize": 14,
+  "editor": {
+    "fontSize": 14
+  }
+}
+`;
+
+exports[`JsonHandler > Delete functionality > stringify after delete should not contain the property 1`] = `
+"{\\n  \\"a\\": 1\\n}"
+`;
+
+exports[`JsonHandler > Error handling > should convert parse errors to logs 1`] = `
+[
+  "[JsonHandler] 解析 JSON 時發現 2 個問題：\\n  - ValueExpected (位置: 6)\\n  - CloseBraceExpected (位置: 6)"
+]
+`;
+
+exports[`JsonHandler > Error handling > should record no parse errors for trailing comma 1`] = `
+[]
+`;
+
+exports[`JsonHandler > Error handling > should record parse errors for broken JSON 1`] = `
+[
+  {
+    "error": 4,
+    "offset": 6,
+    "length": 0
+  },
+  {
+    "error": 7,
+    "offset": 6,
+    "length": 0
+  }
+]
+`;
+
+exports[`JsonHandler > Format detection > should detect 2-space indentation 1`] = `
+{
+  "insertSpaces": true,
+  "tabSize": 2,
+  "keepLines": true
+}
+`;
+
+exports[`JsonHandler > Format detection > should detect 4-space indentation 1`] = `
+{
+  "insertSpaces": true,
+  "tabSize": 4,
+  "keepLines": true
+}
+`;
+
+exports[`JsonHandler > Format detection > should detect Tab indentation 1`] = `
+{
+  "insertSpaces": false,
+  "tabSize": 2,
+  "keepLines": true
+}
+`;
+
+exports[`JsonHandler > Format detection > should fallback to default options 1`] = `
+{
+  "insertSpaces": true,
+  "tabSize": 2,
+  "keepLines": true
+}
+`;
+
+exports[`JsonHandler > Formatting options > should correctly set formatting options 1`] = `
+{
+  "insertSpaces": true,
+  "tabSize": 4,
+  "keepLines": true
+}
+`;
+
+exports[`JsonHandler > Nested object handling > stringify should include nested new property 1`] = `
+"{\\n  \\"user\\": {\\n    \\"name\\": \\"John\\",\\n    \\"age\\": 30\\n  }\\n}"
+`;
+
+exports[`JsonHandler > Staging area management > should correctly track staging changes 1`] = `
+[
+  [
+    "[\\"b\\"]",
+    2
+  ],
+  [
+    "[\\"c\\"]",
+    3
+  ]
+]
+`;
+
+exports[`JsonHandler > Staging area management > should merge staged changes with applyStaged 1`] = `
+[
+  [
+    "[\\"b\\"]",
+    2
+  ],
+  [
+    "[\\"c\\"]",
+    3
+  ]
+]
+`;
+
+exports[`JsonHandler > Staging area management > should overwrite staged changes with overwriteStaged 1`] = `
+[
+  [
+    "[\\"c\\"]",
+    3
+  ]
+]
+`;
+
+exports[`JsonHandler > Stringify functionality > should correctly stringify JSON with new property 1`] = `
+"{\\n  \\"a\\": 1,\\n  \\"b\\": 2\\n}"
+`;
+
+exports[`JsonHandler > Stringify functionality > should correctly stringify JSON with overridden property 1`] = `
+"{ \\"a\\": 100, \\"b\\": 2 }"
+`;
+
+exports[`JsonHandler > Stringify functionality > should normalize compact JSON with detected indent 1`] = `
+"{\\n    \\"a\\": 1,\\n    \\"b\\": 2\\n}"
+`;
+
+exports[`JsonHandler > Stringify functionality > should preserve original formatting settings 1`] = `
+"{\\n  \\"a\\": 1,\\n  \\"b\\": 2\\n}"
+`;
+
+exports[`JsonHandler > valueOf - get complete object > should return complete object including staged changes 1`] = `
+{
+  "a": 1,
+  "b": 2,
+  "c": {
+    "nested": true
+  }
+}
+`;
+
+exports[`helpers > _eachStaging > should yield key, value and parsed path 1`] = `
+[
+  {
+    "key": "[\\"a\\",\\"b\\"]",
+    "value": 1,
+    "path": [
+      "a",
+      "b"
+    ]
+  },
+  {
+    "key": "[\\"items\\",0]",
+    "value": "x",
+    "path": [
+      "items",
+      0
+    ]
+  }
+]
+`;
+
+exports[`helpers > _handleJsonHandlerParseOptionsCore > should default to allow comments and trailing comma 1`] = `
+{
+  "disallowComments": false,
+  "allowTrailingComma": true,
+  "allowEmptyContent": false
+}
+`;
+
+exports[`helpers > _handleJsonHandlerParseOptionsCore > should default to allow comments and trailing comma 2`] = `
+{
+  "disallowComments": false,
+  "allowTrailingComma": true,
+  "allowEmptyContent": false
+}
+`;
+
+exports[`helpers > _handleJsonHandlerParseOptionsCore > should map allowComments to disallowComments 1`] = `
+{
+  "disallowComments": true,
+  "allowTrailingComma": true,
+  "allowEmptyContent": false
+}
+`;
+
+exports[`helpers > _handleJsonHandlerParseOptionsCore > should map allowComments to disallowComments 2`] = `
+{
+  "disallowComments": false,
+  "allowTrailingComma": false,
+  "allowEmptyContent": false
+}
+`;
+
+exports[`parseJSONC > should create a JsonHandler instance (default export) 1`] = `
+"{\\n  \\"a\\": 1,\\n  \\"b\\": 2\\n}"
+`;

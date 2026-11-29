@@ -665,7 +665,7 @@ export class JsonHandler<TJsonData = IJsonData>
 	}
 }
 
-export function parseJSONC<TJsonData = IJsonData>(text: string, options: IJsonHandlerOptions = {})
+export function parseJSONC<TJsonData = IJsonData>(text: string, options?: IJsonHandlerOptions)
 {
 	return new JsonHandler<TJsonData>(text, options);
 }
