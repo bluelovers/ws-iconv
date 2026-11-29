@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.2](https://github.com/bluelovers/ws-iconv/compare/jsonc-handler@1.0.1...jsonc-handler@1.0.2) (2026-11-29)
+
+
+
+### ✨　Features
+
+* **jsonc-handler:** 新增 commit 方法並優化 API 類型定義 ([3474d9e](https://github.com/bluelovers/ws-iconv/commit/3474d9e7362679ec9e0b5e96498422883fe70c87))
+
+
+### 📚　Documentation
+
+* **jsonc-handler:** 更新 README 與完善 API 文件註解 ([c79fddc](https://github.com/bluelovers/ws-iconv/commit/c79fddcf8fd355b4abd3b2e0cf424e204934fa92))
+
+
 ## 1.0.1 (2026-11-29)
 
 
