@@ -43,7 +43,7 @@ export function _handleJsonHandlerParseErrorsToLogs(parseErrors: IParseError[])
 {
 	const logs: string[] = [];
 
-	/** 如果有解析錯誤，發出警告 */
+	/** 有解析錯誤時，組出包含數量與各筆位置的警告訊息 */
 	if (parseErrors.length > 0)
 	{
 		logs.push(
@@ -67,6 +67,7 @@ export function _printLogs(logs: any[], fnOrType?: keyof typeof console | typeof
 {
 	const fn = typeof fnOrType === 'function' ? fnOrType : (log: any) => console[fnOrType as 'log'](log);
 
+	/** 逐則輸出訊息，印滿 6 則後以 every 的回傳值短路提早結束 */
 	logs.every((log, i) =>
 	{
 		fn(log);

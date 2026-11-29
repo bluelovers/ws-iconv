@@ -86,7 +86,9 @@ class JsonHandler {
     return this.staging.has(r) ? void 0 !== this.staging.get(r) : void 0 !== this.getValueFromParsed(t);
   }
   overwriteStaged(t) {
-    return this.staging = newStagingMap(t), this;
+    return this.staging = newStagingMap(t, {
+      verfiyEntry: !0
+    }), this;
   }
   applyStaged(t) {
     for (const r of _eachStaging(newStagingMap(t), {

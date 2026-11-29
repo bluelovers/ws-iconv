@@ -66,6 +66,14 @@ export function _keyToPath(key: string): IJSONPath
 	// });
 }
 
+/**
+ * 驗證暫存區條目格式
+ *
+ * 通過時以 asserts 收窄 entry 型別
+ *
+ * @param entry - 待驗證的暫存區條目
+ * @throws TypeError 當 key 不是字串、或 path 不是陣列時
+ */
 export function assertStagingEntry(entry: IStagingEntryNormalizedObject): asserts entry is IStagingEntryNormalizedObject
 {
 	if (typeof entry.key !== 'string' || !entry.key?.length)
@@ -83,6 +91,7 @@ export function assertStagingEntry(entry: IStagingEntryNormalizedObject): assert
  * 遍歷暫存區的產生器函式
  *
  * @param staging - 暫存區 Map
+ * @param opts - 迭代選項，verfiyEntry 為 true 時逐筆驗證條目格式
  * @yield { key, value, path } - 每次迭代回傳鍵、值和路徑
  */
 export function* _eachStaging(staging: IStagingMap | IStagingIterable, opts?: INewStagingMapOptions)
@@ -104,6 +113,17 @@ export function* _eachStaging(staging: IStagingMap | IStagingIterable, opts?: IN
 	}
 }
 
+/**
+ * 建立暫存區 Map
+ *
+ * 來源可為 Map、可迭代鍵值對或 JsonHandler 實例（取其暫存修改）；
+ * 輸入為 undefined 時依選項決定拋錯或回傳空 Map
+ *
+ * @param staging - 暫存區輸入來源
+ * @param opts - 建立選項
+ * @returns 新的暫存區 Map
+ * @throws TypeError 當輸入不是物件、或為 undefined 且指定 throwIfUndefined 時
+ */
 export function newStagingMap(staging: IStagingInput, opts?: INewStagingMapOptions): IStagingMap
 {
 	if (typeof staging !== 'undefined' && staging !== null)
@@ -112,11 +132,13 @@ export function newStagingMap(staging: IStagingInput, opts?: INewStagingMapOptio
 		{
 			throw new TypeError(`input staging should be iterable or JsonHandler. but got ${typeof staging}: ${staging}`);
 		}
+		/** JsonHandler 實例以自身的暫存修改作為來源 */
 		else if (staging instanceof JsonHandler)
 		{
 			staging = staging.getStagedChanges();
 		}
 
+		/** 依選項驗證條目格式後，再轉為 Map */
 		if (opts?.verfiyEntry)
 		{
 			_eachStaging(staging, opts);
@@ -221,7 +243,6 @@ export class JsonHandler<TJsonData = IJsonData>
 	reset(): void
 	{
 		this.staging.clear();
-		/** 解析 JSON */
 		this.parsedData = this.getParsedData(true);
 	}
 
@@ -233,7 +254,6 @@ export class JsonHandler<TJsonData = IJsonData>
 	 */
 	getParsedData(raw?: boolean): TJsonData
 	{
-		/** 解析 JSON */
 		return parse(this.sourceText, raw ? (this.parseErrors = []) : [], this.parseOptions);
 	}
 
@@ -285,6 +305,7 @@ export class JsonHandler<TJsonData = IJsonData>
 	 * 設定指定路徑的值 (存入暫存區)
 	 *
 	 * 設定的值會存入暫存區，直到呼叫 stringify 才會應用到原始 JSON
+	 *
 	 * @param path - JSON 路徑
 	 * @param value - 要設定的值
 	 */
@@ -298,6 +319,7 @@ export class JsonHandler<TJsonData = IJsonData>
 	 * 刪除指定路徑的值
 	 *
 	 * 從暫存區刪除，若原始資料中存在則設為 undefined (stringify 時會移除)
+	 *
 	 * @param path - JSON 路徑
 	 * @returns 是否成功刪除
 	 */
@@ -322,6 +344,7 @@ export class JsonHandler<TJsonData = IJsonData>
 	 * 檢查指定路徑是否存在
 	 *
 	 * 優先檢查暫存區，再檢查解析後的物件
+	 *
 	 * @param path - JSON 路徑
 	 * @returns 是否存在 (值為 undefined 也視為不存在)
 	 */
@@ -347,7 +370,7 @@ export class JsonHandler<TJsonData = IJsonData>
 	 */
 	overwriteStaged(staging: IStagingInput)
 	{
-		this.staging = newStagingMap(staging);
+		this.staging = newStagingMap(staging, { verfiyEntry: true });
 
 		return this;
 	}
@@ -444,6 +467,7 @@ export class JsonHandler<TJsonData = IJsonData>
 	 * 取得解析後的完整物件 (包含暫存修改)
 	 *
 	 * 將解析後的資料與暫存區的修改合併後回傳
+	 *
 	 * @returns 合併後的完整 JSON 物件
 	 */
 	valueOf(): TJsonData
@@ -491,17 +515,37 @@ export class JsonHandler<TJsonData = IJsonData>
 		return this.sourceText;
 	}
 
+	/**
+	 * 以指定的 JSON 資料型別重新詮釋此實例
+	 *
+	 * @returns 詮釋為 JsonHandler<T> 的自身（不改變執行期資料）
+	 */
 	asType<T = TJsonData>(): JsonHandler<T>
 	{
 		return this as any;
 	}
 }
 
+/**
+ * 建立 JsonHandler 實例的便捷函式
+ *
+ * @param text - JSON 文字（可包含註解或尾隨逗號）
+ * @param options - 處理器選項
+ * @returns 新的 JsonHandler 實例
+ */
 export function newJSONC<TJsonData = IJsonData>(text: string, options?: IJsonHandlerOptions)
 {
 	return new JsonHandler<TJsonData>(text, options);
 }
 
+/**
+ * 直接解析 JSON 文字並回傳資料（不建立 JsonHandler）
+ *
+ * @param text - JSON 文字
+ * @param options - 處理器選項（僅取解析相關設定）
+ * @param errors - 用來收集解析錯誤的陣列
+ * @returns 解析後的 JSON 資料
+ */
 export function parseJSONC<TJsonData = IJsonData>(text: string, options?: IJsonHandlerOptions, errors?: ParseError[]): TJsonData
 {
 	/** 設定解析選項 */
