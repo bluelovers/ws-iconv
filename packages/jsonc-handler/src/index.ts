@@ -24,7 +24,7 @@ import {
 	_handleJsonHandlerFormattingOptionsCore,
 	_handleJsonHandlerInstanceOptionsCore,
 	_handleJsonHandlerParseOptionsCore,
-} from '@/options';
+} from './options';
 import { _handleJsonHandlerParseErrorsToLogs, _printLogs } from './err';
 
 export * from './types';

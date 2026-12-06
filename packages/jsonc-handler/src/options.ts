@@ -1,6 +1,6 @@
 import { FormattingOptions as IJsonHandlerFormattingOptions } from 'jsonc-parser';
-import { IJsonHandlerInstanceOptions, IJsonHandlerOptions, IJsonHandlerParseOptions } from '@/types';
-import { detectFormat } from '@/util';
+import { IJsonHandlerInstanceOptions, IJsonHandlerOptions, IJsonHandlerParseOptions } from './types';
+import { detectFormat } from './util';
 
 /**
  * 處理解析選項的核心邏輯

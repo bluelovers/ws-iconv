@@ -3,10 +3,157 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 var jsoncParser = require('jsonc-parser');
-var options = require('@/options');
-var err = require('@/err');
-var types = require('@/types');
-var util = require('@/util');
+
+/**
+ * 格式偵測的效能保護上限 (Safety limits) - performance protection for format detection
+ *
+ * @type {number}
+ */
+const MAX_CHARS = 2000;
+const MAX_LINES = 30;
+/**
+ * 偵測 JSON 文字的格式化選項 (Detect Formatting Options)
+ *
+ * 掃描文字開頭的數行，自動判斷縮排 (Indentation) 的類型（Tab 或空格）與寬度（2 或 4 空格），
+ * 無法判斷時沿用預設值
+ *
+ * @param text - JSON 文字
+ * @returns 偵測到的格式化選項
+ */
+function detectFormat(text) {
+  const options = {
+    insertSpaces: true,
+    tabSize: 2,
+    keepLines: true
+  };
+  text = text.slice(0, MAX_CHARS);
+  const scanner = jsoncParser.createScanner(text, false);
+  let kind = scanner.scan();
+  let lineCount = 0;
+  let preKind;
+  while (kind !== 17 /* SyntaxKind.EOF */ && lineCount < MAX_LINES) {
+    const value = scanner.getTokenValue();
+    if (kind === 14 /* SyntaxKind.LineBreakTrivia */) {
+      lineCount++;
+    } else if (kind === 15 /* SyntaxKind.Trivia */ && preKind === 14 /* SyntaxKind.LineBreakTrivia */) {
+      var _value$match;
+      const indent = (_value$match = value.match(/^\n?( +|\t+)$/)) === null || _value$match === void 0 ? void 0 : _value$match[1];
+      if (indent) {
+        if (indent[0] === '\t') {
+          options.insertSpaces = false;
+        } else if (indent.length === 2 || indent.length === 4) {
+          options.insertSpaces = true;
+          options.tabSize = indent.length;
+        }
+        break;
+      }
+    }
+    preKind = kind;
+    kind = scanner.scan();
+  }
+  return options;
+}
+
+/**
+ * 處理解析選項的核心邏輯
+ *
+ * 將 IJsonHandlerOptions 轉換為 IJsonHandlerParseOptions
+ *
+ * @param options - JSON 處理器選項
+ * @returns 解析選項
+ */
+function _handleJsonHandlerParseOptionsCore(options = {}) {
+  var _options$disallowComm, _options$allowEmptyCo;
+  return {
+    disallowComments: (_options$disallowComm = options.disallowComments) !== null && _options$disallowComm !== void 0 ? _options$disallowComm : options.allowComments === false,
+    allowTrailingComma: options.allowTrailingComma !== false,
+    allowEmptyContent: (_options$allowEmptyCo = options.allowEmptyContent) !== null && _options$allowEmptyCo !== void 0 ? _options$allowEmptyCo : false
+  };
+}
+/**
+ * 處理格式化選項的核心邏輯
+ *
+ * 自動偵測 JSON 格式，並與使用者提供的選項合併
+ *
+ * @param text - JSON 文字
+ * @param formattingOptions - 使用者提供的格式化選項
+ * @returns 合併後的格式化選項
+ */
+function _handleJsonHandlerFormattingOptionsCore(text, formattingOptions = {}) {
+  const detect = detectFormat(text);
+  formattingOptions = {
+    ...formattingOptions
+  };
+  for (const key in detect) {
+    if (typeof formattingOptions[key] === 'undefined') {
+      // @ts-ignore
+      formattingOptions[key] = detect[key];
+    }
+  }
+  return formattingOptions;
+}
+/**
+ * 處理實例選項的核心邏輯
+ *
+ * 合併 instanceOptions 與頂層同名選項
+ *
+ * @param options - JSON 處理器選項
+ * @returns 實例選項
+ */
+function _handleJsonHandlerInstanceOptionsCore(options = {}) {
+  var _options$instanceOpti, _options$instanceOpti2;
+  return {
+    ...options.instanceOptions,
+    verbose: (_options$instanceOpti = (_options$instanceOpti2 = options.instanceOptions) === null || _options$instanceOpti2 === void 0 ? void 0 : _options$instanceOpti2.verbose) !== null && _options$instanceOpti !== void 0 ? _options$instanceOpti : options.verbose
+  };
+}
+
+class JsonHandlerError extends Error {
+  constructor(message, errors, originalText) {
+    super(message);
+    this.errors = errors;
+    this.originalText = originalText;
+    this.name = 'JsonHandlerError';
+  }
+  /**
+   * 取得錯誤的詳細描述
+   *
+   * @returns 錯誤描述陣列，每個元素包含行號、錯誤碼和位置資訊
+   */
+  getErrorDetails() {
+    return this.errors.map(err => {
+      const codeName = jsoncParser.printParseErrorCode(err.error);
+      const line = this.originalText.substring(0, err.offset).split('\n').length;
+      return `行 ${line}: ${codeName} (位置: ${err.offset}, 長度: ${err.length})`;
+    });
+  }
+}
+/**
+ * 將解析錯誤轉換為日誌訊息
+ *
+ * @param parseErrors - 解析錯誤陣列
+ * @returns 日誌訊息陣列
+ */
+function _handleJsonHandlerParseErrorsToLogs(parseErrors) {
+  const logs = [];
+  if (parseErrors.length > 0) {
+    logs.push(`[JsonHandler] 解析 JSON 時發現 ${parseErrors.length} 個問題：\n` + parseErrors.map(err => `  - ${jsoncParser.printParseErrorCode(err.error)} (位置: ${err.offset})`).join('\n'));
+  }
+  return logs;
+}
+/**
+ * 列印日誌訊息
+ *
+ * @param logs - 日誌訊息陣列
+ * @param fnOrType - 日誌函式或 console 方法名稱 (預設: 'log')
+ */
+function _printLogs(logs, fnOrType) {
+  const fn = typeof fnOrType === 'function' ? fnOrType : log => console[fnOrType](log);
+  logs.every((log, i) => {
+    fn(log);
+    return i < 5;
+  });
+}
 
 /**
  * 將 JSON 路徑轉換為鍵值字串
@@ -132,19 +279,19 @@ class JsonHandler {
    * @param text - JSON 文字 (可包含註解或尾隨逗號)
    * @param options - 選項
    */
-  constructor(text, options$1 = {}) {
+  constructor(text, options = {}) {
     this.staging = new Map();
     this.parseErrors = [];
     this.sourceText = text;
-    this.parseOptions = options._handleJsonHandlerParseOptionsCore(options$1);
+    this.parseOptions = _handleJsonHandlerParseOptionsCore(options);
     this.reset();
-    if (options$1.staging) {
-      this.staging = newStagingMap(options$1.staging);
+    if (options.staging) {
+      this.staging = newStagingMap(options.staging);
     }
-    this.formattingOptions = options._handleJsonHandlerFormattingOptionsCore(text, options$1.formattingOptions);
-    this.instanceOptions = options._handleJsonHandlerInstanceOptionsCore(options$1);
+    this.formattingOptions = _handleJsonHandlerFormattingOptionsCore(text, options.formattingOptions);
+    this.instanceOptions = _handleJsonHandlerInstanceOptionsCore(options);
     if (this.instanceOptions.verbose && this.parseErrors.length > 0) {
-      err._printLogs(err._handleJsonHandlerParseErrorsToLogs(this.parseErrors), 'warn');
+      _printLogs(_handleJsonHandlerParseErrorsToLogs(this.parseErrors), 'warn');
     }
   }
   reset() {
@@ -410,36 +557,22 @@ function newJSONC(text, options) {
  * @param errors - 用來收集解析錯誤的陣列
  * @returns 解析後的 JSON 資料
  */
-function parseJSONC(text, options$1, errors) {
-  const parseOptions = options._handleJsonHandlerParseOptionsCore(options$1);
+function parseJSONC(text, options, errors) {
+  const parseOptions = _handleJsonHandlerParseOptionsCore(options);
   return jsoncParser.parse(text, errors, parseOptions);
 }
 
 exports.JsonHandler = JsonHandler;
+exports.JsonHandlerError = JsonHandlerError;
 exports._eachStaging = _eachStaging;
+exports._handleJsonHandlerParseErrorsToLogs = _handleJsonHandlerParseErrorsToLogs;
 exports._keyToPath = _keyToPath;
 exports._pathToKey = _pathToKey;
+exports._printLogs = _printLogs;
 exports.assertStagingEntry = assertStagingEntry;
 exports.default = newJSONC;
+exports.detectFormat = detectFormat;
 exports.newJSONC = newJSONC;
 exports.newStagingMap = newStagingMap;
 exports.parseJSONC = parseJSONC;
-Object.keys(err).forEach(function (k) {
-	if (k !== 'default' && !Object.prototype.hasOwnProperty.call(exports, k)) Object.defineProperty(exports, k, {
-		enumerable: true,
-		get: function () { return err[k]; }
-	});
-});
-Object.keys(types).forEach(function (k) {
-	if (k !== 'default' && !Object.prototype.hasOwnProperty.call(exports, k)) Object.defineProperty(exports, k, {
-		enumerable: true,
-		get: function () { return types[k]; }
-	});
-});
-Object.keys(util).forEach(function (k) {
-	if (k !== 'default' && !Object.prototype.hasOwnProperty.call(exports, k)) Object.defineProperty(exports, k, {
-		enumerable: true,
-		get: function () { return util[k]; }
-	});
-});
 //# sourceMappingURL=index.cjs.development.cjs.map

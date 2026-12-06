@@ -4,7 +4,64 @@ Object.defineProperty(exports, "__esModule", {
   value: !0
 });
 
-var t = require("jsonc-parser"), e = require("@/options"), r = require("@/err"), n = require("@/types"), s = require("@/util");
+var t = require("jsonc-parser");
+
+function detectFormat(e) {
+  const r = {
+    insertSpaces: !0,
+    tabSize: 2,
+    keepLines: !0
+  };
+  e = e.slice(0, 2e3);
+  const n = t.createScanner(e, !1);
+  let s, o = n.scan(), a = 0;
+  for (;17 !== o && a < 30; ) {
+    const t = n.getTokenValue();
+    if (14 === o) a++; else if (15 === o && 14 === s) {
+      var i;
+      const e = null === (i = t.match(/^\n?( +|\t+)$/)) || void 0 === i ? void 0 : i[1];
+      if (e) {
+        "\t" === e[0] ? r.insertSpaces = !1 : 2 !== e.length && 4 !== e.length || (r.insertSpaces = !0, 
+        r.tabSize = e.length);
+        break;
+      }
+    }
+    s = o, o = n.scan();
+  }
+  return r;
+}
+
+function _handleJsonHandlerParseOptionsCore(t = {}) {
+  var e, r;
+  return {
+    disallowComments: null !== (e = t.disallowComments) && void 0 !== e ? e : !1 === t.allowComments,
+    allowTrailingComma: !1 !== t.allowTrailingComma,
+    allowEmptyContent: null !== (r = t.allowEmptyContent) && void 0 !== r && r
+  };
+}
+
+class JsonHandlerError extends Error {
+  constructor(t, e, r) {
+    super(t), this.errors = e, this.originalText = r, this.name = "JsonHandlerError";
+  }
+  getErrorDetails() {
+    return this.errors.map(e => {
+      const r = t.printParseErrorCode(e.error);
+      return `行 ${this.originalText.substring(0, e.offset).split("\n").length}: ${r} (位置: ${e.offset}, 長度: ${e.length})`;
+    });
+  }
+}
+
+function _handleJsonHandlerParseErrorsToLogs(e) {
+  const r = [];
+  return e.length > 0 && r.push(`[JsonHandler] 解析 JSON 時發現 ${e.length} 個問題：\n` + e.map(e => `  - ${t.printParseErrorCode(e.error)} (位置: ${e.offset})`).join("\n")), 
+  r;
+}
+
+function _printLogs(t, e) {
+  const r = "function" == typeof e ? e : t => console[e](t);
+  t.every((t, e) => (r(t), e < 5));
+}
 
 function _pathToKey(t) {
   const e = JSON.stringify(t);
@@ -46,10 +103,22 @@ function newStagingMap(t, e) {
 }
 
 class JsonHandler {
-  constructor(t, n = {}) {
-    this.staging = new Map, this.parseErrors = [], this.sourceText = t, this.parseOptions = e._handleJsonHandlerParseOptionsCore(n), 
-    this.reset(), n.staging && (this.staging = newStagingMap(n.staging)), this.formattingOptions = e._handleJsonHandlerFormattingOptionsCore(t, n.formattingOptions), 
-    this.instanceOptions = e._handleJsonHandlerInstanceOptionsCore(n), this.instanceOptions.verbose && this.parseErrors.length > 0 && r._printLogs(r._handleJsonHandlerParseErrorsToLogs(this.parseErrors), "warn");
+  constructor(t, e = {}) {
+    this.staging = new Map, this.parseErrors = [], this.sourceText = t, this.parseOptions = _handleJsonHandlerParseOptionsCore(e), 
+    this.reset(), e.staging && (this.staging = newStagingMap(e.staging)), this.formattingOptions = function _handleJsonHandlerFormattingOptionsCore(t, e = {}) {
+      const r = detectFormat(t);
+      e = {
+        ...e
+      };
+      for (const t in r) void 0 === e[t] && (e[t] = r[t]);
+      return e;
+    }(t, e.formattingOptions), this.instanceOptions = function _handleJsonHandlerInstanceOptionsCore(t = {}) {
+      var e, r;
+      return {
+        ...t.instanceOptions,
+        verbose: null !== (e = null === (r = t.instanceOptions) || void 0 === r ? void 0 : r.verbose) && void 0 !== e ? e : t.verbose
+      };
+    }(e), this.instanceOptions.verbose && this.parseErrors.length > 0 && _printLogs(_handleJsonHandlerParseErrorsToLogs(this.parseErrors), "warn");
   }
   reset() {
     this.staging.clear(), this.parsedData = this.getParsedData(!0);
@@ -147,32 +216,12 @@ function newJSONC(t, e) {
   return new JsonHandler(t, e);
 }
 
-exports.JsonHandler = JsonHandler, exports._eachStaging = _eachStaging, exports._keyToPath = _keyToPath, 
-exports._pathToKey = _pathToKey, exports.assertStagingEntry = assertStagingEntry, 
-exports.default = newJSONC, exports.newJSONC = newJSONC, exports.newStagingMap = newStagingMap, 
-exports.parseJSONC = function parseJSONC(r, n, s) {
-  const a = e._handleJsonHandlerParseOptionsCore(n);
-  return t.parse(r, s, a);
-}, Object.keys(r).forEach(function(t) {
-  "default" === t || Object.prototype.hasOwnProperty.call(exports, t) || Object.defineProperty(exports, t, {
-    enumerable: !0,
-    get: function() {
-      return r[t];
-    }
-  });
-}), Object.keys(n).forEach(function(t) {
-  "default" === t || Object.prototype.hasOwnProperty.call(exports, t) || Object.defineProperty(exports, t, {
-    enumerable: !0,
-    get: function() {
-      return n[t];
-    }
-  });
-}), Object.keys(s).forEach(function(t) {
-  "default" === t || Object.prototype.hasOwnProperty.call(exports, t) || Object.defineProperty(exports, t, {
-    enumerable: !0,
-    get: function() {
-      return s[t];
-    }
-  });
-});
+exports.JsonHandler = JsonHandler, exports.JsonHandlerError = JsonHandlerError, 
+exports._eachStaging = _eachStaging, exports._handleJsonHandlerParseErrorsToLogs = _handleJsonHandlerParseErrorsToLogs, 
+exports._keyToPath = _keyToPath, exports._pathToKey = _pathToKey, exports._printLogs = _printLogs, 
+exports.assertStagingEntry = assertStagingEntry, exports.default = newJSONC, exports.detectFormat = detectFormat, 
+exports.newJSONC = newJSONC, exports.newStagingMap = newStagingMap, exports.parseJSONC = function parseJSONC(e, r, n) {
+  const s = _handleJsonHandlerParseOptionsCore(r);
+  return t.parse(e, n, s);
+};
 //# sourceMappingURL=index.cjs.production.min.cjs.map
