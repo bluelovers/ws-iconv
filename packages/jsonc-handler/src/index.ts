@@ -19,17 +19,17 @@ import {
 	IStagingInput,
 	IStagingIterable,
 	IStagingMap,
-} from '@/types';
+} from './types';
 import {
 	_handleJsonHandlerFormattingOptionsCore,
 	_handleJsonHandlerInstanceOptionsCore,
 	_handleJsonHandlerParseOptionsCore,
 } from '@/options';
-import { _handleJsonHandlerParseErrorsToLogs, _printLogs } from '@/err';
+import { _handleJsonHandlerParseErrorsToLogs, _printLogs } from './err';
 
-export * from '@/types';
-export * from '@/util';
-export * from '@/err';
+export * from './types';
+export * from './util';
+export * from './err';
 
 /**
  * 將 JSON 路徑轉換為鍵值字串
