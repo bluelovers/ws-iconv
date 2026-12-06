@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.2.45](https://github.com/bluelovers/ws-iconv/compare/extrastat2@4.2.44...extrastat2@4.2.45) (2026-12-06)
+
+
+
+### ♻️　Chores
+
+* **deps:** 更新多個套件的依賴版本 ([758e665](https://github.com/bluelovers/ws-iconv/commit/758e6658decdc3e51489e026ac6548fc899b119d))
+
+
 ## [4.2.44](https://github.com/bluelovers/ws-iconv/compare/extrastat2@4.2.43...extrastat2@4.2.44) (2026-11-28)
 
 

@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.25](https://github.com/bluelovers/ws-iconv/compare/find-up-paths@1.0.24...find-up-paths@1.0.25) (2026-12-06)
+
+**Note:** Version bump only for package find-up-paths
+
+
+
+
+
 ## [1.0.24](https://github.com/bluelovers/ws-iconv/compare/find-up-paths@1.0.23...find-up-paths@1.0.24) (2026-11-28)
 
 **Note:** Version bump only for package find-up-paths

@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.4](https://github.com/bluelovers/ws-iconv/compare/jsonc-handler@1.0.3...jsonc-handler@1.0.4) (2026-12-06)
+
+
+
+### 🐛　Bug Fixes
+
+* **jsonc-handler:** 修正打包無法偵測 @ 路徑 ([14690c3](https://github.com/bluelovers/ws-iconv/commit/14690c3739c9c849307a3e6da6a370b746e538a6))
+
+
+### 📦　Code Refactoring
+
+* **jsonc-handler:** 修正內部模組引用路徑 ([4e98814](https://github.com/bluelovers/ws-iconv/commit/4e98814a63fb75c13c636ecfa3f41217a3cbd2ab))
+
+
+### ♻️　Chores
+
+* **deps:** 更新多個套件的依賴版本 ([758e665](https://github.com/bluelovers/ws-iconv/commit/758e6658decdc3e51489e026ac6548fc899b119d))
+
+
 ## [1.0.3](https://github.com/bluelovers/ws-iconv/compare/jsonc-handler@1.0.2...jsonc-handler@1.0.3) (2026-11-29)
 
 

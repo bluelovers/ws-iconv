@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.17](https://github.com/bluelovers/ws-iconv/compare/path-in-dir@1.0.16...path-in-dir@1.0.17) (2026-12-06)
+
+**Note:** Version bump only for package path-in-dir
+
+
+
+
+
 ## [1.0.16](https://github.com/bluelovers/ws-iconv/compare/path-in-dir@1.0.15...path-in-dir@1.0.16) (2026-11-28)
 
 **Note:** Version bump only for package path-in-dir

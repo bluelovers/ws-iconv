@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.24](https://github.com/bluelovers/ws-iconv/compare/bom-encoding@1.0.23...bom-encoding@1.0.24) (2026-12-06)
+
+
+
+### ♻️　Chores
+
+* **deps:** 更新多個套件的依賴版本 ([758e665](https://github.com/bluelovers/ws-iconv/commit/758e6658decdc3e51489e026ac6548fc899b119d))
+
+
 ## [1.0.23](https://github.com/bluelovers/ws-iconv/compare/bom-encoding@1.0.22...bom-encoding@1.0.23) (2026-11-28)
 
 

@@ -1,6 +1,6 @@
 {
   "name": "@lazy-node/err-code",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "File system error code helpers: error code enum, type guards and error augmentation utilities",
   "keywords": [
     "err-code",
