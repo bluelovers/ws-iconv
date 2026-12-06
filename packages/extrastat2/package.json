@@ -58,7 +58,7 @@
     "mime-types": "^3.0.2",
     "path-parents": "^1.0.40",
     "stat-mode": "^1.0.0",
-    "ts-type": "^3.0.23",
+    "ts-type": "^3.0.24",
     "tslib": "^2.9.1"
   },
   "gitHead": "e6dea90eaa22e331d180711d3ec4c4d430fce071"
