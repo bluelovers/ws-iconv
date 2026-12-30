@@ -80,12 +80,12 @@
   },
   "dependencies": {
     "@bluelovers/conventional-changelog-bluelovers": "^5.0.30",
-    "@bluelovers/jest-config": "^1.1.20",
-    "@bluelovers/tsdx": "^4.1.5",
-    "get-current-tsconfig": "^1.0.12",
+    "@bluelovers/jest-config": "^1.1.24",
+    "@bluelovers/tsdx": "^5.0.3",
+    "get-current-tsconfig": "^1.0.14",
     "picomatch": "^4.0.7",
     "tslib": "^2.9.1",
-    "upath2": "^3.1.28",
+    "upath2": "*",
     "whatwg-encoding": "^3.1.1"
   },
   "devDependencies": {
@@ -97,13 +97,13 @@
     "@types/jsonfile": "^6.1.4",
     "@types/lodash": "^4.17.28",
     "@types/mime-types": "^3.0.1",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/picomatch": "^4.0.3",
     "@yarn-tool/require-resolve": "*",
-    "@yarn-tool/ws-find-up-paths": "^1.0.35",
+    "@yarn-tool/ws-find-up-paths": "^1.0.39",
     "fs-extra": "^11.4.1",
     "jest": "^30.5.2",
-    "ts-jest": "^29.4.15",
+    "ts-jest": "^29.4.16",
     "typescript": "<7 >=6.0.3",
     "undici-types": "^8.14.1"
   }
