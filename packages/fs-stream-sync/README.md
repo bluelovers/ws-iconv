@@ -46,7 +46,7 @@ npm install fs-stream-sync
 
 > wellcome send pr, make this near original fs.stream
 
-## usage
+## 用法 (Usage)
 
 - [ReadStream](https://nodejs.org/api/fs.html#fs_fs_createreadstream_path_options)
 - [WriteStream](https://nodejs.org/api/fs.html#fs_fs_createwritestream_path_options)
@@ -118,3 +118,25 @@ close []
 close2 [] true
 true
 ```
+
+## API 文件
+
+### 類別 (Classes)
+
+- `ReadStream` — 讀取流 (Read Stream) 類別，行為對齊 Node.js 的 `fs.ReadStream`
+- `WriteStream` — 寫入流 (Write Stream) 類別，行為對齊 Node.js 的 `fs.WriteStream`
+- `SyncReadStream` — 同步讀取流 (Synchronous Read Stream) 類別
+- `SyncWriteStream` — 同步寫入流 (Synchronous Write Stream) 類別
+
+### 建立函數 (Factory Functions)
+
+- `createReadStream(path, options?)` — 建立讀取流
+- `createWriteStream(path, options?)` — 建立寫入流
+- `createSyncReadStream(path, options?)` — 建立同步讀取流
+- `createSyncWriteStream(path, options?)` — 建立同步寫入流
+
+### 型別 (Type Exports)
+
+- `IFsReadStreamOptions` — 讀取流的選項 (Options) 介面
+- `IFsWriteStreamOptions` — 寫入流的選項 (Options) 介面
+- `PathLike` — 路徑型別，與 Node.js `fs` 模組的 `PathLike` 對應

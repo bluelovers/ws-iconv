@@ -47,6 +47,17 @@ console.log(stat);
 // }
 ```
 
+## API
+
+### `statExtra(path, options?)`
+
+解析指定路徑並回傳擴展檔案狀態物件 (`IStatsExtra`)，為預設導出 (Default Export)，亦可具名匯出 (Named Export)。
+
+- `path`：目標檔案或目錄的路徑。
+- `options`（選填）：以布林值啟用對應的解析器 (Resolver)，可用的鍵包含 `name`、`pathname`、`mimetype`、`parents`、`siblings`、`children`。
+
+回傳型別 `IStatsExtra` 繼承 Node.js 的 `Stats`，並視 `options` 額外包含 `name`、`pathname`、`mimetype`、`rwx`（可讀權限）、`parsed`（路徑解析結果）、`children`、`siblings`、`parents` 等欄位。
+
 ## 原始說明 (Original Description)
 
 I wrote this because I wanted a lightweight callback to add Content-Type headers to my font files and css files. Then I started added more features to mimic the utility of `ls -la`, printing the names of the owner, group owner, and the permissions as 'rwxr-xr-w' as opposted to fs.stat's representation of an octal mode, `16877`

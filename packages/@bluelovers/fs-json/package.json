@@ -3,6 +3,12 @@
   "version": "1.0.22",
   "description": "Enhanced JSON file operations with final EOL support / 增強型 JSON 檔案操作，支援結尾換行符號",
   "keywords": [
+    "json",
+    "json-file",
+    "file-operations",
+    "final-eol",
+    "fs-extra",
+    "jsonfile",
     "create-by-yarn-tool"
   ],
   "homepage": "https://github.com/bluelovers/ws-iconv/tree/master/packages/@bluelovers/fs-json#readme",

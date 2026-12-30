@@ -2,14 +2,14 @@
 
 這個模組提供了檢查一個路徑是否位於指定目錄內的功能。
 
-## 主要功能
+## 功能特色 (Features)
 
 - 檢查路徑是否在目錄內
 - 支援跨平台路徑
 - 自動規範化路徑
 - 完全相容於 Node.js 路徑處理
 
-## 安裝
+## 安裝 (Installation)
 
 ```bash
 yarn add path-in-dir
@@ -17,7 +17,7 @@ yarn-tool add path-in-dir
 yt add path-in-dir
 ```
 
-## 快速開始
+## 用法 (Usage)
 
 ```typescript
 import pathInsideDirectory from 'path-in-dir';

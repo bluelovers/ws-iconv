@@ -1,11 +1,15 @@
 {
   "name": "ws-iconv",
   "version": "1.0.0",
+  "description": "Monorepo workspace for Node.js encoding utilities: charset detection, encoding conversion, mojibake repair, plus filesystem and path helpers",
   "private": true,
   "keywords": [
-    "iconv",
-    "chardet",
     "encoding",
+    "iconv",
+    "charset-detection",
+    "mojibake",
+    "monorepo",
+    "chardet",
     "cjk",
     "create-by-yarn-tool"
   ],

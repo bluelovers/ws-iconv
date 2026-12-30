@@ -27,11 +27,11 @@ import fsSymlink from 'fs-symlink-extra';
 await fsSymlink('/path/to/source', '/path/to/symlink');
 
 // 創建硬連結
-import { fsHardlink } from 'fs-symlink';
+import { fsHardlink } from 'fs-symlink-extra';
 await fsHardlink('/path/to/source', '/path/to/hardlink');
 
 // 同步操作
-import fsSymlinkSync from 'fs-symlink';
+import fsSymlinkSync from 'fs-symlink-extra';
 fsSymlinkSync('/path/to/source', '/path/to/symlink');
 ```
 
@@ -99,7 +99,7 @@ interface IOptions {
 ### 基本符號連結
 
 ```typescript
-import fsSymlink from 'fs-symlink';
+import fsSymlink from 'fs-symlink-extra';
 
 // 創建符號連結
 try {
@@ -113,7 +113,7 @@ try {
 ### 帶選項的符號連結
 
 ```typescript
-import fsSymlink from 'fs-symlink';
+import fsSymlink from 'fs-symlink-extra';
 
 // 覆蓋現有檔案
 await fsSymlink('/home/user/documents/file.txt', '/home/user/shortcut.txt', {
@@ -129,7 +129,7 @@ await fsSymlink('/home/user/documents/file.txt', '/home/user/shortcut.txt', {
 ### 硬連結
 
 ```typescript
-import { fsHardlink } from 'fs-symlink';
+import { fsHardlink } from 'fs-symlink-extra';
 
 // 創建硬連結
 try {
@@ -143,7 +143,7 @@ try {
 ### 同步操作
 
 ```typescript
-import fsSymlinkSync from 'fs-symlink';
+import fsSymlinkSync from 'fs-symlink-extra';
 
 // 同步創建符號連結
 try {
@@ -157,7 +157,7 @@ try {
 ### 實際應用場景
 
 ```typescript
-import fsSymlink from 'fs-symlink';
+import fsSymlink from 'fs-symlink-extra';
 import { existsSync } from 'fs';
 
 // 安全的符號連結創建
@@ -183,7 +183,7 @@ try {
 ### 批量創建符號連結
 
 ```typescript
-import fsSymlink from 'fs-symlink';
+import fsSymlink from 'fs-symlink-extra';
 
 // 批量創建符號連結
 async function createMultipleSymlinks(links: Array<{ src: string, dest: string }>) {
@@ -210,7 +210,7 @@ await createMultipleSymlinks(links);
 ### 與其他檔案操作模組結合
 
 ```typescript
-import fsSymlink from 'fs-symlink';
+import fsSymlink from 'fs-symlink-extra';
 import { fsStat } from 'fs-stat';
 import { pathIsSame } from 'path-is-same';
 

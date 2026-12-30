@@ -20,3 +20,30 @@ yt add path-dir-normalize
 
 ## 快速開始
 
+```ts
+import pathDirNormalize from 'path-dir-normalize'
+
+pathDirNormalize('foo/bar') // 'foo/bar/'
+pathDirNormalize('foo/bar/') // 'foo/bar/'
+```
+
+## API
+
+### `pathDirNormalize(dir, pathLib?)`
+
+預設匯出 (Default Export)。規範化目錄路徑 (Directory Path)：先以 `upath2` 規範化並移除尾部分隔符 (Trailing Separator)，再補上正確的分隔符 (Path Separator)。
+
+- `dir`：要規範化的目錄路徑。
+- `pathLib`：選填的路徑庫 (Path Lib) `IPathLibLike`，可指定 `normalize(path)` 與 `sep`；省略時使用 `upath2` 的 `normalize` 與 `sep`（`/`）。
+
+回傳以分隔符結尾的字串。
+
+### `createPathDirNormalize(defaultPathLib)`
+
+建立自訂路徑庫的規範化函式：先補上預設分隔符，再交由 `defaultPathLib.normalize` 規範化。
+
+- `defaultPathLib.normalize`：規範化函式，非函式時拋出 `TypeError`。
+- `defaultPathLib.sep`：分隔符，空字串時拋出 `TypeError`。
+
+回傳 `(dir, pathLib?) => string`。
+

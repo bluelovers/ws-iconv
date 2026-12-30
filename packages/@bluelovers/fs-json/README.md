@@ -3,7 +3,7 @@
 Enhanced JSON file operations with final EOL (End of Line) support.
 增強型 JSON 檔案操作，支援結尾換行符號（EOL）。
 
-## Features / 功能
+## 功能特色 (Features)
 
 - Read and write JSON files / 讀寫 JSON 檔案
 - Output JSON with auto directory creation / 輸出 JSON 並自動創建目錄
@@ -11,7 +11,7 @@ Enhanced JSON file operations with final EOL (End of Line) support.
 - Parse JSON from string or Uint8Array / 從字串或 Uint8Array 解析 JSON
 - Based on fs-extra and jsonfile / 基於 fs-extra 和 jsonfile
 
-## Install / 安裝
+## 安裝 (Installation)
 
 ```bash
 yarn add @bluelovers/fs-json
@@ -21,7 +21,7 @@ pnpm add @bluelovers/fs-json
 npm install @bluelovers/fs-json
 ```
 
-## Quick Start / 快速開始
+## 用法 (Usage)
 
 ```typescript
 import {
@@ -56,7 +56,7 @@ const obj = parseJSON('{"key":"value"}');
 const objFromUint8 = parseJSON(new Uint8Array([123, 34, 107, 101, 121, 34, 58, 34, 118, 97, 108, 117, 101, 34, 125]));
 ```
 
-## API
+## API 文件
 
 ### `readJSON(file, options?)` / `readJSONSync(file, options?)`
 Reads a JSON file asynchronously or synchronously.

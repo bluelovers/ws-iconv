@@ -2,6 +2,12 @@
   "name": "path-is-network-drive",
   "version": "1.0.26",
   "description": "網路磁碟機路徑檢查工具 - 檢查和解析網路磁碟機路徑",
+  "keywords": [
+    "network-drive",
+    "unc-path",
+    "path-check",
+    "path"
+  ],
   "homepage": "https://github.com/bluelovers/ws-iconv/tree/master/packages/path-is-network-drive#readme",
   "bugs": {
     "url": "https://github.com/bluelovers/ws-iconv/issues"

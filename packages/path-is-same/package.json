@@ -2,6 +2,12 @@
   "name": "path-is-same",
   "version": "1.0.34",
   "description": "路徑比較工具 - 檢查多個路徑是否指向相同的檔案或目錄",
+  "keywords": [
+    "path-compare",
+    "same-path",
+    "realpath",
+    "path"
+  ],
   "homepage": "https://github.com/bluelovers/ws-iconv/tree/master/packages/path-is-same#readme",
   "bugs": {
     "url": "https://github.com/bluelovers/ws-iconv/issues"

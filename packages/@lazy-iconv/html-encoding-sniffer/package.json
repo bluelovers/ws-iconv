@@ -2,6 +2,15 @@
   "name": "@lazy-iconv/html-encoding-sniffer",
   "version": "1.0.20",
   "description": "Normalize HTML encoding by sniffing and decoding with proper encoding / 透過偵測和解碼正確編碼來標準化 HTML 編碼",
+  "keywords": [
+    "html",
+    "encoding",
+    "sniffing",
+    "decode",
+    "normalize",
+    "charset",
+    "iconv"
+  ],
   "homepage": "https://github.com/bluelovers/ws-iconv/tree/master/packages/@lazy-iconv/html-encoding-sniffer#readme",
   "bugs": {
     "url": "https://github.com/bluelovers/ws-iconv/issues"

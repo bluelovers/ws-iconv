@@ -83,3 +83,16 @@ handler.getErrors(); // []
 
 - `detectFormat(text)` — 偵測 JSON 文字的格式化選項 (Formatting Options)
 - `JsonHandlerError` — JSON 解析錯誤型別，攜帶解析錯誤陣列與原始文字
+
+## 設定
+
+建立實例時可透過 `newJSONC(text, options)` 或 `new JsonHandler(text, options)` 傳入 `IJsonHandlerOptions`：
+
+| 選項 | 說明 |
+| --- | --- |
+| `allowComments` / `disallowComments` | 是否允許 JSON 註解 (Comments)；預設允許，明確設為 `false` 才禁止 |
+| `allowTrailingComma` | 是否允許尾隨逗號 (Trailing Comma)；預設允許，設為 `false` 關閉 |
+| `allowEmptyContent` | 是否允許空白內容；預設 `false` |
+| `formattingOptions` | 自訂格式化選項 (Formatting Options)，優先於自動偵測的縮排與換行 |
+| `staging` | 初始暫存區 (Staging Area)，可傳入 Map、鍵值對序列或另一個 `JsonHandler` 實例 |
+| `instanceOptions.verbose` | 是否輸出解析錯誤等執行資訊 (Verbose Logging)；亦可寫為頂層 `verbose` |

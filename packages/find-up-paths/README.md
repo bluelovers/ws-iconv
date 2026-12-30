@@ -4,6 +4,13 @@
 從當前目錄開始向上遍歷父目錄，尋找符合條件的檔案或目錄。
 Walks up from current directory through parent directories to find matching files or directories.
 
+## 功能特色 (Features)
+
+- 提供同步 (Synchronous) 與非同步 (Asynchronous) 兩種向上搜尋 API
+- 支援單一字串或多個候選值 (Pattern) 的搜尋條件
+- 可限定僅搜尋檔案 (Files) 或僅目錄 (Directories)
+- 找不到目標時可選擇拋出錯誤 (Throw Error)
+
 ## 安裝 (Installation)
 
 ```bash

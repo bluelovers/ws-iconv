@@ -3,6 +3,13 @@
 Convert ArrayBuffer to string or Buffer with encoding support.
 將 ArrayBuffer 轉換為字串或 Buffer，支援編碼。
 
+## 功能特色 (Features)
+
+- 將 ArrayBuffer 轉換為字串 (String) 或 Node.js Buffer
+- 支援指定目標編碼 (Encoding)，預設 `utf-8`
+- 透過 `@bluelovers/array-buffer-to-string/iconv` 子路徑可搭配 iconv-jschardet 進行來源編碼偵測 (Encoding Detection)
+- 輸入支援 ArrayBuffer、數值陣列 (Number Array) 與 Uint8Array
+
 ## Install / 安裝
 
 ```bash

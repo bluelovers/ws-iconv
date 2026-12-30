@@ -2,7 +2,14 @@
   "name": "path-dir-normalize",
   "version": "1.0.37",
   "description": "目錄路徑規範化工具 - 確保目錄路徑以正確的分隔符結尾 dir normalize with end of path.sep",
-  "keywords": [],
+  "keywords": [
+    "path-normalize",
+    "directory-path",
+    "path-separator",
+    "trailing-separator",
+    "normalize",
+    "path"
+  ],
   "homepage": "https://github.com/bluelovers/ws-iconv/tree/master/packages/path-dir-normalize#readme",
   "bugs": {
     "url": "https://github.com/bluelovers/ws-iconv/issues"

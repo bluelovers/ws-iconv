@@ -3,6 +3,10 @@
   "version": "1.0.10",
   "description": "Remove files or directories with sync/async operations and type filtering / 刪除檔案和目錄，支援同步/異步操作和類型過濾",
   "keywords": [
+    "filesystem",
+    "remove",
+    "files",
+    "directories",
     "create-by-yarn-tool"
   ],
   "homepage": "https://github.com/bluelovers/ws-iconv/tree/master/packages/fs-remove#readme",

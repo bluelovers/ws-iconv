@@ -3,6 +3,12 @@
 Create or detect BOM (Byte Order Mark) encoding.
 創建或偵測位元組順序標記 (BOM) 編碼。
 
+## 功能特色 (Features)
+
+- 建立 (Create) 指定編碼的 BOM 位元組序列 (Byte Sequence)
+- 偵測 (Detect) 緩衝區開頭的 BOM 並回傳對應的編碼
+- 支援 UTF-8、UTF-16BE／LE、UTF-32BE／LE、GB-18030 與 Unicode 等常見編碼
+
 ## Install / 安裝
 
 ```bash

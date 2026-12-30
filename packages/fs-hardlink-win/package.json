@@ -2,6 +2,17 @@
   "name": "fs-hardlink-win",
   "version": "1.0.19",
   "description": "Windows hardlink inspection tool / Windows 硬連結檢查工具",
+  "keywords": [
+    "hardlink",
+    "hard links",
+    "windows",
+    "win32",
+    "fsutil",
+    "file system",
+    "link",
+    "sync",
+    "async"
+  ],
   "homepage": "https://github.com/bluelovers/ws-iconv/tree/master/packages/fs-hardlink-win#readme",
   "bugs": {
     "url": "https://github.com/bluelovers/ws-iconv/issues"

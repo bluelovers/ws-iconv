@@ -1,7 +1,16 @@
 {
   "name": "fs-target-file",
   "version": "1.0.30",
-  "description": "",
+  "description": "Read from an input file and write to an output file with async file target helpers; JSON read/write by default.",
+  "keywords": [
+    "file-target",
+    "input-file",
+    "output-file",
+    "json",
+    "fs-extra",
+    "read-write",
+    "async"
+  ],
   "homepage": "https://github.com/bluelovers/ws-iconv/tree/master/packages/fs-target-file#readme",
   "bugs": {
     "url": "https://github.com/bluelovers/ws-iconv/issues"

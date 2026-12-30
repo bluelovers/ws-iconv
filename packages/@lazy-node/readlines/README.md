@@ -7,6 +7,14 @@ Read file line by line without buffering the whole file in memory.
 
 Reading file line by line may seem like a trivial problem, but in Node.js, there is no straightforward way to do it. Many libraries use Transform Streams to achieve it, but it seems like overkill. This library uses only the `filesystem` module of Node.js. Note that this is a *synchronous* library.
 
+## 功能特色 (Features)
+
+- 同步逐行讀取 (Synchronous line-by-line reading)：僅使用 Node.js 的 `filesystem` 模組，不依賴 Transform Streams
+- 低記憶體 (Memory-efficient)：以區塊 (Chunk) 方式讀取，無需將整個檔案載入記憶體
+- 支援以檔案路徑或檔案描述符 (File Descriptor) 建立讀取器，並可自訂 `readChunk` 與 `newLineCharacter` 選項
+- 提供產生器 (Generator) 介面：實例的 `next()`、`generator()` 與靜態 `LineByLine.generator()`
+- 可處理最後一行後面沒有換行字元 (Newline Character) 的檔案
+
 ## 安裝 (Installation)
 
 ```bash

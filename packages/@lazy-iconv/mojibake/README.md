@@ -2,9 +2,13 @@
 
 把「被以 Latin-1 / Windows-1252 誤讀的 UTF-8 文字 (mojibake)」盡可能還原為原始文字。
 
+## 功能特色 (Features)
+
 - bytes 俱在時走 **round-trip**：反向對映後以 UTF-8 嚴格解碼，確定性還原。
 - 續接位元組 (continuation byte) 0x80–0x9F 被剝除時走 **gap-fill**：以存活錨點 + 常用字／詞典 (dictionary) 重建缺口，屬推測性還原。
 - 證據不足時保守不動，未確認的輸入不會被修改。
+- 回傳還原方法與信心分數 (Confidence)，供呼叫端決定是否採用。
+- 附跨編碼 (Cross-encoding) 輔助，可處理其他編碼造成的 mojibake。
 
 ## Installation
 
@@ -44,6 +48,32 @@ repairMojibake('café')
 ```ts
 import repairMojibake from '@lazy-iconv/mojibake'
 ```
+
+## API 文件 (API)
+
+### `repairMojibake(text: string): IMojibakeRepairResult`
+
+逐行嘗試還原 mojibake 的主入口函式。
+
+**回傳值 (Return)：** `IMojibakeRepairResult`
+
+| 欄位 (Field) | 型別 (Type) | 說明 |
+| --- | --- | --- |
+| `text` | `string` | 還原後的文字；未還原時為原文字 |
+| `method` | `EnumMojibakeRepairMethod` | 套用的還原方法，見「還原方法 (Repair Method)」 |
+| `confidence` | `number` | 信心分數 0–1，見「信心分數 (Confidence)」 |
+| `changed` | `boolean` | 是否有變動 |
+
+### 跨編碼輔助 (Cross-encoding Helpers)
+
+其餘具名匯出用於處理其他編碼造成的 mojibake：
+
+- `EnumMojibakeRepairMethod` — 還原方法列舉 (Enum)：`none`、`round-trip`、`gap-fill`
+- `repairMojibakeByEncodings(text, limit?)` — 依候選編碼逐一還原並回傳候選結果
+- `generateMojibake(text)` — 以各候選編碼產生 mojibake 候選
+- `encodeToBytes(text, label)` / `decodeBytes(bytes, label)` — 依編碼標籤 (Label) 在字串與位元組 (Bytes) 間轉換
+- `getDecodeTable(label)` — 取得指定編碼的解碼對映表 (Decode Table)
+- `MOJIBAKE_ENCODINGS` — 候選編碼清單
 
 ## 還原方法 (Repair Method)
 

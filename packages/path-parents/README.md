@@ -2,7 +2,7 @@
 
 這個模組提供了獲取所有父目錄路徑的功能，支援多種選項和平台。
 
-## 主要功能
+## 功能特色 (Features)
 
 - 獲取所有父目錄路徑
 - 支援多種選項（限制層數、停止路徑等）
@@ -10,7 +10,7 @@
 - 生成器函數
 - 路徑分割功能
 
-## 安裝
+## 安裝 (Installation)
 
 ```bash
 yarn add path-parents
@@ -18,7 +18,7 @@ yarn-tool add path-parents
 yt add path-parents
 ```
 
-## 快速開始
+## 用法 (Usage)
 
 ```typescript
 import pathParents from 'path-parents';

@@ -20,7 +20,35 @@ npm install fs-iconv
 
 ## 使用方式
 
-`npm install fs-iconv`
+```ts
+import * as fs from 'fs-iconv';
+
+// 寫入檔案 / Save a file
+await fs.saveFile('./out.txt', content, { encoding: 'utf8' });
+
+// 讀取檔案並自動偵測編碼 / Load a file with auto encoding detection
+const buf = await fs.loadFile('./big5.txt', { autoDecode: true });
+```
+
+## API
+
+### `fs.saveFile(path, data, options?)`
+
+以指定編碼 (Encoding) 寫入檔案。
+
+- `options.encoding`：寫入時使用的編碼，例如 `'big5'` 或 `EnumEncoding.UTF8`。
+
+### `fs.loadFile(path, options?)`
+
+讀取檔案，可用選項：
+
+- `autoDecode: true`：自動偵測 (Detect) 編碼並轉換為 UTF-8。
+- `autoDecode: ['gbk']`：限制僅以指定編碼解碼。
+- `encoding: 'big5'`：指定解碼編碼。
+
+### `fs.iconv`
+
+內建的編碼偵測與轉換模組，提供 `detect()` 等功能；詳細用法參閱 [iconv-jschardet](https://github.com/bluelovers/node-iconv-jschardet#readme)。
 
 ## 基本使用
 

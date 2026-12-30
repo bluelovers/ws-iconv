@@ -2,7 +2,7 @@
 
 這個模組提供了多種路徑比較功能，可以檢查多個路徑是否指向相同的檔案或目錄。
 
-## 主要功能
+## 功能特色 (Features)
 
 - 檢查多個路徑是否相同
 - 檢查多個路徑是否指向相同的實體檔案
@@ -10,7 +10,7 @@
 - 支援網路磁碟機路徑
 - 完全相容於 Node.js 路徑處理
 
-## 安裝
+## 安裝 (Installation)
 
 ```bash
 yarn add path-is-same
@@ -18,7 +18,7 @@ yarn-tool add path-is-same
 yt add path-is-same
 ```
 
-## 快速開始
+## 用法 (Usage)
 
 ```typescript
 import pathIsSame from 'path-is-same';

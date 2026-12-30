@@ -2,6 +2,18 @@
   "name": "bom-encoding",
   "version": "1.0.24",
   "description": "Create or detect BOM (Byte Order Mark) encoding / 創建或偵測位元組順序標記 (BOM) 編碼",
+  "keywords": [
+    "bom",
+    "byte order mark",
+    "encoding",
+    "detect encoding",
+    "create bom",
+    "utf-8",
+    "utf-16",
+    "utf-32",
+    "gb-18030",
+    "unicode"
+  ],
   "homepage": "https://github.com/bluelovers/ws-iconv/tree/master/packages/bom-encoding#readme",
   "bugs": {
     "url": "https://github.com/bluelovers/ws-iconv/issues"

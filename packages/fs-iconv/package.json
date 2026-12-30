@@ -1,8 +1,12 @@
 {
   "name": "fs-iconv",
   "version": "3.1.27",
-  "description": "save file with charset/encoding/iconv",
+  "description": "save and load files with charset/encoding/iconv conversion / 檔案系統編碼轉換工具",
   "keywords": [
+    "charset conversion",
+    "auto detect",
+    "load file",
+    "save file",
     "async",
     "big-5",
     "big5",

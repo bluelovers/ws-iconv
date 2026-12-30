@@ -1,7 +1,13 @@
 {
   "name": "fs-stat",
   "version": "1.0.31",
-  "description": "",
+  "description": "檔案系統狀態檢查工具，提供檔案/目錄屬性檢查、符號連結 (Symbolic Link) 檢查與同步和異步操作",
+  "keywords": [
+    "filesystem",
+    "stat",
+    "symlink",
+    "exists"
+  ],
   "homepage": "https://github.com/bluelovers/ws-iconv/tree/master/packages/fs-stat#readme",
   "bugs": {
     "url": "https://github.com/bluelovers/ws-iconv/issues"

@@ -1,7 +1,13 @@
 {
   "name": "fs-symlink-extra",
   "version": "1.0.31",
-  "description": "",
+  "description": "符號連結和硬連結的創建和管理工具，支援同步和異步操作與覆蓋 (Overwrite) 處理",
+  "keywords": [
+    "symlink",
+    "hardlink",
+    "link",
+    "filesystem"
+  ],
   "homepage": "https://github.com/bluelovers/ws-iconv/tree/master/packages/fs-symlink#readme",
   "bugs": {
     "url": "https://github.com/bluelovers/ws-iconv/issues"

@@ -3,6 +3,10 @@
   "version": "1.0.17",
   "description": "檢查路徑是否在目錄內工具 - 檢查一個路徑是否位於指定目錄內",
   "keywords": [
+    "path",
+    "directory",
+    "path-inside-directory",
+    "check-path",
     "create-by-yarn-tool"
   ],
   "homepage": "https://github.com/bluelovers/ws-iconv/tree/master/packages/path-in-dir#readme",

@@ -3,6 +3,10 @@
   "version": "1.0.7",
   "description": "路徑分隔符替換工具 - 將路徑中的正斜線和反斜線替換為指定的分隔符",
   "keywords": [
+    "path-separator",
+    "path",
+    "network-drive",
+    "replace-path-sep",
     "create-by-yarn-tool"
   ],
   "homepage": "https://github.com/bluelovers/ws-iconv/tree/master/packages/path-sep-replace#readme",
