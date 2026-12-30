@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import { basename, extname } from 'path';
 import { fsStat, fsStatSync } from '../index';
+import { _normalizePathForSnapshot2 } from '../../../test/util/normalizePathForSnapshot';
 
 test(`fsStatSync:no-exists`, (t: test.TestContext) =>
 {
@@ -10,8 +11,8 @@ test(`fsStatSync:no-exists`, (t: test.TestContext) =>
 
 	t.assert.throws(() => fsStatSync('./no-exists.js', {
 		throwIfNoEntry: true,
-	}), (err) => {
-		t.assert.snapshot(`${err.name}: ${err.message}`);
+	}), (err: any) => {
+		t.assert.snapshot(`${err.name}: ${_normalizePathForSnapshot2(err.message)}`);
 		return true;
 	});
 
@@ -24,8 +25,8 @@ test(`fsStat:no-exists`, async (t: test.TestContext) =>
 
 	await t.assert.rejects(fsStat('./no-exists.js', {
 		throwIfNoEntry: true,
-	}), (err) => {
-		t.assert.snapshot(`${err.name}: ${err.message}`);
+	}), (err: any) => {
+		t.assert.snapshot(`${err.name}: ${_normalizePathForSnapshot2(err.message)}`);
 		return true;
 	});
 

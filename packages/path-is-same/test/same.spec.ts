@@ -1,6 +1,7 @@
 /// <reference types="node" />
 import { describe, test } from 'node:test';
 import pathIsSame, { fsSameRealpath } from '../index';
+import { _normalizePathForSnapshot2 } from '../../../test/util/normalizePathForSnapshot';
 
 const isWin = process.platform === "win32";
 
@@ -16,13 +17,13 @@ test(`argv`, (t: test.TestContext) =>
 {
 
 	// @ts-ignore
-	t.assert.throws(() => pathIsSame(__dirname), (err) => {
-		t.assert.snapshot(`${err.name}: ${err.message}`);
+	t.assert.throws(() => pathIsSame(__dirname), (err: any) => {
+		t.assert.snapshot(`${err.name}: ${_normalizePathForSnapshot2(err.message)}`);
 		return true;
 	});
 	// @ts-ignore
-	t.assert.throws(() => fsSameRealpath(__dirname), (err) => {
-		t.assert.snapshot(`${err.name}: ${err.message}`);
+	t.assert.throws(() => fsSameRealpath(__dirname), (err: any) => {
+		t.assert.snapshot(`${err.name}: ${_normalizePathForSnapshot2(err.message)}`);
 		return true;
 	});
 
