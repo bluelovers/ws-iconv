@@ -1,6 +1,6 @@
 {
   "name": "path-sep-replace",
-  "version": "1.0.7",
+  "version": "2.0.0",
   "description": "路徑分隔符替換工具 - 將路徑中的正斜線和反斜線替換為指定的分隔符",
   "keywords": [
     "path-separator",
@@ -72,8 +72,8 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@lazy-node/types-path": "^1.0.7",
-    "path-is-network-drive": "^1.0.26",
+    "@lazy-node/types-path": "^2.0.0",
+    "path-is-network-drive": "^2.0.0",
     "tslib": ">=2"
   }
 }

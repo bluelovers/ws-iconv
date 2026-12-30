@@ -1,6 +1,6 @@
 {
   "name": "fs-target-file",
-  "version": "1.0.30",
+  "version": "2.0.0",
   "description": "Read from an input file and write to an output file with async file target helpers; JSON read/write by default.",
   "keywords": [
     "file-target",

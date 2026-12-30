@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.0.0](https://github.com/bluelovers/ws-iconv/compare/@lazy-node/sanitize-filename@1.0.17...@lazy-node/sanitize-filename@2.0.0) (2026-12-30)
+
+
+
+### 🔖　Miscellaneous
+
+* . ([8d33852](https://github.com/bluelovers/ws-iconv/commit/8d33852106e16ba42d519da3c748633c84eedaf7))
+
+
 ## [1.0.17](https://github.com/bluelovers/ws-iconv/compare/@lazy-node/sanitize-filename@1.0.16...@lazy-node/sanitize-filename@1.0.17) (2026-11-27)
 
 

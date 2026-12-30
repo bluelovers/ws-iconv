@@ -1,6 +1,6 @@
 {
   "name": "fs-remove-extra",
-  "version": "1.0.10",
+  "version": "2.0.0",
   "description": "Remove files or directories with sync/async operations and type filtering / 刪除檔案和目錄，支援同步/異步操作和類型過濾",
   "keywords": [
     "filesystem",
@@ -71,7 +71,7 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "fs-stat": "^1.0.31"
+    "fs-stat": "^2.0.0"
   },
   "gitHead": "6c258437d14e2d37d1fb08068fa60833ce6d389b"
 }

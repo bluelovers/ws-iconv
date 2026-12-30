@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.0.0](https://github.com/bluelovers/ws-iconv/compare/@lazy-node/readlines@3.0.7...@lazy-node/readlines@4.0.0) (2026-12-30)
+
+
+
+### 📚　Documentation
+
+* **docs:** 更新專案 README 與各子套件文件 ([2401a2c](https://github.com/bluelovers/ws-iconv/commit/2401a2c6303d1978ec379eb3b297b7e6caaa892a))
+
+
+### 🛠　Build System
+
+* update build ([e311dac](https://github.com/bluelovers/ws-iconv/commit/e311dac2ffecdc03f2a73d9480cd1ef6eb83eba0))
+
+
+### 🔖　Miscellaneous
+
+* . ([8d33852](https://github.com/bluelovers/ws-iconv/commit/8d33852106e16ba42d519da3c748633c84eedaf7))
+
+
 ## [3.0.7](https://github.com/bluelovers/ws-iconv/compare/@lazy-node/readlines@3.0.6...@lazy-node/readlines@3.0.7) (2026-11-27)
 
 

@@ -1,6 +1,6 @@
 {
   "name": "bom-encoding",
-  "version": "1.0.24",
+  "version": "2.0.0",
   "description": "Create or detect BOM (Byte Order Mark) encoding / 創建或偵測位元組順序標記 (BOM) 編碼",
   "keywords": [
     "bom",

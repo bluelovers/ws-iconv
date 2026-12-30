@@ -3,6 +3,36 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.0.0](https://github.com/bluelovers/ws-iconv/compare/upath2@3.1.29...upath2@4.0.0) (2026-12-30)
+
+
+### BREAKING CHANGES
+
+* **upath2:** 優化 CommonJS 命名匯出以支援命名空間匯入
+
+
+
+### 🐛　Bug Fixes
+
+* **upath2:** expose bound path methods to namespace imports ([a30a6eb](https://github.com/bluelovers/ws-iconv/commit/a30a6eb2ebd061befc36d4ca13b11cab7559677e))
+
+
+### 📦　Code Refactoring
+
+* **upath2:** 優化 CommonJS 命名匯出以支援命名空間匯入 ([03fe50c](https://github.com/bluelovers/ws-iconv/commit/03fe50cfeeccf45f25f57c4a3269c8f4ecc6e43e))
+
+
+### 📚　Documentation
+
+* **docs:** 更新專案 README 與各子套件文件 ([2401a2c](https://github.com/bluelovers/ws-iconv/commit/2401a2c6303d1978ec379eb3b297b7e6caaa892a))
+
+
+### 🔖　Miscellaneous
+
+* . ([d95b422](https://github.com/bluelovers/ws-iconv/commit/d95b422b4d144b0279f8894a5d35546aafbc97f0))
+* . ([8d33852](https://github.com/bluelovers/ws-iconv/commit/8d33852106e16ba42d519da3c748633c84eedaf7))
+
+
 ## [3.1.29](https://github.com/bluelovers/ws-iconv/compare/upath2@3.1.28...upath2@3.1.29) (2026-12-06)
 
 **Note:** Version bump only for package upath2

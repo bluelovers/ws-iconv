@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.0.0](https://github.com/bluelovers/ws-iconv/compare/iconv-jschardet@2.0.41...iconv-jschardet@3.0.0) (2026-12-30)
+
+
+
+### ♻️　Chores
+
+* **deps:** 更新多個套件的依賴版本 ([ad6b1ef](https://github.com/bluelovers/ws-iconv/commit/ad6b1effb1040ba5e20386e5e99479d6f77ed223))
+
+
+### 🔖　Miscellaneous
+
+* . ([8d33852](https://github.com/bluelovers/ws-iconv/commit/8d33852106e16ba42d519da3c748633c84eedaf7))
+
+
 ## [2.0.41](https://github.com/bluelovers/ws-iconv/compare/iconv-jschardet@2.0.40...iconv-jschardet@2.0.41) (2026-11-28)
 
 

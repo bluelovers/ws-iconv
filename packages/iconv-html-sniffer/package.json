@@ -1,6 +1,6 @@
 {
   "name": "iconv-html-sniffer",
-  "version": "1.0.39",
+  "version": "2.0.0",
   "description": "HTML 編碼嗅探工具 - 結合 HTML 編碼檢測與字元編碼轉換",
   "keywords": [
     "html-encoding-sniffer",
@@ -55,7 +55,7 @@
   },
   "dependencies": {
     "html-encoding-sniffer": "^7.0.0",
-    "iconv-jschardet": "^2.0.41",
+    "iconv-jschardet": "^3.0.0",
     "tslib": "^2.9.1"
   },
   "gitHead": "6c258437d14e2d37d1fb08068fa60833ce6d389b"

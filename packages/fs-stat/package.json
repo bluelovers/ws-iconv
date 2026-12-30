@@ -1,6 +1,6 @@
 {
   "name": "fs-stat",
-  "version": "1.0.31",
+  "version": "2.0.0",
   "description": "檔案系統狀態檢查工具，提供檔案/目錄屬性檢查、符號連結 (Symbolic Link) 檢查與同步和異步操作",
   "keywords": [
     "filesystem",

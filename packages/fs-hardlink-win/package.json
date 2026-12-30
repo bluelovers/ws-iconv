@@ -1,6 +1,6 @@
 {
   "name": "fs-hardlink-win",
-  "version": "1.0.19",
+  "version": "2.0.0",
   "description": "Windows hardlink inspection tool / Windows 硬連結檢查工具",
   "keywords": [
     "hardlink",

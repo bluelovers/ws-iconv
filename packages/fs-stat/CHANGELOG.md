@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.0.0](https://github.com/bluelovers/ws-iconv/compare/fs-stat@1.0.31...fs-stat@2.0.0) (2026-12-30)
+
+
+
+### 📚　Documentation
+
+* **docs:** 更新專案 README 與各子套件文件 ([2401a2c](https://github.com/bluelovers/ws-iconv/commit/2401a2c6303d1978ec379eb3b297b7e6caaa892a))
+
+
+### 🚨　Tests
+
+* **utils:** 新增路徑正規化工具以優化測試快照 ([59aea63](https://github.com/bluelovers/ws-iconv/commit/59aea632913105a2687b97a9a57e719aaa848e26))
+
+
+### 🔖　Miscellaneous
+
+* . ([8d33852](https://github.com/bluelovers/ws-iconv/commit/8d33852106e16ba42d519da3c748633c84eedaf7))
+
+
 ## [1.0.31](https://github.com/bluelovers/ws-iconv/compare/fs-stat@1.0.30...fs-stat@1.0.31) (2026-11-27)
 
 

@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.0.0](https://github.com/bluelovers/ws-iconv/compare/@lazy-node/types-path@1.0.7...@lazy-node/types-path@2.0.0) (2026-12-30)
+
+
+
+### ♻️　Chores
+
+* **deps:** 更新多個套件的依賴版本 ([ad6b1ef](https://github.com/bluelovers/ws-iconv/commit/ad6b1effb1040ba5e20386e5e99479d6f77ed223))
+
+
+### 🔖　Miscellaneous
+
+* . ([8d33852](https://github.com/bluelovers/ws-iconv/commit/8d33852106e16ba42d519da3c748633c84eedaf7))
+
+
 ## [1.0.7](https://github.com/bluelovers/ws-iconv/compare/@lazy-node/types-path@1.0.6...@lazy-node/types-path@1.0.7) (2026-12-06)
 
 

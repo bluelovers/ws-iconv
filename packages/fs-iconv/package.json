@@ -1,6 +1,6 @@
 {
   "name": "fs-iconv",
-  "version": "3.1.27",
+  "version": "4.0.0",
   "description": "save and load files with charset/encoding/iconv conversion / 檔案系統編碼轉換工具",
   "keywords": [
     "charset conversion",
@@ -91,10 +91,10 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@lazy-node/sanitize-filename": "^1.0.17",
+    "@lazy-node/sanitize-filename": "^2.0.0",
     "bluebird": "^3.7.2",
     "fs-extra": "^11.4.1",
-    "iconv-jschardet": "^2.0.41",
+    "iconv-jschardet": "^3.0.0",
     "lodash": "^4.18.1",
     "ts-type": "^3.0.29",
     "tslib": "^2.9.1"

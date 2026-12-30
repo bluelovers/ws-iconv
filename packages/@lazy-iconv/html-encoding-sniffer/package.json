@@ -1,6 +1,6 @@
 {
   "name": "@lazy-iconv/html-encoding-sniffer",
-  "version": "1.0.20",
+  "version": "2.0.0",
   "description": "Normalize HTML encoding by sniffing and decoding with proper encoding / 透過偵測和解碼正確編碼來標準化 HTML 編碼",
   "keywords": [
     "html",
@@ -49,7 +49,7 @@
   },
   "dependencies": {
     "html-encoding-sniffer": "^7.0.0",
-    "iconv-jschardet": "^2.0.41",
+    "iconv-jschardet": "^3.0.0",
     "tslib": "^2.9.1",
     "whatwg-encoding": "^3.1.1"
   },
