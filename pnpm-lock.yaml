@@ -17,6 +17,9 @@ importers:
       '@bluelovers/tsdx':
         specifier: ^5.0.3
         version: 5.0.3(@babel/plugin-syntax-flow@7.29.7(@babel/core@7.24.9(supports-color@8.1.1)))(@babel/plugin-transform-react-jsx@7.29.7(@babel/core@7.24.9(supports-color@8.1.1))(supports-color@8.1.1))(@jest/transform@30.5.2(supports-color@8.1.1))(@types/babel__core@7.20.5)(@types/bluebird@3.5.42)(babel-jest@30.5.2(@babel/core@7.24.9(supports-color@8.1.1))(supports-color@8.1.1))(debug@4.4.3(supports-color@8.1.1))(jest-util@30.5.1)(supports-color@8.1.1)(ts-toolbelt@9.6.0)(typescript@6.0.3)
+      '@lazy-assert/node-snapshot-serializers':
+        specifier: ^1.0.13
+        version: 1.0.13(ts-toolbelt@9.6.0)
       get-current-tsconfig:
         specifier: ^1.0.14
         version: 1.0.14(@types/bluebird@3.5.42)(@types/node@26.6.12)(debug@4.4.3(supports-color@8.1.1))(ts-toolbelt@9.6.0)
@@ -373,9 +376,6 @@ importers:
       ts-type:
         specifier: ^3.0.29
         version: 3.0.29(ts-toolbelt@9.6.0)
-      tslib:
-        specifier: ^2.9.1
-        version: 2.9.1
 
   packages/path-dir-normalize:
     dependencies:
@@ -1558,6 +1558,9 @@ packages:
   '@lazy-array/util-unique@1.0.9':
     resolution: {integrity: sha512-Wx8hBIkjIXCPKBfoLjXzlwktdlMA84qrSDE7xE0QLGRWGGbInl9+ZIWpy0Ny0tdL6S1qsT9P8ccqHuGsQ3tq2Q==}
 
+  '@lazy-assert/node-snapshot-serializers@1.0.13':
+    resolution: {integrity: sha512-cbUNucg/pRrscROKfKrPnwtXq65fdE793RNG9PncMeK+8IpgIWK5FNM4eQysT/BaffRDlkiOeLQHX3kHDcrmxg==}
+
   '@lazy-node/semver-part@1.0.34':
     resolution: {integrity: sha512-l2oTvIRsCisWv0wosI14LGi1ZKP8RfFxs3XFz5cMuLQCAWlpoxEZVhjeGHaUiS2xwTasTqxJA26fyjc+FsGCIA==}
 
@@ -2245,6 +2248,9 @@ packages:
   array-buffer-byte-length@1.0.2:
     resolution: {integrity: sha512-LHE+8BuR7RYGDKvnrmcuSq3tDcKv9OFEXQt/HpbZhY7V6h0zlUXutnAD82GiFx9rdieCMjkvtcsPqBwgUl1Iiw==}
     engines: {node: '>= 0.4'}
+
+  array-chunk-split@2.0.19:
+    resolution: {integrity: sha512-7I/xE4kHkg64Ddg1yoQayt2C1beqP/Z0th8fRwHieCAsLyfpdExQYpMrSLSHt9LIw0/fMOyLVkqGGMsql+CSfg==}
 
   array-hyper-unique@2.1.10:
     resolution: {integrity: sha512-FDegHNf6erq/dy+SbWjd47FJxt96Zyh3AlVt77VbZyjVnVpgb9aVdLBV3VxrDQeEtgTRG8Q72qCM9ngl1X4XDQ==}
@@ -6811,6 +6817,14 @@ snapshots:
 
   '@lazy-array/util-unique@1.0.9': {}
 
+  '@lazy-assert/node-snapshot-serializers@1.0.13(ts-toolbelt@9.6.0)':
+    dependencies:
+      '@types/node': 26.6.12
+      array-chunk-split: 2.0.19(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
+    transitivePeerDependencies:
+      - ts-toolbelt
+
   '@lazy-node/semver-part@1.0.34':
     dependencies:
       semver: 7.8.6
@@ -7564,6 +7578,12 @@ snapshots:
     dependencies:
       call-bound: 1.0.4
       is-array-buffer: 3.0.5
+
+  array-chunk-split@2.0.19(ts-toolbelt@9.6.0):
+    dependencies:
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
+    transitivePeerDependencies:
+      - ts-toolbelt
 
   array-hyper-unique@2.1.10(ts-toolbelt@9.6.0):
     dependencies:

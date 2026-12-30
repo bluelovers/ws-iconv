@@ -1,3 +1,26 @@
+!/docs
+!/docs/**
+!/docs/*.md
+!/docs/**/*.md
+
+
+
+/test/benchmark/*.tpl
+benchmark/*.tpl
+
+benchmark/.gitkeep
+fixtures/.gitkeep
+test-helper/.gitkeep
+
+/test/benchmark/.gitkeep
+/test/fixtures/.gitkeep
+/test/test-helper/.gitkeep
+
+/test/**/temp*.ts
+
+
+
+nul
 # root hidden files · npm publish only
 /.*
 

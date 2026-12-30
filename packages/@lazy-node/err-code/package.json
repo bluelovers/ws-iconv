@@ -42,6 +42,7 @@
   "typings": "dist/index.d.ts",
   "scripts": {
     "coverage": "pnpm run test --coverage",
+    "pretest": "node --run test:tsc:all --",
     "test": "node --run test:node:bin -- **/*.node-spec.ts **/*.node-test.ts **/*.spec.ts **/*.test.ts",
     "test:jest": "jest --passWithNoTests",
     "test:jest:coverage": "node --run test:jest -- --coverage",

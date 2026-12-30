@@ -1,7 +1,24 @@
 {
-  "extends": "@bluelovers/tsconfig/esm/mapfile.json",
+  "extends": "../tsconfig.json",
   "compilerOptions": {
-    "strictBindCallApply": true,
-    "importHelpers": true
-  }
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "declaration": false,
+    "noUnusedParameters": false,
+    "allowUnusedLabels": true,
+    "noUnusedLocals": false,
+    "noPropertyAccessFromIndexSignature": false,
+    "ignoreDeprecations": "6.0",
+    "types": [
+      // "jest",
+      "node"
+    ]
+  },
+  "exclude": [
+    "node_modules",
+    "__fixtures__",
+    "__snapshots__",
+    "coverage"
+  ]
 }
