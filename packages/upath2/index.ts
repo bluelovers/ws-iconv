@@ -6,4 +6,5 @@
 import { upath, fn, IUPath } from './core';
 import './lib/fs';
 
+// @ts-ignore
 export = upath;
