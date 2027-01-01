@@ -49,7 +49,7 @@
   "dependencies": {
     "path-is-same": "^2.0.0",
     "tslib": "^2.9.1",
-    "upath2": "^4.0.0"
+    "upath2": "^4.0.1"
   },
   "gitHead": "e6dea90eaa22e331d180711d3ec4c4d430fce071"
 }

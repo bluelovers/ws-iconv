@@ -1,6 +1,6 @@
 {
   "name": "upath2",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "A proxy to `path`, replacing `\\` with `/` for all results",
   "keywords": [
     "absolute",
