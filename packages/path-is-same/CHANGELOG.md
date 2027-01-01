@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.1](https://github.com/bluelovers/ws-iconv/compare/path-is-same@2.0.0...path-is-same@2.0.1) (2027-01-01)
+
+
+
+### 🐛　Bug Fixes
+
+* delete local index.js.map for [#10](https://github.com/bluelovers/ws-iconv/issues/10) ([c839edc](https://github.com/bluelovers/ws-iconv/commit/c839edc1c34aebc01f5965133965f09a8ae2b80a))
+
+
 # [2.0.0](https://github.com/bluelovers/ws-iconv/compare/path-is-same@1.0.34...path-is-same@2.0.0) (2026-12-30)
 
 

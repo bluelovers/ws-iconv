@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.0.1](https://github.com/bluelovers/ws-iconv/compare/extrastat2@5.0.0...extrastat2@5.0.1) (2027-01-01)
+
+**Note:** Version bump only for package extrastat2
+
+
+
+
+
 # [5.0.0](https://github.com/bluelovers/ws-iconv/compare/extrastat2@4.2.45...extrastat2@5.0.0) (2026-12-30)
 
 

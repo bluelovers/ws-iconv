@@ -1,6 +1,6 @@
 {
   "name": "fs-symlink-extra",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "符號連結和硬連結的創建和管理工具，支援同步和異步操作與覆蓋 (Overwrite) 處理",
   "keywords": [
     "symlink",
@@ -47,7 +47,7 @@
   "dependencies": {
     "fs-extra": "^11.4.1",
     "fs-stat": "^2.0.0",
-    "path-is-same": "^2.0.0",
+    "path-is-same": "^2.0.1",
     "ts-type": "^3.0.29",
     "tslib": "^2.9.1"
   },

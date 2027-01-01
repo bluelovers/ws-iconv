@@ -1,6 +1,6 @@
 {
   "name": "extrastat2",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "解析 fs.Stat 提供 MIME 類型、擁有者名稱、群組名稱和可讀權限 (Resolve fs.Stat to mimetype, ownername, groupname, and human-readable permissions)",
   "keywords": [
     "MIME",
@@ -57,7 +57,7 @@
   "dependencies": {
     "lodash": "^4.18.1",
     "mime-types": "^3.0.2",
-    "path-parents": "^2.0.0",
+    "path-parents": "^2.0.1",
     "stat-mode": "^1.0.0",
     "ts-type": "^3.0.29",
     "tslib": "^2.9.1"

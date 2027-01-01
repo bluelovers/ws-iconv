@@ -1,6 +1,6 @@
 {
   "name": "path-dir-normalize",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "目錄路徑規範化工具 - 確保目錄路徑以正確的分隔符結尾 dir normalize with end of path.sep",
   "keywords": [
     "path-normalize",
@@ -53,7 +53,7 @@
   "dependencies": {
     "path-strip-sep": "^2.0.0",
     "tslib": "^2.9.1",
-    "upath2": "^4.0.1"
+    "upath2": "^4.0.2"
   },
   "gitHead": "6c258437d14e2d37d1fb08068fa60833ce6d389b"
 }

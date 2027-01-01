@@ -214,7 +214,7 @@ importers:
         specifier: ^3.0.2
         version: 3.0.2
       path-parents:
-        specifier: ^2.0.0
+        specifier: ^2.0.1
         version: link:../path-parents
       stat-mode:
         specifier: ^1.0.0
@@ -235,7 +235,7 @@ importers:
         specifier: ^2.0.0
         version: link:../fs-stat
       path-parents:
-        specifier: ^2.0.0
+        specifier: ^2.0.1
         version: link:../path-parents
       tslib:
         specifier: ^2.9.1
@@ -313,7 +313,7 @@ importers:
         specifier: ^2.0.0
         version: link:../fs-stat
       path-is-same:
-        specifier: ^2.0.0
+        specifier: ^2.0.1
         version: link:../path-is-same
       ts-type:
         specifier: ^3.0.29
@@ -386,19 +386,19 @@ importers:
         specifier: ^2.9.1
         version: 2.9.1
       upath2:
-        specifier: ^4.0.1
+        specifier: ^4.0.2
         version: link:../upath2
 
   packages/path-in-dir:
     dependencies:
       path-dir-normalize:
-        specifier: ^2.0.0
+        specifier: ^2.0.1
         version: link:../path-dir-normalize
       tslib:
         specifier: ^2.9.1
         version: 2.9.1
       upath2:
-        specifier: ^4.0.1
+        specifier: ^4.0.2
         version: link:../upath2
 
   packages/path-is-network-drive:
@@ -413,19 +413,19 @@ importers:
         specifier: ^2.9.1
         version: 2.9.1
       upath2:
-        specifier: ^4.0.1
+        specifier: ^4.0.2
         version: link:../upath2
 
   packages/path-parents:
     dependencies:
       path-is-same:
-        specifier: ^2.0.0
+        specifier: ^2.0.1
         version: link:../path-is-same
       tslib:
         specifier: ^2.9.1
         version: 2.9.1
       upath2:
-        specifier: ^4.0.1
+        specifier: ^4.0.2
         version: link:../upath2
 
   packages/path-sep-replace:

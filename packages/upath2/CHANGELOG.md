@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.2](https://github.com/bluelovers/ws-iconv/compare/upath2@4.0.0...upath2@4.0.2) (2027-01-01)
+
+
+
+### 🐛　Bug Fixes
+
+* delete local index.js.map for [#10](https://github.com/bluelovers/ws-iconv/issues/10) ([c839edc](https://github.com/bluelovers/ws-iconv/commit/c839edc1c34aebc01f5965133965f09a8ae2b80a))
+
+
 # [4.0.0](https://github.com/bluelovers/ws-iconv/compare/upath2@3.1.29...upath2@4.0.0) (2026-12-30)
 
 

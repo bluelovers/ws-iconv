@@ -1,6 +1,6 @@
 {
   "name": "path-in-dir",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "檢查路徑是否在目錄內工具 - 檢查一個路徑是否位於指定目錄內",
   "keywords": [
     "path",
@@ -56,9 +56,9 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "path-dir-normalize": "^2.0.0",
+    "path-dir-normalize": "^2.0.1",
     "tslib": "^2.9.1",
-    "upath2": "^4.0.1"
+    "upath2": "^4.0.2"
   },
   "gitHead": "6c258437d14e2d37d1fb08068fa60833ce6d389b"
 }
